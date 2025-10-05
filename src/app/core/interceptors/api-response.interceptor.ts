@@ -9,7 +9,7 @@ import {
 } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
-import { ApiErrorResponse } from '../interfaces';
+import { ApiErrorResponse } from '../models';
 
 /**
  * Intercepts all HTTP responses to unwrap { code, data, detail? } and handle errors globally.

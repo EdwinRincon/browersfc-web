@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal, computed, OnInit } from '@angular/core';
-import { HeaderComponent } from './header/header.component';
-import { FooterComponent } from './footer/footer.component';
+import { HeaderComponent } from './core/layout/header/header.component';
+import { FooterComponent } from './core/layout/footer/footer.component';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 
-import { AuthService } from './services/auth/auth.service';
-import { UpdateService } from './services/update.service';
+import { AuthService } from './core/services/auth/auth.service';
+import { UpdateService } from './core/services/update.service';
 
 @Component({
   selector: 'app-root',

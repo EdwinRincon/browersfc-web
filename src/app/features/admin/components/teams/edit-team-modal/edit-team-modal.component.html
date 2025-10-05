@@ -1,0 +1,116 @@
+<admin-edit-modal entityType="team" [title]="'Edit Team: ' + data.entity.full_name" saveButtonText="Save Changes"
+    cancelButtonText="Cancel" [formService]="teamFormService" [saveEnabled]="saveEnabled()" (saveClicked)="onSave()" (cancelClicked)="onCancel()">
+
+    <!-- Team-specific form content -->
+    <form [formGroup]="teamFormService.form()!" class="space-y-6">
+        <!-- Full Name Field -->
+        <div class="space-y-2">
+            <label for="full-name" class="block text-sm font-medium text-browers-dark-grey">
+                Full Team Name *
+            </label>
+            <mat-form-field appearance="outline" class="w-full">
+                <input matInput id="full-name" formControlName="full_name" placeholder="Enter full team name"
+                    [attr.aria-describedby]="getAriaDescribedBy('full_name', 'full-name-error')"
+                    autocomplete="off" class="text-base" />
+                <mat-hint>Complete team name (2-35 characters)</mat-hint>
+                @if (hasFieldError('full_name')) {
+                <mat-error id="full-name-error" role="alert">
+                    {{ getFieldErrorMessage('full_name') }}
+                </mat-error>
+                }
+            </mat-form-field>
+        </div>
+
+        <!-- Short Name Field -->
+        <div class="space-y-2">
+            <label for="short-name" class="block text-sm font-medium text-browers-dark-grey">
+                Short Name / Abbreviation *
+            </label>
+            <mat-form-field appearance="outline" class="w-full">
+                <input matInput id="short-name" formControlName="short_name" placeholder="Enter team abbreviation"
+                    [attr.aria-describedby]="getAriaDescribedBy('short_name', 'short-name-error')"
+                    autocomplete="off" class="text-base" />
+                <mat-hint>Usually 2-5 characters (e.g., BFC, MUN, etc.)</mat-hint>
+                @if (hasFieldError('short_name')) {
+                <mat-error id="short-name-error" role="alert">
+                    {{ getFieldErrorMessage('short_name') }}
+                </mat-error>
+                }
+            </mat-form-field>
+        </div>
+
+        <!-- Color Fields Row (Desktop) / Column (Mobile) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Primary Color -->
+            <div class="space-y-2">
+                <label for="primary-color" class="block text-sm font-medium text-browers-dark-grey">
+                    Primary Color *
+                </label>
+                <div class="flex gap-3 items-center">
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <input matInput id="primary-color" formControlName="primary_color" placeholder="#FF0000"
+                            [attr.aria-describedby]="getAriaDescribedBy('primary_color', 'primary-color-error')"
+                            autocomplete="off" class="text-base font-mono" />
+                        @if (hasFieldError('primary_color')) {
+                        <mat-error id="primary-color-error" role="alert">
+                            {{ getFieldErrorMessage('primary_color') }}
+                        </mat-error>
+                        }
+                    </mat-form-field>
+                    <div class="w-12 h-12 rounded-lg border-2 border-browers-light-grey shadow-sm"
+                        [style.backgroundColor]="getColorPreview('primary_color')"
+                        [attr.aria-label]="'Preview of primary color'"></div>
+                </div>
+            </div>
+
+            <!-- Secondary Color -->
+            <div class="space-y-2">
+                <label for="secondary-color" class="block text-sm font-medium text-browers-dark-grey">
+                    Secondary Color *
+                </label>
+                <div class="flex gap-3 items-center">
+                    <mat-form-field appearance="outline" class="flex-1">
+                        <input matInput id="secondary-color" formControlName="secondary_color" placeholder="#0000FF"
+                            [attr.aria-describedby]="getAriaDescribedBy('secondary_color', 'secondary-color-error')"
+                            autocomplete="off" class="text-base font-mono" />
+                        @if (hasFieldError('secondary_color')) {
+                        <mat-error id="secondary-color-error" role="alert">
+                            {{ getFieldErrorMessage('secondary_color') }}
+                        </mat-error>
+                        }
+                    </mat-form-field>
+                    <div class="w-12 h-12 rounded-lg border-2 border-browers-light-grey shadow-sm"
+                        [style.backgroundColor]="getColorPreview('secondary_color')"
+                        [attr.aria-label]="'Preview of secondary color'"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shield URL Field -->
+        <div class="space-y-2">
+            <label for="shield-url" class="block text-sm font-medium text-browers-dark-grey">
+                Team Shield URL *
+            </label>
+            <mat-form-field appearance="outline" class="w-full">
+                <input matInput id="shield-url" formControlName="shield"
+                    [attr.aria-describedby]="getAriaDescribedBy('shield', 'shield-url-error')"
+                    autocomplete="off" class="text-base" />
+                <mat-hint>URL to the team's logo/shield image</mat-hint>
+                @if (hasFieldError('shield')) {
+                <mat-error id="shield-url-error" role="alert">
+                    {{ getFieldErrorMessage('shield') }}
+                </mat-error>
+                }
+            </mat-form-field>
+
+            <!-- Shield Preview -->
+            @if (controls()['shield'].valid && controls()['shield'].value) {
+            <div class="mt-2">
+                <img [src]="controls()['shield'].value" alt="Team shield preview"
+                    class="w-16 h-16 object-contain border border-browers-light-grey rounded-lg bg-white shadow-sm"
+                    (error)="controls()['shield'].setErrors({ invalidUrl: true })" />
+            </div>
+            }
+        </div>
+    </form>
+</admin-edit-modal>

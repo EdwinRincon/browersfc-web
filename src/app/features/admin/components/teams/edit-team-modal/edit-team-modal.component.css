@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 90vw;
+  max-height: 90vh;
+}
+
+@media (min-width: 768px) {
+  :host {
+    width: 600px;
+    max-width: 600px;
+  }
+}

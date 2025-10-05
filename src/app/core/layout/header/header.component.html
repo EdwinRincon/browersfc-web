@@ -1,0 +1,39 @@
+<header class="relative text-white px-6 pt-2 sm:pt-0 mat-elevation-z6 bg-browers-deep-purple">
+  <nav class="flex items-center justify-between" aria-label="Main navigation">
+    <img routerLink="/home" src="../../../../assets/img/browers-brand.png" alt="BrowsersFC Logo" class="w-12 h-12 rounded-xs bg-white p-1 cursor-pointer">
+    <ul class="hidden sm:flex space-x-4">
+      <li><a routerLink="/home" routerLinkActive="activebutton">Inicio</a></li>
+      <li><a routerLink="/team" routerLinkActive="activebutton">Equipo</a></li>
+      <li><a href="#">Rankings</a></li>
+      <li><a href="#">Donaciones</a></li>
+    </ul>
+    <button class="sm:hidden p-2 hover:bg-browers-purple rounded transition-colors" 
+            aria-label="Open menu" 
+            [attr.aria-expanded]="showMobileMenu()"
+            (click)="toggleMenu()">
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+      </svg>
+    </button>
+  </nav>
+  
+  <!-- Mobile Menu -->
+  @if (showMobileMenu()) {
+    <div class="sm:hidden absolute inset-x-0 top-full z-50 bg-browers-deep-purple">
+      <ul class="flex flex-col space-y-1 shadow-lg border-t border-browers-purple py-4">
+        <li class="hover:bg-browers-purple transition-colors">
+          <a routerLink="/home" routerLinkActive="activebutton" class="block px-8 py-2">Inicio</a>
+        </li>
+        <li class="hover:bg-browers-purple transition-colors">
+          <a routerLink="/team" routerLinkActive="activebutton" class="block px-8 py-2">Equipo</a>
+        </li>
+        <li class="hover:bg-browers-purple transition-colors">
+          <a href="#" class="block px-8 py-2">Rankings</a>
+        </li>
+        <li class="hover:bg-browers-purple transition-colors">
+          <a href="#" class="block px-8 py-2">Donaciones</a>
+        </li>
+      </ul>
+    </div>
+  }
+</header>

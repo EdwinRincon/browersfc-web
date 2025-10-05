@@ -1,0 +1,22 @@
+:host {
+  display: block;
+  width: 100%;
+  max-width: 95vw;
+  max-height: 90vh;
+}
+
+@media (min-width: 768px) {
+  :host {
+    width: 500px;
+    max-width: 500px;
+  }
+}
+
+:host ::ng-deep .mat-mdc-button.mat-warn {
+  --mdc-filled-button-container-color: #dc2626;
+  --mdc-filled-button-label-text-color: white;
+}
+
+:host ::ng-deep .mat-mdc-button.mat-warn:hover {
+  --mdc-filled-button-container-color: #b91c1c;
+}
