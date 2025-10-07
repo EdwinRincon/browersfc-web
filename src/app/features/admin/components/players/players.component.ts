@@ -1,10 +1,20 @@
 import { Component, ChangeDetectionStrategy, inject, signal, ViewChild, OnInit, OnDestroy, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
 import { MatPaginator } from '@angular/material/paginator';
-import { PlayerResponse, PaginationParams } from '../../../../core/models';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { PlayerResponse, PaginationParams, UpdatePlayerRequest } from '../../../../core/models';
+import { 
+  EditPlayerModalData, 
+  EditPlayerModalResult, 
+  DeletePlayerDialogData, 
+  DeletePlayerDialogResult 
+} from '../../../../core/models/player-modal.model';
 import { Sort, MatSort } from '@angular/material/sort';
 import { MaterialModule } from '../../../../material/material.module';
 import { PlayerService } from '../../../players/services/player/player.service';
+import { EditPlayerModalComponent } from './edit-player-modal/edit-player-modal.component';
+import { DeletePlayerDialogComponent } from './delete-player-dialog/delete-player-dialog.component';
 
 @Component({
   selector: 'app-players',
@@ -19,6 +29,10 @@ import { PlayerService } from '../../../players/services/player/player.service';
 
 export class PlayersComponent implements OnInit, OnDestroy, AfterViewInit {
   private readonly playerService = inject(PlayerService);
+  private readonly dialog = inject(MatDialog);
+  private readonly snackBar = inject(MatSnackBar);
+
+  protected readonly isLoading = signal(false);
 
   @ViewChild(MatPaginator) paginator!: MatPaginator;
   @ViewChild(MatSort) sort!: MatSort;
@@ -116,15 +130,125 @@ export class PlayersComponent implements OnInit, OnDestroy, AfterViewInit {
     return injured === false;
   }
 
-  protected addPlayer(): void {
-    //TODO: Implementation pending: open add player dialog or navigate to add player page
+
+
+  protected openEditDialog(player: PlayerResponse): void {
+    const dialogRef = this.dialog.open<EditPlayerModalComponent, EditPlayerModalData, EditPlayerModalResult>(
+      EditPlayerModalComponent,
+      {
+        data: { entity: player },
+        width: '100%',
+        maxWidth: '600px',
+        maxHeight: '90vh',
+        disableClose: true,
+        autoFocus: true,
+        restoreFocus: true
+      }
+    );
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.action === 'save' && result.data) {
+        this.updatePlayer(player.id, result.data);
+      }
+    });
   }
 
-  protected editPlayer(player: PlayerResponse): void {
-    //TODO: Implementation pending: open edit player dialog or navigate to edit player page
+  protected openDeleteDialog(player: PlayerResponse): void {
+    const dialogRef = this.dialog.open<DeletePlayerDialogComponent, DeletePlayerDialogData, DeletePlayerDialogResult>(
+      DeletePlayerDialogComponent,
+      {
+        data: { 
+          entity: player,
+          entityType: 'player',
+          entityDisplayName: player.nick_name
+        },
+        width: '100%',
+        maxWidth: '500px',
+        maxHeight: '90vh',
+        disableClose: true,
+        autoFocus: true,
+        restoreFocus: true
+      }
+    );
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.action === 'delete') {
+        this.deletePlayer(player.id);
+      }
+    });
   }
 
-  protected deletePlayer(player: PlayerResponse): void {
-    //TODO: Implementation pending: show confirmation and call service
+  private updatePlayer(playerId: number, playerData: UpdatePlayerRequest): void {
+    this.isLoading.set(true);
+    
+    this.playerService.updatePlayer(playerId, playerData).subscribe({
+      next: (updatedPlayer) => {
+        this.isLoading.set(false);
+        // Refresh the data by updating pagination params to trigger resource reload
+        this.paginationParams.update(params => ({ ...params }));
+        
+        this.snackBar.open(
+          `Player "${updatedPlayer.nick_name}" updated successfully`,
+          'Close',
+          {
+            duration: 4000,
+            horizontalPosition: 'end',
+            verticalPosition: 'top',
+            panelClass: ['success-snackbar']
+          }
+        );
+      },
+      error: (error) => {
+        this.isLoading.set(false);
+        console.error('Error updating player:', error);
+        this.snackBar.open(
+          'Failed to update player. Please try again.',
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'end',
+            verticalPosition: 'top',
+            panelClass: ['error-snackbar']
+          }
+        );
+      }
+    });
+  }
+
+  private deletePlayer(playerId: number): void {
+    this.isLoading.set(true);
+    
+    this.playerService.deletePlayer(playerId).subscribe({
+      next: () => {
+        this.isLoading.set(false);
+        // Refresh the data by updating pagination params to trigger resource reload
+        this.paginationParams.update(params => ({ ...params }));
+        
+        this.snackBar.open(
+          'Player deleted successfully',
+          'Close',
+          {
+            duration: 4000,
+            horizontalPosition: 'end',
+            verticalPosition: 'top',
+            panelClass: ['success-snackbar']
+          }
+        );
+      },
+      error: (error) => {
+        this.isLoading.set(false);
+        console.error('Error deleting player:', error);
+        this.snackBar.open(
+          'Failed to delete player. Please try again.',
+          'Close',
+          {
+            duration: 5000,
+            horizontalPosition: 'end',
+            verticalPosition: 'top',
+            panelClass: ['error-snackbar']
+          }
+        );
+      }
+    });
   }
 }

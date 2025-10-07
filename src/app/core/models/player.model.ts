@@ -28,8 +28,8 @@ export interface PlayerResponse {
   id: number;
   nick_name: string;
   height: number;
-  country: string;
-  country2: string;
+  country_iso2: string;
+  secondary_country_iso2: string;
   foot: PlayerFoot;
   age: number;
   squad_number: number;
@@ -58,8 +58,8 @@ export interface PlayerResponse {
 export interface CreatePlayerRequest {
   nick_name: string;
   height: number;
-  country: string;
-  country2: string;
+  country_iso2: string;
+  secondary_country_iso2: string;
   foot: PlayerFoot;
   age: number;
   squad_number: number;
@@ -74,8 +74,8 @@ export interface CreatePlayerRequest {
 export interface UpdatePlayerRequest {
   nick_name?: string;
   height?: number;
-  country?: string;
-  country2?: string;
+  country_iso2?: string;
+  secondary_country_iso2?: string;
   foot?: PlayerFoot;
   age?: number;
   squad_number?: number;

@@ -9,6 +9,7 @@ export interface TeamEditForm {
   primary_color: FormControl<string>;
   secondary_color: FormControl<string>;
   shield: FormControl<string>;
+  next_match_id: FormControl<number | null>;
 }
 
 /**
@@ -20,4 +21,5 @@ export type TeamFormValue = {
   primary_color: string;
   secondary_color: string;
   shield: string;
+  next_match_id: number | null;
 };

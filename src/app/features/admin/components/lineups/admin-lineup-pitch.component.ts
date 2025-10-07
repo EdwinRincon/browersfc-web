@@ -6,7 +6,6 @@ import { MatchService } from '../../../matches/services/match/match.service';
 
 import { PlayerShort, PlayerResponse } from '../../../../core/models/player.model';
 import { MatchResponse } from '../../../../core/models/match.model';
-import { PaginatedResponse } from '../../../../core/models';
 import { FORMATION_POSITIONS, POSITION_DISPLAY_NAMES, SevenASideFormation, PlayerSlot } from './pitch-config';
 
 @Component({
@@ -79,7 +78,7 @@ private loadPlayers(): void {
   private loadMatches(): void {
     this.matchService.getMatches({ page: 0, pageSize: 20, sort: 'kickoff', order: 'desc' }).subscribe({
       next: (resp) => {
-        const items = (resp as any).data?.items ?? resp.items ?? [];
+        const items = resp.data?.items ?? [];
         this.matchOptions.set(
           items.filter((m: MatchResponse) => ['scheduled', 'in_progress'].includes(m.status))
         );

@@ -6,7 +6,8 @@ import {
   CreateMatchRequest,
   UpdateMatchRequest,
   PaginatedResponse,
-  PaginationParams
+  PaginationParams,
+  ApiSuccessResponse
 } from '../../../../core/models';
 import { environment } from '../../../../../environments/environment';
 
@@ -19,8 +20,8 @@ export class MatchService {
   private readonly adminBaseUrl = `${environment.API_URL}/admin/matches`;
 
   // --- Public Endpoints ---
-  getMatches(params: PaginationParams): Observable<PaginatedResponse<MatchResponse>> {
-    return this.http.get<PaginatedResponse<MatchResponse>>(this.baseUrl, { params: {
+  getMatches(params: PaginationParams): Observable<ApiSuccessResponse<PaginatedResponse<MatchResponse>>> {
+    return this.http.get<ApiSuccessResponse<PaginatedResponse<MatchResponse>>>(this.baseUrl, { params: {
       page: params.page.toString(),
       pageSize: params.pageSize.toString(),
       sort: params.sort || 'kickoff',

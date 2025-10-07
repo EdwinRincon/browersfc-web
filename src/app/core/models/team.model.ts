@@ -22,7 +22,7 @@ export interface TeamResponse {
   primary_color: string;
   secondary_color: string;
   shield: string;
-  next_match_id?: number;
+  next_match_id?: number | null;
   next_match?: MatchShort;
   created_at: string;
   updated_at: string;
@@ -37,7 +37,7 @@ export interface CreateTeamRequest {
   primary_color: string;
   secondary_color: string;
   shield: string;
-  next_match_id?: number;
+  next_match_id?: number | null;
 }
 
 /**
@@ -49,5 +49,5 @@ export interface UpdateTeamRequest {
   primary_color?: string;
   secondary_color?: string;
   shield?: string;
-  next_match_id?: number;
+  next_match_id?: number | null;
 }

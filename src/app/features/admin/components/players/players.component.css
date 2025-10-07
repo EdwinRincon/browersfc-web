@@ -81,3 +81,20 @@
     font-size: 16px;
   }
 }
+
+/* Operation loading styles */
+.operation-loading .action-buttons {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+/* Success and error snackbar styles */
+::ng-deep .success-snackbar {
+  background-color: var(--color-browers-purple) !important;
+  color: var(--color-browers-white) !important;
+}
+
+::ng-deep .error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}

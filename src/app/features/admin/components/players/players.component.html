@@ -9,7 +9,7 @@
       </div>
 
       <div class="flex items-center gap-3 mt-4 lg:mt-0">
-        <button mat-flat-button color="primary" (click)="addPlayer()"
+        <button mat-flat-button color="primary" disabled
           class="bg-browers-deep-purple text-browers-white hover:bg-browers-purple">
           <mat-icon>add</mat-icon>
           Add Player
@@ -97,16 +97,16 @@
 
         <!-- Country Column -->
         <ng-container matColumnDef="country">
-          <th mat-header-cell *matHeaderCellDef mat-sort-header="country"
+          <th mat-header-cell *matHeaderCellDef mat-sort-header="country_iso2"
             class="text-xs font-medium text-browers-steel-grey uppercase tracking-wider">Country</th>
           <td mat-cell *matCellDef="let player">
             <div class="flex items-center space-x-2">
-              <img [src]="getCountryFlag(player.country)" [alt]="player.country" class="w-5 h-3 rounded-sm">
-              <span class="text-sm font-medium">{{ player.country }}</span>
-              @if (player.country2) {
+              <img [src]="getCountryFlag(player.country_iso2)" [alt]="player.country_iso2" class="w-5 h-3 rounded-sm">
+              <span class="text-sm font-medium">{{ player.country_iso2 }}</span>
+              @if (player.secondary_country_iso2) {
               <span class="text-browers-steel-grey">|</span>
-              <img [src]="getCountryFlag(player.country2)" [alt]="player.country2" class="w-5 h-3 rounded-sm">
-              <span class="text-sm">{{ player.country2 }}</span>
+              <img [src]="getCountryFlag(player.secondary_country_iso2)" [alt]="player.secondary_country_iso2" class="w-5 h-3 rounded-sm">
+              <span class="text-sm">{{ player.secondary_country_iso2 }}</span>
               }
             </div>
           </td>
@@ -189,10 +189,10 @@
             class="text-xs font-medium text-browers-steel-grey uppercase tracking-wider">Actions</th>
           <td mat-cell *matCellDef="let player">
             <div class="flex space-x-2">
-              <button mat-icon-button color="primary" matTooltip="Edit player" (click)="editPlayer(player)">
+              <button mat-icon-button color="primary" matTooltip="Edit player" (click)="openEditDialog(player)">
                 <mat-icon>edit</mat-icon>
               </button>
-              <button mat-icon-button color="warn" (click)="deletePlayer(player)" matTooltip="Delete player">
+              <button mat-icon-button color="warn" (click)="openDeleteDialog(player)" matTooltip="Delete player">
                 <mat-icon>delete</mat-icon>
               </button>
             </div>
@@ -276,12 +276,12 @@
             <!-- Countries -->
             <div class="flex items-center space-x-2">
               <span class="text-browers-steel-grey text-sm">Country:</span>
-              <img [src]="getCountryFlag(player.country)" [alt]="player.country" class="w-5 h-3 rounded-sm">
-              <span class="text-sm">{{ player.country }}</span>
-              @if (player.country2) {
+              <img [src]="getCountryFlag(player.country_iso2)" [alt]="player.country_iso2" class="w-5 h-3 rounded-sm">
+              <span class="text-sm">{{ player.country_iso2 }}</span>
+              @if (player.secondary_country_iso2) {
               <span class="text-browers-steel-grey">|</span>
-              <img [src]="getCountryFlag(player.country2)" [alt]="player.country2" class="w-5 h-3 rounded-sm">
-              <span class="text-sm">{{ player.country2 }}</span>
+              <img [src]="getCountryFlag(player.secondary_country_iso2)" [alt]="player.secondary_country_iso2" class="w-5 h-3 rounded-sm">
+              <span class="text-sm">{{ player.secondary_country_iso2 }}</span>
               }
             </div>
 
@@ -302,12 +302,12 @@
           </div>
           <div class="flex space-x-2 justify-end mt-1">
             <button mat-stroked-button color="primary" class="flex-1" matTooltip="Edit player"
-              (click)="editPlayer(player)">
+              (click)="openEditDialog(player)">
               <mat-icon>edit</mat-icon>
               Edit
             </button>
             <button mat-stroked-button color="warn" class="flex-1" matTooltip="Delete player"
-              (click)="deletePlayer(player)">
+              (click)="openDeleteDialog(player)">
               <mat-icon>delete</mat-icon>
               Delete
             </button>
@@ -335,7 +335,7 @@
         <h3 class="text-xl font-normal text-browers-black mb-2">No players found</h3>
         <p class="text-browers-steel-grey mb-6">Get started by adding your first player to the team.</p>
         <button mat-flat-button color="primary" class="bg-browers-deep-purple hover:bg-browers-purple"
-          (click)="addPlayer()">
+          disabled>
           <mat-icon>add</mat-icon>
           Add First Player
         </button>

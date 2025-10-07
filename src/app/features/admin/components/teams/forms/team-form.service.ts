@@ -49,6 +49,11 @@ export class TeamFormService extends BaseEntityFormService<TeamFormValue> {
           Validators.required,
           urlValidator()
         ]
+      }),
+      next_match_id: this.fb.control(team?.next_match_id ?? null, {
+        validators: [
+          Validators.min(1)
+        ]
       })
     });
   }
@@ -62,7 +67,8 @@ export class TeamFormService extends BaseEntityFormService<TeamFormValue> {
       short_name: team.short_name,
       primary_color: team.primary_color,
       secondary_color: team.secondary_color,
-      shield: team.shield
+      shield: team.shield,
+      next_match_id: team.next_match_id ?? null
     });
 
     const initialData: TeamFormValue = {
@@ -70,7 +76,8 @@ export class TeamFormService extends BaseEntityFormService<TeamFormValue> {
       short_name: team.short_name,
       primary_color: team.primary_color,
       secondary_color: team.secondary_color,
-      shield: team.shield
+      shield: team.shield,
+      next_match_id: team.next_match_id ?? null
     };
 
     this.initialize(form, initialData);
@@ -87,7 +94,8 @@ export class TeamFormService extends BaseEntityFormService<TeamFormValue> {
       short_name: formValue.short_name,
       primary_color: formValue.primary_color,
       secondary_color: formValue.secondary_color,
-      shield: formValue.shield
+      shield: formValue.shield,
+      next_match_id: formValue.next_match_id
     };
   }
 
@@ -101,7 +109,8 @@ export class TeamFormService extends BaseEntityFormService<TeamFormValue> {
       short_name: 'Short name',
       primary_color: 'Primary color',
       secondary_color: 'Secondary color',
-      shield: 'Shield URL'
+      shield: 'Shield URL',
+      next_match_id: 'Next match'
     };
 
     return getValidationErrorMessage(
@@ -125,7 +134,8 @@ export class TeamFormService extends BaseEntityFormService<TeamFormValue> {
       shortName: form.controls.short_name,
       primaryColor: form.controls.primary_color,
       secondaryColor: form.controls.secondary_color,
-      shield: form.controls.shield
+      shield: form.controls.shield,
+      nextMatchId: form.controls.next_match_id
     };
   }
 

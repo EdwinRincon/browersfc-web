@@ -10,14 +10,23 @@ import { AuthService } from '../services/auth/auth.service';
  * @returns true if the endpoint requires authentication and should trigger logout on 401/403
  */
 function isProtectedEndpoint(url: string): boolean {
-  const protectedPatterns = [
-    '/admin/',             // All admin endpoints
-    '/auth/logout',        // Logout endpoint
-    // Add more protected patterns as needed
+  // Public endpoints that should NOT trigger logout on 401/403
+  const publicPatterns = [
+    '/users/auth/google',   // Google OAuth URL endpoint
+    // Add more public patterns as needed
   ];
 
-  // Only logout if the request URL contains one of the protected patterns
-  return protectedPatterns.some(pattern => url.includes(pattern));
+  // First check if it's a known public endpoint
+  if (publicPatterns.some(pattern => url.includes(pattern))) {
+    return false;
+  }
+
+  // All other API endpoints are considered protected and should trigger logout on 401/403
+  // This includes: /api/*, /users/me, /admin/*, etc.
+  return url.includes('/api/') || 
+         url.includes('/users/me') || 
+         url.includes('/admin/') || 
+         url.includes('/auth/logout');
 }
 
 export const authInterceptor: HttpInterceptorFn = (req: HttpRequest<unknown>, next: HttpHandlerFn): Observable<HttpEvent<unknown>> => {

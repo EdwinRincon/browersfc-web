@@ -41,8 +41,8 @@
   <div class="backdrop-blur-md bg-browers-deep-purple p-4 rounded-xl shadow-md">
     <p class="text-browers-white text-xs uppercase tracking-wide">Nacionalidad</p>
     <p class="text-browers-white text-xl font-light">
-      {{ player.country }}@if (player.country2) {
-      <span> / {{ player.country2 }}</span>
+      {{ player.country_iso2 }}@if (player.secondary_country_iso2) {
+      <span> / {{ player.secondary_country_iso2 }}</span>
     }
   </p>
 </div>

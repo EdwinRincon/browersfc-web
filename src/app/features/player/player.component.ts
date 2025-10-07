@@ -6,8 +6,8 @@ interface Player {
   nick_name: string;
   full_name: string;
   height: number;
-  country: string;
-  country2?: string;
+  country_iso2: string;
+  secondary_country_iso2?: string;
   foot: 'D' | 'I' | 'A'; // Derecho, Izquierdo, Ambidiestro
   age: number;
   squad_number: number;
@@ -37,8 +37,8 @@ export class PlayerComponent {
     nick_name: 'A. Musso',
     full_name: 'Alberto Julián Musso',
     height: 191,
-    country: 'ARG',
-    country2: undefined,
+    country_iso2: 'AR',
+    secondary_country_iso2: undefined,
     foot: 'D', // D = Derecho, I = Izquierdo, A = Ambidiestro
     age: 31,
     squad_number: 1,

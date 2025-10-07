@@ -7,8 +7,8 @@ import { PlayerPosition, PlayerFoot } from '../../../../../core/models';
 export interface PlayerEditForm {
   nick_name: FormControl<string>;
   height: FormControl<number>;
-  country: FormControl<string>;
-  country2: FormControl<string>;
+  country_iso2: FormControl<string>;
+  secondary_country_iso2: FormControl<string>;
   foot: FormControl<PlayerFoot>;
   age: FormControl<number>;
   squad_number: FormControl<number>;
@@ -23,8 +23,8 @@ export interface PlayerEditForm {
 export type PlayerFormValue = {
   nick_name: string;
   height: number;
-  country: string;
-  country2: string;
+  country_iso2: string;
+  secondary_country_iso2: string;
   foot: PlayerFoot;
   age: number;
   squad_number: number;

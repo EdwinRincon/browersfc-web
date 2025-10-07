@@ -36,3 +36,6 @@ export * from './team-stats.model';
 
 // Team modal models - Team-specific dialogs
 export * from './team-modal.model';
+
+// Player modal models - Player-specific dialogs
+export * from './player-modal.model';

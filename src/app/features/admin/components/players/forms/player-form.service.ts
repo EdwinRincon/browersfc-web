@@ -19,21 +19,21 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
 
   // Position options for dropdown
   readonly positionOptions: { value: PlayerPosition; label: string }[] = [
-    { value: 'por', label: 'Goalkeeper (POR)' },
-    { value: 'ceni', label: 'Center Back Left (CBI)' },
-    { value: 'cend', label: 'Center Back Right (CBD)' },
-    { value: 'lati', label: 'Left Back (LI)' },
-    { value: 'latd', label: 'Right Back (LD)' },
-    { value: 'med', label: 'Midfielder (MED)' },
-    { value: 'del', label: 'Forward (DEL)' },
-    { value: 'deli', label: 'Left Forward (DELI)' },
-    { value: 'deld', label: 'Right Forward (DELD)' }
+    { value: 'por', label: 'Portero' },
+    { value: 'ceni', label: 'Central Izquierdo' },
+    { value: 'cend', label: 'Central Derecho' },
+    { value: 'lati', label: 'Lateral Izquierdo' },
+    { value: 'latd', label: 'Lateral Derecho' },
+    { value: 'med', label: 'Centrocampista' },
+    { value: 'del', label: 'Delantero' },
+    { value: 'deli', label: 'Delantero Izquierdo' },
+    { value: 'deld', label: 'Delantero Derecho' }
   ];
 
   // Foot options for dropdown
   readonly footOptions: { value: PlayerFoot; label: string }[] = [
-    { value: 'L', label: 'Left' },
-    { value: 'R', label: 'Right' }
+    { value: 'L', label: 'Izquierdo' },
+    { value: 'R', label: 'Derecho' }
   ];
 
   /**
@@ -45,7 +45,8 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
         validators: [
           Validators.required,
           Validators.minLength(2),
-          Validators.maxLength(30)
+          Validators.maxLength(20),
+          Validators.pattern(/^[a-zA-Z0-9\s\-'.]+$/) // Allow alphanumeric, spaces, hyphens, apostrophes, dots
         ]
       }),
       height: this.fb.control(player?.height ?? 170, {
@@ -54,27 +55,30 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
           rangeValidator(150, 220)
         ]
       }),
-      country: this.fb.control(player?.country ?? '', {
+      country_iso2: this.fb.control(player?.country_iso2 ?? '', {
         validators: [
           Validators.required,
           Validators.minLength(2),
-          Validators.maxLength(50)
+          Validators.maxLength(2), // ISO 3166-1 alpha-2 code
+          Validators.pattern(/^[a-zA-Z]{2}$/) // Allow only 2 letter country codes
         ]
       }),
-      country2: this.fb.control(player?.country2 ?? '', {
+      secondary_country_iso2: this.fb.control(player?.secondary_country_iso2 ?? '', {
         validators: [
-          Validators.maxLength(50)
+          Validators.maxLength(2), // ISO 3166-1 alpha-2 code
+          Validators.pattern(/^[a-zA-Z]{2}$/) // Allow only 2 letter country codes
         ]
       }),
       foot: this.fb.control(player?.foot ?? 'R', {
         validators: [
-          Validators.required
+          Validators.required,
+          Validators.pattern(/^[LR]$/) // Allow only 'L' or 'R'
         ]
       }),
       age: this.fb.control(player?.age ?? 18, {
         validators: [
           Validators.required,
-          rangeValidator(16, 45)
+          rangeValidator(16, 50)
         ]
       }),
       squad_number: this.fb.control(player?.squad_number ?? 1, {
@@ -90,7 +94,7 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
       }),
       career_summary: this.fb.control(player?.career_summary ?? '', {
         validators: [
-          Validators.maxLength(500)
+          Validators.maxLength(1000)
         ]
       }),
       user_id: this.fb.control(player?.user_id ?? '', {
@@ -106,8 +110,8 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
     const form = this.buildForm({
       nick_name: player.nick_name,
       height: player.height,
-      country: player.country,
-      country2: player.country2,
+      country_iso2: player.country_iso2,
+      secondary_country_iso2: player.secondary_country_iso2,
       foot: player.foot,
       age: player.age,
       squad_number: player.squad_number,
@@ -119,8 +123,8 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
     const initialData: PlayerFormValue = {
       nick_name: player.nick_name,
       height: player.height,
-      country: player.country,
-      country2: player.country2,
+      country_iso2: player.country_iso2,
+      secondary_country_iso2: player.secondary_country_iso2,
       foot: player.foot,
       age: player.age,
       squad_number: player.squad_number,
@@ -141,8 +145,8 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
     return {
       nick_name: formValue.nick_name,
       height: formValue.height,
-      country: formValue.country,
-      country2: formValue.country2 || undefined,
+      country_iso2: formValue.country_iso2,
+      secondary_country_iso2: formValue.secondary_country_iso2 || undefined,
       foot: formValue.foot,
       age: formValue.age,
       squad_number: formValue.squad_number,
@@ -152,28 +156,7 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
     };
   }
 
-  /**
-   * Get individual form controls for template access
-   */
-  getControls() {
-    const form = this.formSignal() as FormGroup<PlayerEditForm>;
-    if (!form) {
-      throw new Error('Form not initialized. Call initializeWithPlayer() first.');
-    }
-    
-    return {
-      nickName: form.controls.nick_name,
-      height: form.controls.height,
-      country: form.controls.country,
-      country2: form.controls.country2,
-      foot: form.controls.foot,
-      age: form.controls.age,
-      squadNumber: form.controls.squad_number,
-      position: form.controls.position,
-      careerSummary: form.controls.career_summary,
-      userId: form.controls.user_id
-    };
-  }
+
 
   /**
    * Player-specific error message handling
@@ -182,15 +165,39 @@ export class PlayerFormService extends BaseEntityFormService<PlayerFormValue> {
     const customDisplayNames: Record<keyof PlayerFormValue, string> = {
       nick_name: 'Nick name',
       height: 'Height',
-      country: 'Country',
-      country2: 'Second country',
+      country_iso2: 'Country',
+      secondary_country_iso2: 'Second country',
       foot: 'Preferred foot',
       age: 'Age',
       squad_number: 'Squad number',
       position: 'Position',
       career_summary: 'Career summary',
       user_id: 'Associated user'
-    };
+    };    // Handle custom error messages for player-specific validations
+    if (errors['pattern']) {
+      switch (fieldName) {
+        case 'nick_name':
+          return 'Nick name can only contain letters, numbers, spaces, hyphens, apostrophes, and dots.';
+        case 'country_iso2':
+        case 'secondary_country_iso2':
+          return 'Country name must be a valid 2-letter ISO code.';
+        default:
+          break;
+      }
+    }
+
+    if (errors['range']) {
+      switch (fieldName) {
+        case 'height':
+          return 'Height must be between 150cm and 220cm.';
+        case 'age':
+          return 'Age must be between 16 and 50 years.';
+        case 'squad_number':
+          return 'Squad number must be between 1 and 99.';
+        default:
+          break;
+      }
+    }
 
     return getValidationErrorMessage(
       fieldName as string,
