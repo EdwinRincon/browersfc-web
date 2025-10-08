@@ -63,9 +63,9 @@ export class PlayerStatsService {
 
   /**
    * Signal-powered resource for paginated player stats
-   * Use .value()?.data.items to access player stats
+   * Use .value()?.items to access player stats
    */
-  readonly playerStatsResource = httpResource<{ data: PaginatedResponse<PlayerStatsResponse> }>(() => ({
+  readonly playerStatsResource = httpResource<PaginatedResponse<PlayerStatsResponse>>(() => ({
     url: this.baseUrl,
     params: { page: '0', pageSize: '10', sort: 'created_at', order: 'desc' }
   }));
@@ -74,7 +74,7 @@ export class PlayerStatsService {
    * Factory for signal-powered paginated player stats resource
    */
   getPlayerStatsResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<PlayerStatsResponse> }>(() => ({
+    return httpResource<PaginatedResponse<PlayerStatsResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

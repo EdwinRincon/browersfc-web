@@ -52,10 +52,10 @@ export class PlayersComponent implements OnInit, OnDestroy, AfterViewInit {
   protected readonly paginatedPlayers = this.playerService.getPlayersResource(this.paginationParams);
 
   get paginatedPlayersItems() {
-    return this.paginatedPlayers.value()?.data.items ?? [];
+    return this.paginatedPlayers.value()?.items ?? [];
   }
   get paginatedPlayersTotal() {
-    return this.paginatedPlayers.value()?.data.total_count ?? 0;
+    return this.paginatedPlayers.value()?.total_count ?? 0;
   }
 
   private readonly resizeListener = () => this.checkScreenSize();

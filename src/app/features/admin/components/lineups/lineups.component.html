@@ -40,10 +40,10 @@
     @if (
     !paginatedLineups.isLoading() &&
     !paginatedLineups.error() &&
-    (paginatedLineups.value()?.data?.items?.length ?? 0) > 0
+    (paginatedLineups.value()?.items?.length ?? 0) > 0
     ) {
-    @let items = paginatedLineups.value()?.data?.items ?? [];
-    @let total_count = paginatedLineups.value()?.data?.total_count ?? 0;
+    @let items = paginatedLineups.value()?.items ?? [];
+    @let total_count = paginatedLineups.value()?.total_count ?? 0;
     <!-- Desktop Table View -->
     @if (!isMobile()) {
     <div class="table-container">
@@ -206,7 +206,7 @@
     @if (
     !paginatedLineups.isLoading() &&
     !paginatedLineups.error() &&
-    (paginatedLineups.value()?.data?.items?.length ?? 0) === 0
+    (paginatedLineups.value()?.items?.length ?? 0) === 0
     ) {
     <div class="no-data-message">
       <mat-icon class="text-browers-silver text-6xl mb-4">group</mat-icon>

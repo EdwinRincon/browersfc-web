@@ -22,8 +22,8 @@ export class MatchesComponent {
 
   protected readonly paginatedMatches = this.matchService.getMatchesResource(this.paginationParams);
 
-  protected readonly totalMatches = computed(() => this.paginatedMatches.value()?.data?.total_count ?? 0);
-  protected readonly matchesArray = computed(() => this.paginatedMatches.value()?.data?.items ?? []);
+  protected readonly totalMatches = computed(() => this.paginatedMatches.value()?.total_count ?? 0);
+  protected readonly matchesArray = computed(() => this.paginatedMatches.value()?.items ?? []);
 
   protected readonly displayedColumns = ['id', 'kickoff', 'home_team', 'away_team', 'score', 'status', 'location', 'season', 'created_at', 'updated_at', 'actions'];
   protected readonly pageSizeOptions = [5, 10, 25, 50];

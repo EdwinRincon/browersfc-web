@@ -82,13 +82,13 @@
     @if (
     !paginatedArticles.isLoading() &&
     !paginatedArticles.error() &&
-    (paginatedArticles.value()?.data?.items?.length ?? 0) > 0) {
-      @let items = paginatedArticles.value()?.data?.items ?? [];
-      @let total_count = paginatedArticles.value()?.data?.total_count ?? 0;
+    (paginatedArticles.value()?.items?.length ?? 0) > 0) {
+      @let items = paginatedArticles.value()?.items ?? [];
+      @let total_count = paginatedArticles.value()?.total_count ?? 0;
     <!-- Desktop Table View -->
     @if (!isMobile()) {
     <div class="table-container">
-      <table mat-table [dataSource]="paginatedArticles.value()?.data?.items ?? []" matSort matSortDisableClear
+      <table mat-table [dataSource]="paginatedArticles.value()?.items ?? []" matSort matSortDisableClear
         [matSortActive]="paginationParams().sort ?? 'date'" [matSortDirection]="paginationParams().order ?? 'desc'"
         #sort="matSort" (matSortChange)="onSortChange($event)" class="articles-table"
         aria-label="Articles management table with sorting and pagination">
@@ -252,7 +252,7 @@
     @if (
     !paginatedArticles.isLoading() &&
     !paginatedArticles.error() &&
-      (paginatedArticles.value()?.data?.items?.length ?? 0) === 0
+      (paginatedArticles.value()?.items?.length ?? 0) === 0
     )
     {
     <div class="no-data-message">

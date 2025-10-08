@@ -61,8 +61,8 @@ export class EditTeamModalComponent implements OnInit {
   private loadAvailableMatches(): void {
     this.matchService.getMatches({ page: 0, pageSize: 50, sort: 'kickoff', order: 'asc' }).subscribe({
       next: (response) => {
-        // Access items from the nested data structure
-        const items = response.data?.items || [];
+        // Access items from the unwrapped response structure
+        const items = response.items || [];
         
         // Filter for scheduled matches that haven't occurred yet
         let availableMatches = items.filter((match: MatchResponse) => 

@@ -67,9 +67,9 @@ export class ArticleService {
    * Get all articles
    */
   /**
-   * Use this.articlesResource.value()?.data?.items to access articles
+   * Use this.articlesResource.value()?.items to access articles
    */
-  readonly articlesResource = httpResource<{ data: PaginatedResponse<ArticleResponse> }>(() => ({
+  readonly articlesResource = httpResource<PaginatedResponse<ArticleResponse>>(() => ({
     url: this.baseUrl,
     params: { page: '0', pageSize: '6', sort: 'date', order: 'desc' }
   }));
@@ -79,7 +79,7 @@ export class ArticleService {
  * Factory for signal-powered paginated articles resource
  */
   getArticlesResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<ArticleResponse> }>(() => ({
+    return httpResource<PaginatedResponse<ArticleResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

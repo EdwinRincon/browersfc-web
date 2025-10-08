@@ -80,9 +80,9 @@
     }
 
     <!-- Teams table/cards -->
-      @if (!paginatedTeams.isLoading() && !paginatedTeams.error() && (paginatedTeams.value()?.data?.items?.length ?? 0) > 0) {
-        @let items = paginatedTeams.value()?.data?.items ?? [];
-        @let total_count = paginatedTeams.value()?.data?.total_count ?? 0;
+      @if (!paginatedTeams.isLoading() && !paginatedTeams.error() && (paginatedTeams.value()?.items?.length ?? 0) > 0) {
+        @let items = paginatedTeams.value()?.items ?? [];
+        @let total_count = paginatedTeams.value()?.total_count ?? 0;
       <!-- Desktop Table View -->
       @if (!isMobile()) {
         <div class="overflow-x-auto border border-browers-light-grey rounded-lg md:rounded-xl">
@@ -302,7 +302,7 @@
     }
 
     <!-- No data message -->
-    @if (!paginatedTeams.isLoading() && !paginatedTeams.error() && (paginatedTeams.value()?.data?.items?.length ?? 0) === 0) {
+    @if (!paginatedTeams.isLoading() && !paginatedTeams.error() && (paginatedTeams.value()?.items?.length ?? 0) === 0) {
       <div class="text-center p-4 md:p-6 text-browers-steel-grey italic text-sm md:text-base">
         <mat-icon class="text-browers-silver text-6xl mb-4">groups</mat-icon>
         <p class="text-browers-steel-grey text-lg">No teams found.</p>

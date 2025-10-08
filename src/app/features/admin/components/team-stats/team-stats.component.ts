@@ -40,12 +40,12 @@ export class TeamStatsComponent implements OnInit, OnDestroy, AfterViewInit {
   // Signal-based resource for paginated team stats
   protected readonly paginatedTeamStats = this.teamStatsService.getTeamStatsResource(this.paginationParams);
 
-  // Helpers for items and total count
+  // Helpers for items and total count  
   protected get paginatedItems() {
-    return this.paginatedTeamStats.value()?.data.items ?? [];
+    return this.paginatedTeamStats.value()?.items ?? [];
   }
   protected get paginatedTotal() {
-    return this.paginatedTeamStats.value()?.data.total_count ?? 0;
+    return this.paginatedTeamStats.value()?.total_count ?? 0;
   }
 
   private readonly resizeListener = () => this.checkScreenSize();

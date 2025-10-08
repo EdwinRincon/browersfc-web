@@ -39,12 +39,12 @@ export class ArticlesComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // Helper to get items from resource
   protected get paginatedItems() {
-    return this.paginatedArticles.value()?.data.items ?? [];
+    return this.paginatedArticles.value()?.items ?? [];
   }
 
   // Helper to get total count from resource
   protected get paginatedTotal() {
-    return this.paginatedArticles.value()?.data.total_count ?? 0;
+    return this.paginatedArticles.value()?.total_count ?? 0;
   }
 
   private readonly resizeListener = () => this.checkScreenSize();

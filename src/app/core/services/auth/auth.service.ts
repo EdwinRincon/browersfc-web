@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { tap, map, catchError } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
-import { UserResponse, GoogleAuthUrlResponse, ApiSuccessResponse } from '../../models';
+import { UserResponse, GoogleAuthUrlResponse } from '../../models';
 
 export interface AppError {
   message: string;
@@ -40,15 +40,16 @@ export class AuthService {
       return throwError(() => ({ message: 'API URL is not configured', errorType: 'client', originalError: null } as AppError));
     }
 
-    return this.http.get<ApiSuccessResponse<GoogleAuthUrlResponse>>(`${this.baseUrl}/users/auth/google`).pipe(
-      map(res => res.data),
+    return this.http.get<GoogleAuthUrlResponse>(`${this.baseUrl}/users/auth/google`).pipe(
+      tap(res => console.log('[DEBUG] Raw HTTP response:', res)),
       catchError(err => this.handleError(err))
     );
   }
 
   loginWithGoogle(): Observable<void> {
     return this.getGoogleAuthUrl().pipe(
-      tap(({ url }) => {
+      tap((res: GoogleAuthUrlResponse) => {
+        const url = res?.url;
         if (!url) {
           throw new Error('Google OAuth URL is undefined');
         }
@@ -65,8 +66,7 @@ export class AuthService {
       return throwError(() => ({ message: 'API URL is not configured', errorType: 'client', originalError: null } as AppError));
     }
 
-    return this.http.get<ApiSuccessResponse<UserResponse>>(`${this.baseUrl}/users/me`).pipe(
-      map(res => res.data),
+    return this.http.get<UserResponse>(`${this.baseUrl}/users/me`).pipe(
       tap(user => this.setAuthenticated(user)),
       catchError(err => {
         this.setUnauthenticated();

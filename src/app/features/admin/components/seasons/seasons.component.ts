@@ -39,12 +39,12 @@ export class SeasonsComponent implements OnInit, OnDestroy, AfterViewInit {
 
   // Helper to get items from resource
   protected get paginatedItems() {
-    return this.paginatedSeasons.value()?.data.items ?? [];
+    return this.paginatedSeasons.value()?.items ?? [];
   }
 
   // Helper to get total count from resource
   protected get paginatedTotal() {
-    return this.paginatedSeasons.value()?.data.total_count ?? 0;
+    return this.paginatedSeasons.value()?.total_count ?? 0;
   }
 
   private readonly resizeListener = () => this.checkScreenSize();

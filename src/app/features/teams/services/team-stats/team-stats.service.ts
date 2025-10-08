@@ -81,7 +81,7 @@ export class TeamStatsService {
    * Signal-based resource for paginated team stats
    */
   getTeamStatsResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<TeamStatsResponse> }>(() => ({
+    return httpResource<PaginatedResponse<TeamStatsResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {
@@ -96,7 +96,7 @@ export class TeamStatsService {
   /**
    * Classic resource for all team stats
    */
-  readonly teamStatsResource = httpResource<{ data: PaginatedResponse<TeamStatsResponse> }>(() => ({
+  readonly teamStatsResource = httpResource<PaginatedResponse<TeamStatsResponse>>(() => ({
     url: this.baseUrl,
     params: { page: '0', pageSize: '15', sort: 'rank', order: 'asc' }
   }));

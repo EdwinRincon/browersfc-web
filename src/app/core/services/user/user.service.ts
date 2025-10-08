@@ -57,7 +57,7 @@ export class UserService {
    * Signal-powered paginated users resource
    */
   getUsersResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<UserResponse> }>(() => ({
+    return httpResource<PaginatedResponse<UserResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

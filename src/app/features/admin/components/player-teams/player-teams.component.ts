@@ -26,8 +26,8 @@ export class PlayerTeamsComponent {
 
   protected readonly paginatedPlayerTeams = this.playerTeamsService.getPlayerTeamsResource(this.paginationParams);
 
-  protected readonly totalCount = computed(() => this.paginatedPlayerTeams.value()?.data?.total_count ?? 0);
-  protected readonly playerTeamsArray = computed(() => this.paginatedPlayerTeams.value()?.data?.items ?? []);
+  protected readonly totalCount = computed(() => this.paginatedPlayerTeams.value()?.total_count ?? 0);
+  protected readonly playerTeamsArray = computed(() => this.paginatedPlayerTeams.value()?.items ?? []);
 
   protected readonly displayedColumns = ['player', 'team', 'period', 'status', 'actions'];
   protected readonly pageSizeOptions = [10, 20, 50];

@@ -31,11 +31,9 @@ export class TeamService {
       sort: params.sort || 'full_name',
       order: params.order || 'asc'
     };
-    return this.http.get<{ data: PaginatedResponse<TeamResponse> }>(
+    return this.http.get<PaginatedResponse<TeamResponse>>(
       this.baseUrl,
       { params: queryParams }
-    ).pipe(
-      map(response => response.data)
     );
   }
 
@@ -43,10 +41,8 @@ export class TeamService {
    * Get a specific team by ID
    */
   getTeamById(id: number): Observable<TeamResponse> {
-    return this.http.get<{ data: TeamResponse }>(
+    return this.http.get<TeamResponse>(
       `${this.baseUrl}/${id}`
-    ).pipe(
-      map(response => response.data)
     );
   }
 
@@ -54,11 +50,9 @@ export class TeamService {
    * Create a new team (admin only)
    */
   createTeam(teamData: CreateTeamRequest): Observable<TeamResponse> {
-    return this.http.post<{ data: TeamResponse }>(
+    return this.http.post<TeamResponse>(
       this.adminBaseUrl,
       teamData
-    ).pipe(
-      map(response => response.data)
     );
   }
 
@@ -66,11 +60,9 @@ export class TeamService {
    * Update an existing team (admin only)
    */
   updateTeam(id: number, teamData: UpdateTeamRequest): Observable<TeamResponse> {
-    return this.http.put<{ data: TeamResponse }>(
+    return this.http.put<TeamResponse>(
       `${this.adminBaseUrl}/${id}`,
       teamData
-    ).pipe(
-      map(response => response.data)
     );
   }
 
@@ -92,7 +84,7 @@ export class TeamService {
    * Signal-powered paginated teams resource
    */
   getTeamsResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<TeamResponse> }>(() => ({
+    return httpResource<PaginatedResponse<TeamResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

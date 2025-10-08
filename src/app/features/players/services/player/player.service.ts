@@ -73,7 +73,7 @@ export class PlayerService {
    * Signal-powered paginated players resource
    */
   getPlayersResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<PlayerResponse> }>(() => ({
+    return httpResource<PaginatedResponse<PlayerResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

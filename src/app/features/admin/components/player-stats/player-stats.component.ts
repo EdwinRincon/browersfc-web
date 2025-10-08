@@ -39,11 +39,11 @@ export class PlayerStatsComponent implements OnDestroy {
 
   // Getters for items and total
   protected get paginatedItems() {
-    return this.paginatedPlayerStats.value()?.data.items ?? [];
+    return this.paginatedPlayerStats.value()?.items ?? [];
   }
 
   protected get paginatedTotal() {
-    return this.paginatedPlayerStats.value()?.data.total_count ?? 0;
+    return this.paginatedPlayerStats.value()?.total_count ?? 0;
   }
 
   constructor() {

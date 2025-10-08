@@ -44,10 +44,10 @@ export class LineupsComponent implements OnInit, AfterViewInit, OnDestroy {
 
   // Helpers for resource state
   protected get paginatedItems() {
-    return this.paginatedLineups.value()?.data.items ?? [];
+    return this.paginatedLineups.value()?.items ?? [];
   }
   protected get paginatedTotal() {
-    return this.paginatedLineups.value()?.data.total_count ?? 0;
+    return this.paginatedLineups.value()?.total_count ?? 0;
   }
 
   // Error signal for save errors

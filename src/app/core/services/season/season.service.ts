@@ -90,7 +90,7 @@ export class SeasonService {
    * Signal-powered paginated seasons resource
    */
   getSeasonsResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<SeasonResponse> }>(() => ({
+    return httpResource<PaginatedResponse<SeasonResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

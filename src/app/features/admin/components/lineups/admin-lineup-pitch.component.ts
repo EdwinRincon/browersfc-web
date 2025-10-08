@@ -58,7 +58,7 @@ export class AdminLineupPitchComponent {
 private loadPlayers(): void {
   this.playerService.getPlayers({ page: 0, pageSize: 30 }).subscribe({
     next: (resp) => {
-      const items = (resp as any).data?.items ?? resp.items ?? [];
+      const items = resp.items ?? [];
       const shorts = items.map((player: PlayerResponse) => ({
         id: player.id,
         nick_name: player.nick_name,
@@ -78,7 +78,7 @@ private loadPlayers(): void {
   private loadMatches(): void {
     this.matchService.getMatches({ page: 0, pageSize: 20, sort: 'kickoff', order: 'desc' }).subscribe({
       next: (resp) => {
-        const items = resp.data?.items ?? [];
+        const items = resp.items ?? [];
         this.matchOptions.set(
           items.filter((m: MatchResponse) => ['scheduled', 'in_progress'].includes(m.status))
         );

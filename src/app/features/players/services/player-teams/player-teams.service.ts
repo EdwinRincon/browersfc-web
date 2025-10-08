@@ -37,7 +37,7 @@ export class PlayerTeamsService {
   }
 
   getPlayerTeamsResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<PlayerTeamResponse> }>(() => ({
+    return httpResource<PaginatedResponse<PlayerTeamResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {

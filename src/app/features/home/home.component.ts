@@ -30,7 +30,7 @@ export class HomeComponent implements OnInit {
     this.articleService.getArticles({ page: 0, pageSize: 6, sort: 'date', order: 'desc' })
       .subscribe({
         next: (resp: any) => {
-          this.articles.set(resp.data?.items || []);
+          this.articles.set(resp.items || []);
           this.isLoading.set(false);
         },
         error: () => {

@@ -81,10 +81,10 @@
     @if (
     !paginatedSeasons.isLoading() &&
     !paginatedSeasons.error() &&
-    (paginatedSeasons.value()?.data?.items?.length ?? 0) > 0
+    (paginatedSeasons.value()?.items?.length ?? 0) > 0
     ) {
-    @let items = paginatedSeasons.value()?.data?.items ?? [];
-    @let total_count = paginatedSeasons.value()?.data?.total_count ?? 0;
+    @let items = paginatedSeasons.value()?.items ?? [];
+    @let total_count = paginatedSeasons.value()?.total_count ?? 0;
     <!-- Desktop Table View -->
     @if (!isMobile()) {
     <div class="table-container">
@@ -236,7 +236,7 @@
     @if (
     !paginatedSeasons.isLoading() &&
     !paginatedSeasons.error() &&
-    (paginatedSeasons.value()?.data?.items?.length ?? 0) === 0
+    (paginatedSeasons.value()?.items?.length ?? 0) === 0
     ) {
     <div class="no-data-message">
       <mat-icon class="text-browers-silver text-6xl mb-4">calendar_today</mat-icon>

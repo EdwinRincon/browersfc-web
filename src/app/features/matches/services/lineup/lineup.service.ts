@@ -73,9 +73,9 @@ export class LineupService {
 
   /**
    * Signal-powered resource for paginated lineups
-   * Use .value()?.data.items to access lineups
+   * Use .value()?.items to access lineups
    */
-  readonly lineupsResource = httpResource<{ data: PaginatedResponse<LineupResponse> }>(() => ({
+  readonly lineupsResource = httpResource<PaginatedResponse<LineupResponse>>(() => ({
     url: this.baseUrl,
     params: { page: '0', pageSize: '10', sort: 'created_at', order: 'desc' }
   }));
@@ -84,7 +84,7 @@ export class LineupService {
    * Factory for signal-powered paginated lineups resource
    */
   getLineupsResource(paginationParams: Signal<PaginationParams>) {
-    return httpResource<{ data: PaginatedResponse<LineupResponse> }>(() => ({
+    return httpResource<PaginatedResponse<LineupResponse>>(() => ({
       url: this.baseUrl,
       method: 'GET',
       params: {
