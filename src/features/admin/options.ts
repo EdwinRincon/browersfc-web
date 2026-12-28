@@ -15,9 +15,14 @@ import type { SelectOption } from "./form-fields";
 
 /** Options of the selects that reference other entities, loaded once per request. */
 
+export const getSeasons = cache(() => seasonsResource.listAll({ sort: "year", order: "desc" }));
+
 export const getSeasonOptions = cache(async (): Promise<SelectOption[]> => {
-  const seasons = await seasonsResource.listAll({ sort: "year", order: "desc" });
-  return seasons.map(({ id, year }) => ({ value: String(id), label: seasonLabel(year) }));
+  const seasons = await getSeasons();
+  return seasons.map(({ id, year, is_current }) => ({
+    value: String(id),
+    label: is_current ? `${seasonLabel(year)} (actual)` : seasonLabel(year),
+  }));
 });
 
 export const getTeamOptions = cache(async (): Promise<SelectOption[]> => {

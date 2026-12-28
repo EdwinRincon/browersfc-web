@@ -11,9 +11,11 @@ import { articleSchema } from "./schema";
 interface ArticleDialogProps {
   article?: Article;
   seasons: SelectOption[];
+  /** Season of the new articles. */
+  defaultSeason?: number;
 }
 
-export function ArticleDialog({ article, seasons }: ArticleDialogProps) {
+export function ArticleDialog({ article, seasons, defaultSeason }: ArticleDialogProps) {
   const fields: FormField[] = [
     { name: "title", label: "Título", type: "text", wide: true },
     { name: "content", label: "Contenido", type: "textarea", wide: true },
@@ -32,7 +34,7 @@ export function ArticleDialog({ article, seasons }: ArticleDialogProps) {
         title: article?.title ?? "",
         content: article?.content ?? "",
         date: toDateInput(article?.date),
-        season_id: String(article?.season.id ?? ""),
+        season_id: String(article?.season.id ?? defaultSeason ?? ""),
         img_banner: article?.img_banner ?? "",
       }}
       save={saveArticle}

@@ -16,7 +16,7 @@ import {
 import type { Paginated } from "@/types/api";
 
 import type { EntityId } from "../action-result";
-import { nextSortOrder, PAGE_SIZE, type ListParams } from "../list-params";
+import { listQuery, nextSortOrder, PAGE_SIZE, type ListParams } from "../list-params";
 
 export interface Column<T> {
   header: string;
@@ -31,12 +31,12 @@ interface DataTableProps<T> {
   columns: readonly Column<T>[];
   data: Paginated<T>;
   params: ListParams;
-  rowActions: (row: T) => ReactNode;
+  /** Buttons of each row. Without them, the table is read-only. */
+  rowActions?: (row: T) => ReactNode;
 }
 
 function listHref(params: ListParams): Route {
-  const search = new URLSearchParams({ ...params, page: String(params.page) });
-  return `?${search}` as Route;
+  return listQuery(params) as Route;
 }
 
 function SortableHeader({
@@ -54,7 +54,12 @@ function SortableHeader({
 
   return (
     <Link
-      href={listHref({ page: 1, sort: sortKey, order: nextSortOrder(params, sortKey) })}
+      href={listHref({
+        ...params,
+        page: 1,
+        sort: sortKey,
+        order: nextSortOrder(params, sortKey),
+      })}
       className="inline-flex items-center gap-1 hover:underline"
     >
       {children}
@@ -95,9 +100,11 @@ export function DataTable<T extends { id: EntityId }>({
                   )}
                 </TableHead>
               ))}
-              <TableHead>
-                <span className="sr-only">Acciones</span>
-              </TableHead>
+              {rowActions && (
+                <TableHead>
+                  <span className="sr-only">Acciones</span>
+                </TableHead>
+              )}
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -106,15 +113,17 @@ export function DataTable<T extends { id: EntityId }>({
                 {columns.map((column) => (
                   <TableCell key={column.header}>{column.cell(row)}</TableCell>
                 ))}
-                <TableCell>
-                  <div className="flex justify-end gap-1">{rowActions(row)}</div>
-                </TableCell>
+                {rowActions && (
+                  <TableCell>
+                    <div className="flex justify-end gap-1">{rowActions(row)}</div>
+                  </TableCell>
+                )}
               </TableRow>
             ))}
             {data.items.length === 0 && (
               <TableRow>
                 <TableCell
-                  colSpan={columns.length + 1}
+                  colSpan={columns.length + (rowActions ? 1 : 0)}
                   className="h-32 text-center text-muted-foreground"
                 >
                   No hay registros.

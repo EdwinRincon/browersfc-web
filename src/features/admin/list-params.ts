@@ -1,12 +1,19 @@
-type SearchParams = Record<string, string | string[] | undefined>;
+export type SearchParams = Record<string, string | string[] | undefined>;
 
 export type SortOrder = "asc" | "desc";
+
+/** IDs that narrow a list down. */
+export interface ListFilters {
+  season?: number;
+  team?: number;
+}
 
 export interface ListParams {
   /** One-based, as shown in the URL. */
   page: number;
   sort: string;
   order: SortOrder;
+  filters?: ListFilters;
 }
 
 export interface Sorting {
@@ -34,6 +41,30 @@ export function parseListParams(searchParams: SearchParams, defaults: Sorting): 
     sort: hasValidSort ? sort : defaults.sort,
     order: hasValidSort && (order === "asc" || order === "desc") ? order : defaults.order,
   };
+}
+
+/** Picks the season in the URL or, without a valid one, the current season or the newest. */
+export function pickSeason<T extends { id: number; year: number; is_current: boolean }>(
+  seasons: readonly T[],
+  requested: SearchParams[string],
+): T | undefined {
+  return (
+    seasons.find((season) => String(season.id) === first(requested)) ??
+    seasons.find((season) => season.is_current) ??
+    seasons.toSorted((a, b) => b.year - a.year)[0]
+  );
+}
+
+/** Address of a list in the given state. */
+export function listQuery({ filters, page, sort, order }: ListParams): string {
+  const search = new URLSearchParams();
+  for (const [key, id] of Object.entries(filters ?? {})) {
+    if (id !== undefined) search.set(key, String(id));
+  }
+  search.set("page", String(page));
+  search.set("sort", sort);
+  search.set("order", order);
+  return `?${search}`;
 }
 
 export function nextSortOrder(params: ListParams, key: string): SortOrder {

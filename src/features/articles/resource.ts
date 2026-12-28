@@ -13,7 +13,7 @@ export const articlesResource = createAdminResource<Article, z.output<typeof art
 );
 
 export const articlesSorting: Sorting = {
-  keys: ["title", "season", "date", "updated_at"],
+  keys: ["title", "date", "updated_at"],
   sort: "date",
   order: "desc",
 };
