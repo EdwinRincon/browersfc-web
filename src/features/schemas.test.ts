@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 
+import { EMPTY_LINE } from "./lineups/player-line";
+import { matchPlayersSchema } from "./lineups/schema";
 import { matchSchema } from "./matches/schema";
 import { playerSchema } from "./players/schema";
 import { seasonSchema } from "./seasons/schema";
@@ -95,6 +97,25 @@ describe("form schemas", () => {
     const place = { player_id: "1", team_id: "2", season_id: "3", squad_number: "" };
     expect(squadPlaceSchema.parse(place).squad_number).toBeNull();
     expect(squadPlaceSchema.safeParse({ ...place, squad_number: "100" }).success).toBe(false);
+  });
+
+  it("checks the players of a match", () => {
+    const player = (player_id: number, starting = true) => ({
+      ...EMPTY_LINE,
+      player_id,
+      team_id: 1,
+      position: "del" as const,
+      starting,
+    });
+    const isValid = (players: ReturnType<typeof player>[], mvp: number | null = null) =>
+      matchPlayersSchema.safeParse({ players, mvp_player_id: mvp }).success;
+    const seven = [1, 2, 3, 4, 5, 6, 7].map((id) => player(id));
+
+    expect(isValid([])).toBe(true);
+    expect(isValid([...seven, player(8, false)], 8)).toBe(true);
+    expect(isValid([...seven, player(8)])).toBe(false);
+    expect(isValid([player(1), player(1, false)])).toBe(false);
+    expect(isValid([player(1)], 2)).toBe(false);
   });
 
   it("accepts a new user without the optional fields", () => {

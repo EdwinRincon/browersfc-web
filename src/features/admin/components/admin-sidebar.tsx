@@ -3,7 +3,6 @@
 import {
   CalendarDaysIcon,
   ChartColumnIcon,
-  ClipboardListIcon,
   HomeIcon,
   NewspaperIcon,
   ShieldIcon,
@@ -17,6 +16,7 @@ import {
 import type { Route } from "next";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Suspense } from "react";
 
 import {
   Sidebar,
@@ -45,16 +45,12 @@ const ADMIN_LINKS: readonly AdminLink[] = [
   { href: "/admin/players", label: "Jugadores", icon: UsersIcon },
   { href: "/admin/squads", label: "Plantillas", icon: ShirtIcon },
   { href: "/admin/matches", label: "Partidos", icon: SwordsIcon },
-  { href: "/admin/lineups", label: "Alineaciones", icon: ClipboardListIcon },
   { href: "/admin/standings", label: "Clasificación", icon: TrophyIcon },
   { href: "/admin/player-stats", label: "Estadísticas", icon: ChartColumnIcon },
   { href: "/admin/articles", label: "Noticias", icon: NewspaperIcon },
 ];
 
 export function AdminSidebar() {
-  const pathname = usePathname();
-  const { setOpenMobile } = useSidebar();
-
   return (
     <Sidebar collapsible="icon">
       <SidebarHeader>
@@ -66,21 +62,11 @@ export function AdminSidebar() {
         <SidebarGroup>
           <SidebarGroupLabel>Administración</SidebarGroupLabel>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {ADMIN_LINKS.map(({ href, label, icon: Icon }) => (
-                <SidebarMenuItem key={href}>
-                  <SidebarMenuButton
-                    isActive={pathname === href}
-                    tooltip={label}
-                    onClick={() => setOpenMobile(false)}
-                    render={<Link href={href} />}
-                  >
-                    <Icon />
-                    <span>{label}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+            {/* The address is unknown while prerendering a dynamic route. Only the links wait for
+                it: the sidebar itself must hydrate together with its provider. */}
+            <Suspense fallback={<AdminLinks />}>
+              <CurrentAdminLinks />
+            </Suspense>
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
@@ -95,5 +81,31 @@ export function AdminSidebar() {
         </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
+  );
+}
+
+function CurrentAdminLinks() {
+  return <AdminLinks pathname={usePathname()} />;
+}
+
+function AdminLinks({ pathname }: { pathname?: string }) {
+  const { setOpenMobile } = useSidebar();
+
+  return (
+    <SidebarMenu>
+      {ADMIN_LINKS.map(({ href, label, icon: Icon }) => (
+        <SidebarMenuItem key={href}>
+          <SidebarMenuButton
+            isActive={pathname === href || pathname?.startsWith(`${href}/`)}
+            tooltip={label}
+            onClick={() => setOpenMobile(false)}
+            render={<Link href={href} />}
+          >
+            <Icon />
+            <span>{label}</span>
+          </SidebarMenuButton>
+        </SidebarMenuItem>
+      ))}
+    </SidebarMenu>
   );
 }

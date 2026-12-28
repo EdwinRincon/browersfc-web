@@ -124,16 +124,6 @@ export interface Match extends MatchShort, Timestamps {
   mvp_player?: PlayerShort;
 }
 
-export interface Lineup extends Timestamps {
-  id: number;
-  position: PlayerPosition;
-  player_id: number;
-  player: PlayerShort;
-  match_id: number;
-  match: MatchShort;
-  starting: boolean;
-}
-
 /** A player in the lineup of a match, with what the player did in it. */
 export interface MatchPlayer {
   player: PlayerShort;

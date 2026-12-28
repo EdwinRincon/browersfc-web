@@ -1,25 +1,20 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { toast } from "sonner";
+import { useId, useState } from "react";
 
-import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
-import { Spinner } from "@/components/ui/spinner";
 import { POSITION_LABELS } from "@/lib/labels";
-import type { Lineup, PlayerShort } from "@/types/api";
+import type { PlayerShort } from "@/types/api";
 
-import { saveMatchLineup } from "./actions";
 import {
-  createBoard,
   FORMATION_NAMES,
   FORMATIONS,
   selectedPlayers,
   setSlot,
   STARTER_COUNT,
   starterCount,
-  toLineupEntries,
+  type Board,
   type Formation,
   type SlotRef,
 } from "./board";
@@ -27,18 +22,18 @@ import { LineupSlot } from "./lineup-slot";
 import { PlayerPicker } from "./player-picker";
 
 interface LineupBuilderProps {
-  matchId: number;
-  savedLineup: Lineup[];
+  board: Board;
+  /** Squad of the team. */
   players: PlayerShort[];
+  onChange: (board: Board) => void;
 }
 
-export function LineupBuilder({ matchId, savedLineup, players }: LineupBuilderProps) {
-  const [board, setBoard] = useState(() => createBoard(savedLineup));
+/** Pitch and bench of one team. */
+export function LineupBuilder({ board, players, onChange }: LineupBuilderProps) {
+  const formationId = useId();
   const [openSlot, setOpenSlot] = useState<SlotRef | null>(null);
-  const [isPending, startTransition] = useTransition();
 
   const names = new Map(players.map((player) => [player.id, player.nick_name]));
-  const starters = starterCount(board);
 
   const slotProps = (slot: SlotRef, label: string) => {
     const player = board[slot.group][slot.index] ?? null;
@@ -46,30 +41,20 @@ export function LineupBuilder({ matchId, savedLineup, players }: LineupBuilderPr
       label,
       playerName: player === null ? undefined : (names.get(player) ?? `#${player}`),
       onSelect: () => setOpenSlot(slot),
-      onClear: () => setBoard(setSlot(board, slot, null)),
+      onClear: () => onChange(setSlot(board, slot, null)),
     };
   };
 
-  const save = () =>
-    startTransition(async () => {
-      const result = await saveMatchLineup({ matchId, entries: toLineupEntries(board, players) });
-      if (result.ok) {
-        toast.success("Alineación guardada");
-      } else {
-        toast.error(result.message);
-      }
-    });
-
   return (
-    <section aria-label="Alineación" className="max-w-md space-y-4">
+    <div className="w-full max-w-md space-y-4">
       <div className="flex items-end justify-between gap-4">
         <Field className="w-32">
-          <FieldLabel htmlFor="lineup-formation">Formación</FieldLabel>
+          <FieldLabel htmlFor={formationId}>Formación</FieldLabel>
           <NativeSelect
-            id="lineup-formation"
+            id={formationId}
             className="w-full"
             value={board.formation}
-            onChange={(event) => setBoard({ ...board, formation: event.target.value as Formation })}
+            onChange={(event) => onChange({ ...board, formation: event.target.value as Formation })}
           >
             {FORMATION_NAMES.map((name) => (
               <NativeSelectOption key={name} value={name}>
@@ -79,12 +64,8 @@ export function LineupBuilder({ matchId, savedLineup, players }: LineupBuilderPr
           </NativeSelect>
         </Field>
         <p className="pb-1 text-sm text-muted-foreground" aria-live="polite">
-          {starters}/{STARTER_COUNT} titulares
+          {starterCount(board)}/{STARTER_COUNT} titulares
         </p>
-        <Button disabled={starters < STARTER_COUNT || isPending} onClick={save}>
-          {isPending && <Spinner />}
-          Guardar alineación
-        </Button>
       </div>
 
       <div className="relative aspect-3/4 overflow-hidden rounded-2xl border-4 border-green-800 bg-linear-to-br from-green-600 to-green-700">
@@ -104,7 +85,7 @@ export function LineupBuilder({ matchId, savedLineup, players }: LineupBuilderPr
       </div>
 
       <div>
-        <h2 className="mb-2 text-sm font-medium">Suplentes</h2>
+        <h3 className="mb-2 text-sm font-medium">Suplentes</h3>
         <div className="flex flex-wrap gap-2">
           {board.substitutes.map((_, index) => (
             <LineupSlot
@@ -121,10 +102,10 @@ export function LineupBuilder({ matchId, savedLineup, players }: LineupBuilderPr
         unavailable={selectedPlayers(board)}
         onClose={() => setOpenSlot(null)}
         onPick={(playerId) => {
-          if (openSlot) setBoard(setSlot(board, openSlot, playerId));
+          if (openSlot) onChange(setSlot(board, openSlot, playerId));
           setOpenSlot(null);
         }}
       />
-    </section>
+    </div>
   );
 }

@@ -1,4 +1,4 @@
-import type { Lineup, PlayerPosition, PlayerShort } from "@/types/api";
+import type { MatchPlayer, PlayerPosition, PlayerShort } from "@/types/api";
 
 /** Place of a starter on the pitch, as percentages from the top left corner. */
 export interface PitchSlot {
@@ -44,6 +44,9 @@ export interface Board {
   substitutes: readonly (PlayerId | null)[];
 }
 
+/** What the board needs to know about each player of a saved lineup. */
+export type LineupPlayer = Pick<MatchPlayer, "player" | "position" | "starting">;
+
 export interface SlotRef {
   group: "starters" | "substitutes";
   index: number;
@@ -55,15 +58,15 @@ export interface LineupEntry {
   starting: boolean;
 }
 
-function bestFormation(starters: readonly Lineup[]): Formation {
+function bestFormation(starters: readonly LineupPlayer[]): Formation {
   const positions = new Set(starters.map((lineup) => lineup.position));
   const score = (formation: Formation) =>
     FORMATIONS[formation].filter((slot) => positions.has(slot.position)).length;
   return FORMATION_NAMES.reduce((best, name) => (score(name) > score(best) ? name : best));
 }
 
-/** Places the saved lineup of a match on the board. */
-export function createBoard(lineups: readonly Lineup[]): Board {
+/** Places the saved lineup of a team on the board. */
+export function createBoard(lineups: readonly LineupPlayer[]): Board {
   const starting = lineups.filter((lineup) => lineup.starting);
   const formation = bestFormation(starting);
 
@@ -73,8 +76,8 @@ export function createBoard(lineups: readonly Lineup[]): Board {
     const index = FORMATIONS[formation].findIndex(
       (slot, slotIndex) => slot.position === lineup.position && starters[slotIndex] === null,
     );
-    if (index === -1) withoutSlot.push(lineup.player_id);
-    else starters[index] = lineup.player_id;
+    if (index === -1) withoutSlot.push(lineup.player.id);
+    else starters[index] = lineup.player.id;
   }
   for (const [index, player] of starters.entries()) {
     starters[index] = player ?? withoutSlot.shift() ?? null;
@@ -82,7 +85,7 @@ export function createBoard(lineups: readonly Lineup[]): Board {
 
   const substitutes: (PlayerId | null)[] = [
     ...withoutSlot,
-    ...lineups.filter((lineup) => !lineup.starting).map((lineup) => lineup.player_id),
+    ...lineups.filter((lineup) => !lineup.starting).map((lineup) => lineup.player.id),
   ];
   while (substitutes.length < MIN_SUBSTITUTE_SLOTS) substitutes.push(null);
 
@@ -118,34 +121,4 @@ export function toLineupEntries(board: Board, players: readonly PlayerShort[]): 
   return [...starters, ...substitutes].filter(
     (entry): entry is LineupEntry => entry.player_id !== null && entry.position !== undefined,
   );
-}
-
-export interface LineupChanges {
-  create: LineupEntry[];
-  update: { id: number; entry: LineupEntry }[];
-  remove: number[];
-}
-
-/** Finds the writes that turn the saved lineup of a match into the wanted one. */
-export function planLineupChanges(
-  saved: readonly Lineup[],
-  wanted: readonly LineupEntry[],
-): LineupChanges {
-  const pending = new Map(wanted.map((entry) => [entry.player_id, entry]));
-  const changes: LineupChanges = { create: [], update: [], remove: [] };
-
-  for (const lineup of saved) {
-    const entry = pending.get(lineup.player_id);
-    if (!entry) {
-      changes.remove.push(lineup.id);
-      continue;
-    }
-    pending.delete(lineup.player_id);
-    if (entry.position !== lineup.position || entry.starting !== lineup.starting) {
-      changes.update.push({ id: lineup.id, entry });
-    }
-  }
-
-  changes.create.push(...pending.values());
-  return changes;
 }

@@ -1,5 +1,9 @@
+import { ClipboardListIcon } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { AdminPage } from "@/features/admin/components/admin-page";
 import { DataTable, type Column } from "@/features/admin/components/data-table";
 import { DeleteDialog } from "@/features/admin/components/delete-dialog";
@@ -43,7 +47,7 @@ export default function MatchesPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Partidos"
-      description="Programa partidos y actualiza sus resultados."
+      description="Programa partidos, actualiza sus resultados y abre cada uno para poner su alineación."
       actions={<CreateMatch searchParams={searchParams} />}
     >
       <MatchesTable searchParams={searchParams} />
@@ -77,6 +81,13 @@ async function MatchesTable({ searchParams }: Pick<Props, "searchParams">) {
         params={params}
         rowActions={(match) => (
           <>
+            <Link
+              href={`/admin/matches/${match.id}`}
+              aria-label={`Alineación y datos de ${matchLabel(match)}`}
+              className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+            >
+              <ClipboardListIcon />
+            </Link>
             <MatchDialog match={match} {...options} />
             <DeleteDialog
               id={match.id}
