@@ -63,10 +63,8 @@ src/
 └── types/        Tipos de las respuestas de la API
 ```
 
-- Los Server Components leen los datos y las Server Actions los modifican. El navegador nunca llama
-  a la API ni tiene acceso al token de sesión.
-- Las lecturas públicas se guardan en caché unos minutos y se invalidan con cada cambio hecho
-  desde el panel.
+- Los Server Components leen los datos y las Server Actions los modifican.
+- Las lecturas públicas se guardan en caché y se renuevan con cada cambio hecho desde el panel.
 - Las fechas se muestran y se introducen en la hora de Madrid.
 
 Para añadir una entidad al panel, crea en `features/<entidad>` su `schema.ts`, `resource.ts`,
@@ -86,34 +84,22 @@ liga, no solo los nuestros.
 
 ## Despliegue
 
-La web se despliega en Netlify con cada cambio en `main`; `netlify.toml` define la compilación. En el
-panel de Netlify hay que definir `API_URL` con la dirección pública de la API (por ejemplo,
-`https://api.example.com/api`).
-
-El equipo usa el plan **Free (Legacy)** de Netlify, sin tarjeta: al llegar a un límite el servicio se
-detiene, pero no se cobra nada. Para que siga así, no añadas un método de pago ni cambies al plan por
-créditos, que incluye menos tráfico.
-
-| Límite mensual         | Al superarlo                                   |
-| ---------------------- | ---------------------------------------------- |
-| 300 min de compilación | No hay despliegues nuevos; la web sigue activa |
-| 100 GB de tráfico      | La web se pausa                                |
-| 125 000 funciones      | La web se pausa                                |
+Netlify publica cada cambio en `main` con la configuración de `netlify.toml`. Necesita la variable
+`API_URL` con la dirección pública de la API.
 
 ## Acceso
 
-Solo el equipo tiene cuenta, y se entra con passkeys: la huella, la cara o el PIN del dispositivo, sin
-contraseñas. Los visitantes ven toda la web pública sin registrarse.
+Los visitantes ven la web pública sin registrarse. Solo el equipo tiene cuenta: cada persona entra con
+una passkey, que crea desde su enlace de invitación.
 
-1. El primer administrador se crea desde la API con `-invite-admin` (lo explica su README), que
-   muestra un enlace de invitación.
-2. Los demás se crean en **Administración → Usuarios**. El botón de invitar da un enlace que funciona
-   una vez, durante 24 horas.
-3. Quien pierde su dispositivo entra con una invitación nueva, que anula sus passkeys anteriores. En
-   **Mi acceso** cada persona puede añadir un segundo dispositivo para evitarlo.
+- La primera cuenta se crea con `pnpm local admin <correo>` en local. Las demás, desde
+  **Administración → Usuarios**.
+- En **Mi acceso** cada persona gestiona sus dispositivos.
+- Las passkeys pertenecen al dominio de `WEB_ORIGIN`, en la API: si cambia, hay que volver a invitar al
+  equipo.
 
-Los cambios en cuentas y dispositivos piden usar la passkey si han pasado más de 5 minutos.
+## Seguridad
 
-En producción, `WEB_ORIGIN` (en la API) debe ser la dirección de la web, por ejemplo
-`https://browersfc.netlify.app`. **Las passkeys pertenecen a ese dominio:** si cambia, todo el equipo
-necesita invitaciones nuevas, así que conviene elegir el dominio definitivo antes de invitar a nadie.
+Para avisar de una vulnerabilidad, sigue la
+[política de seguridad](https://github.com/EdwinRincon/browers-rest-api/blob/main/SECURITY.md) de la API.
+No abras una incidencia pública.
