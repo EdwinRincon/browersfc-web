@@ -6,7 +6,7 @@ import { toast } from "sonner";
 import type { ActionResult } from "@/features/admin/action-result";
 import type { Goal, Match, PlayerShort, TeamShort } from "@/types/api";
 
-import { addGoal, finishMatch, startMatch, undoLastGoal } from "./actions";
+import { addGoal, finishMatch, startMatch, undoGoal } from "./actions";
 import { ConfirmButton } from "./confirm-button";
 import { goalTeam } from "./goal";
 import { GoalList } from "./goal-list";
@@ -35,9 +35,20 @@ export function LivePanel({ match, goals, players }: LivePanelProps) {
       else toast.error(result.message);
     });
 
+  const lastGoal = live.goals.at(-1);
+
   const goalButton = (team: TeamShort) => {
     const add = (playerId?: number) =>
-      run(() => addGoal(match.id, { team_id: team.id, player_id: playerId }), "Gol anotado");
+      run(
+        // With the last goal, the API rejects a repeated one, for example after losing coverage
+        () =>
+          addGoal(match.id, {
+            team_id: team.id,
+            player_id: playerId,
+            last_goal_id: lastGoal?.id,
+          }),
+        "Gol anotado",
+      );
 
     return team.is_club ? (
       <ScorerDialog
@@ -61,8 +72,6 @@ export function LivePanel({ match, goals, players }: LivePanelProps) {
       </ConfirmButton>
     );
   };
-
-  const lastGoal = live.goals.at(-1);
 
   return (
     <div className="mx-auto max-w-xl space-y-6">
@@ -107,7 +116,9 @@ export function LivePanel({ match, goals, players }: LivePanelProps) {
                   : ""
               }
               confirmLabel="Quitar el gol"
-              onConfirm={() => run(() => undoLastGoal(match.id), "Gol quitado")}
+              onConfirm={() =>
+                lastGoal && run(() => undoGoal(match.id, lastGoal.id), "Gol quitado")
+              }
             >
               Quitar último gol
             </ConfirmButton>

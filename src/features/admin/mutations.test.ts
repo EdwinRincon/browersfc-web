@@ -1,4 +1,4 @@
-import { revalidateTag } from "next/cache";
+import { refresh, revalidateTag } from "next/cache";
 import { beforeEach, expect, test, vi } from "vitest";
 
 import { ApiError } from "@/lib/api/error";
@@ -12,7 +12,7 @@ vi.mock("next/cache", () => ({
   cacheTag: vi.fn(),
 }));
 
-beforeEach(() => vi.mocked(revalidateTag).mockClear());
+beforeEach(() => vi.clearAllMocks());
 
 test("only a successful write renews the public pages", async () => {
   await runRequest(async () => "challenge", "Error");
@@ -30,4 +30,12 @@ test("explains that there were too many attempts", async () => {
     status: 429,
     message: expect.stringContaining("Demasiados intentos"),
   });
+});
+
+test("a conflict reloads the page, because it shows old data", async () => {
+  const conflict = new ApiError(409, { reason: "match_changed" });
+  const result = await runMutation(() => Promise.reject(conflict));
+  expect(result).toMatchObject({ ok: false, message: expect.stringContaining("Vuelve a abrirlo") });
+  expect(refresh).toHaveBeenCalledOnce();
+  expect(revalidateTag).not.toHaveBeenCalled();
 });

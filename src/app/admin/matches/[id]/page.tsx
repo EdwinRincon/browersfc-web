@@ -69,8 +69,10 @@ async function MatchEditor({ params }: Pick<Props, "params">) {
         </Link>
       </p>
       <MatchPlayersEditor
-        key={match.id}
+        // Another version of the match is another set of data to edit
+        key={match.updated_at}
         matchId={match.id}
+        updatedAt={match.updated_at}
         squad={squad}
         goals={match.home_team.is_club ? match.home_goals : match.away_goals}
         savedPlayers={players}

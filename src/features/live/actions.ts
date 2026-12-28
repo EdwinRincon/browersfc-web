@@ -7,7 +7,11 @@ import { runMutation } from "@/features/admin/mutations";
 import { authenticatedRequest } from "@/lib/auth/session";
 
 const idSchema = z.int().positive();
-const goalSchema = z.object({ team_id: idSchema, player_id: idSchema.optional() });
+const goalSchema = z.object({
+  team_id: idSchema,
+  player_id: idSchema.optional(),
+  last_goal_id: idSchema.optional(),
+});
 
 export async function startMatch(matchId: number): Promise<ActionResult> {
   const id = idSchema.parse(matchId);
@@ -30,9 +34,10 @@ export async function addGoal(
   );
 }
 
-export async function undoLastGoal(matchId: number): Promise<ActionResult> {
+export async function undoGoal(matchId: number, goalId: number): Promise<ActionResult> {
   const id = idSchema.parse(matchId);
+  const goal = idSchema.parse(goalId);
   return runMutation(() =>
-    authenticatedRequest(`/admin/matches/${id}/goals/last`, { method: "DELETE" }),
+    authenticatedRequest(`/admin/matches/${id}/goals/${goal}`, { method: "DELETE" }),
   );
 }

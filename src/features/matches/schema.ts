@@ -15,6 +15,8 @@ export const matchSchema = z
     away_team_id: reference,
     home_goals: goals,
     away_goals: goals,
+    /** The one of the match when the form opened. A new match has none. */
+    updated_at: z.string().transform((value) => value || undefined),
   })
   .refine((match) => match.home_team_id !== match.away_team_id, {
     path: ["away_team_id"],

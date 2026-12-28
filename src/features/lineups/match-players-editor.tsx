@@ -18,6 +18,8 @@ import { PlayerLinesTable } from "./player-lines-table";
 
 interface MatchPlayersEditorProps {
   matchId: number;
+  /** Version of the match that is being edited. */
+  updatedAt: string;
   squad: PlayerShort[];
   /** Goals of the club in the result. */
   goals: number;
@@ -30,6 +32,7 @@ interface MatchPlayersEditorProps {
 /** Edits the lineup of the club, what each player did and the MVP, and saves all together. */
 export function MatchPlayersEditor({
   matchId,
+  updatedAt,
   squad,
   goals,
   savedPlayers,
@@ -59,7 +62,7 @@ export function MatchPlayersEditor({
     startTransition(async () => {
       const players = lineup.map(({ entry, line }) => ({ ...line, ...entry }));
       const result = await run(() =>
-        saveMatchPlayers(matchId, { players, mvp_player_id: currentMvp }),
+        saveMatchPlayers(matchId, { players, mvp_player_id: currentMvp, updated_at: updatedAt }),
       );
       if (result.ok) toast.success("Partido guardado");
       else toast.error(result.message);

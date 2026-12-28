@@ -9,6 +9,8 @@ import { PUBLIC_DATA_TAG } from "@/lib/api/public";
 import type { ActionFailure, ActionResult, EntityId, Loaded } from "./action-result";
 import type { AdminResource } from "./resource";
 
+const CONFLICT = 409;
+
 const entityIdSchema = z.union([z.int().positive(), z.uuid()]);
 
 const ERROR_MESSAGES: Record<number, string> = {
@@ -32,6 +34,9 @@ const REASON_MESSAGES: Record<string, string> = {
   not_club_match: "Solo los partidos de nuestro equipo tienen alineación y directo.",
   match_not_pending: "El partido ya ha empezado, ha terminado o está cancelado.",
   match_not_in_play: "El partido no está en juego.",
+  match_changed:
+    "Alguien ha cambiado el partido mientras tanto. Vuelve a abrirlo y repite el cambio.",
+  score_changed: "El marcador ya ha cambiado. Compruébalo antes de volver a anotar.",
   player_not_in_match: "Ese jugador no está en la alineación.",
   too_many_subscriptions: "No caben más avisos por ahora.",
   mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
@@ -70,7 +75,11 @@ export async function runMutation(
   fallbackMessage = "No se han podido guardar los cambios.",
 ): Promise<ActionResult> {
   const result = await runRequest(mutate, fallbackMessage);
-  if (!result.ok) return result;
+  if (!result.ok) {
+    // The page shows data that is no longer the current one
+    if (result.status === CONFLICT) refresh();
+    return result;
+  }
 
   // Keeps the last version of each page until the new one is ready. Without it, a visitor
   // would get an error if the API had gone to sleep since the change

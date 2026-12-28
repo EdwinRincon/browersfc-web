@@ -55,6 +55,7 @@ export function MatchDialog({ match, teams, seasons, defaultSeason }: MatchDialo
         location: match?.location ?? "",
         status: match?.status ?? "scheduled",
         season_id: String(match?.season.id ?? defaultSeason ?? ""),
+        updated_at: match?.updated_at ?? "",
       }}
       save={saveMatch}
     />

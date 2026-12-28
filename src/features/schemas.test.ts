@@ -20,6 +20,7 @@ describe("form schemas", () => {
     away_team_id: "3",
     home_goals: "0",
     away_goals: "0",
+    updated_at: "",
   };
 
   it("converts a match into the API payload", () => {
@@ -102,7 +103,11 @@ describe("form schemas", () => {
       starting,
     });
     const isValid = (players: ReturnType<typeof player>[], mvp: number | null = null) =>
-      matchPlayersSchema.safeParse({ players, mvp_player_id: mvp }).success;
+      matchPlayersSchema.safeParse({
+        players,
+        mvp_player_id: mvp,
+        updated_at: "2026-05-10T12:00:00.123456Z",
+      }).success;
     const seven = [1, 2, 3, 4, 5, 6, 7].map((id) => player(id));
 
     expect(isValid([])).toBe(true);

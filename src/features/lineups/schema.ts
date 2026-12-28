@@ -33,6 +33,8 @@ export const matchPlayersSchema = z
         error: `Puede haber ${STARTER_COUNT} titulares como máximo`,
       }),
     mvp_player_id: id.nullable(),
+    /** The one of the match when its players were read. */
+    updated_at: z.iso.datetime({ offset: true }),
   })
   .refine(
     ({ players, mvp_player_id }) =>
