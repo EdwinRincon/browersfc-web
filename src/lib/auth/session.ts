@@ -49,6 +49,32 @@ export function isAdmin(user: User): boolean {
   return user.role.name === ADMIN_ROLE;
 }
 
+/** What the menu shows of the user. */
+export interface Account {
+  name: string;
+  email: string;
+  image?: string;
+  canAdminister: boolean;
+}
+
+/** Returns the account in use. The pages must keep working, as for a visitor, without the API. */
+export async function getAccount(): Promise<Account | null> {
+  try {
+    const user = await getCurrentUser();
+    return (
+      user && {
+        name: `${user.name} ${user.last_name}`,
+        email: user.username,
+        image: user.img_profile,
+        canAdminister: isAdmin(user),
+      }
+    );
+  } catch (error) {
+    if (isApiError(error)) return null;
+    throw error;
+  }
+}
+
 /** Page where users start after logging in. */
 export function homePath(user: User) {
   return isAdmin(user) ? "/admin/users" : "/";

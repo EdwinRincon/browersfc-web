@@ -15,15 +15,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { logout } from "@/lib/auth/actions";
+import type { Account } from "@/lib/auth/session";
 
-interface AccountDropdownProps {
-  name: string;
-  email: string;
-  image?: string;
-  canAdminister: boolean;
-}
-
-export function AccountDropdown({ name, email, image, canAdminister }: AccountDropdownProps) {
+export function AccountDropdown({ name, email, image, canAdminister }: Account) {
   const [isPending, startTransition] = useTransition();
 
   return (

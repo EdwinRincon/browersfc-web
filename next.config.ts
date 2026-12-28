@@ -36,6 +36,12 @@ const nextConfig: NextConfig = {
   agentRules: false,
   experimental: { agentUpgrade: false },
   cacheComponents: true,
+  cacheLife: {
+    // Changes made in the admin panel renew the pages too. The hourly renewal is for what
+    // changes with time, such as the next match. They never expire, so a visitor always gets
+    // the last version, even while the API is asleep or down.
+    publicData: { stale: 300, revalidate: 3600, expire: 31_536_000 },
+  },
   partialPrefetching: true,
   poweredByHeader: false,
   reactCompiler: true,

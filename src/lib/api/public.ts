@@ -16,7 +16,7 @@ type Query = ApiRequestOptions["query"];
 /** Reads a public endpoint through the shared cache. Returns `null` when it answers 404. */
 export async function getPublic<T>(path: string, query?: Query): Promise<T | null> {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("publicData");
   cacheTag(PUBLIC_DATA_TAG);
 
   try {

@@ -1,12 +1,11 @@
 "use server";
 
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
 import { apiRequest } from "@/lib/api/client";
 import { isApiError } from "@/lib/api/error";
 
-import { SESSION_COOKIE } from "./constants";
+import { deleteSessionCookies } from "./cookies";
 import { getSessionToken } from "./session";
 
 export async function logout(): Promise<void> {
@@ -22,6 +21,6 @@ export async function logout(): Promise<void> {
     }
   }
 
-  (await cookies()).delete(SESSION_COOKIE);
+  await deleteSessionCookies();
   redirect("/");
 }

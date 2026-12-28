@@ -1,6 +1,6 @@
 import "server-only";
 
-import { updateTag } from "next/cache";
+import { refresh, revalidateTag } from "next/cache";
 import { z } from "zod";
 
 import { isApiError, type ApiError } from "@/lib/api/error";
@@ -68,7 +68,10 @@ export async function runMutation(
   const result = await runRequest(mutate, fallbackMessage);
   if (!result.ok) return result;
 
-  updateTag(PUBLIC_DATA_TAG);
+  // Keeps the last version of each page until the new one is ready. Without it, a visitor
+  // would get an error if the API had gone to sleep since the change
+  revalidateTag(PUBLIC_DATA_TAG, "max");
+  refresh();
   return { ok: true };
 }
 

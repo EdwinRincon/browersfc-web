@@ -7,14 +7,13 @@ import type {
   RegistrationResponseJSON,
 } from "@simplewebauthn/browser";
 import { refresh } from "next/cache";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import type { ActionResult, EntityId, Loaded } from "@/features/admin/action-result";
 import { runRequest } from "@/features/admin/mutations";
 import { apiRequest, requestSession } from "@/lib/api/client";
-import { SESSION_COOKIE } from "@/lib/auth/constants";
+import { setSessionCookies } from "@/lib/auth/cookies";
 import { authenticatedRequest, homePath } from "@/lib/auth/session";
 import type { Invitation, User } from "@/types/api";
 
@@ -59,13 +58,7 @@ async function changePasskeys(
 
 async function startSession(path: string, body: unknown): Promise<string> {
   const session = await requestSession(path, body);
-  (await cookies()).set(SESSION_COOKIE, session.token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
-    path: "/",
-    maxAge: session.maxAge,
-  });
+  await setSessionCookies(session.token, session.maxAge);
   return session.token;
 }
 
