@@ -32,11 +32,12 @@ origen que la API tiene en `WEB_ORIGIN`.
 
 ## Variables de entorno
 
-| Variable  | Descripción                                                   |
-| --------- | ------------------------------------------------------------- |
-| `API_URL` | URL base de la API. Por defecto, `http://localhost:5050/api`. |
+| Variable         | Descripción                                                                                                              |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `API_URL`        | URL base de la API. Por defecto, `http://localhost:5050/api`.                                                            |
+| `WEBSITE_SECRET` | Solo en producción: el mismo secreto que `WEBSITE_SECRET_FILE` en la API, para que limite a cada visitante por separado. |
 
-Se lee solo en el servidor.
+Se leen solo en el servidor.
 
 ## Comandos
 
@@ -85,7 +86,7 @@ liga, no solo los nuestros.
 ## Despliegue
 
 Netlify publica cada cambio en `main` con la configuración de `netlify.toml`. Necesita la variable
-`API_URL` con la dirección pública de la API.
+`API_URL` con la dirección pública de la API y `WEBSITE_SECRET`.
 
 ## Acceso
 

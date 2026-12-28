@@ -6,6 +6,7 @@ import { API_BASE_URL } from "@/config/api";
 import type { Paginated } from "@/types/api";
 
 import { API_UNREACHABLE, ApiError, type ApiErrorBody } from "./error";
+import { visitorHeaders } from "./visitor";
 
 const REQUEST_TIMEOUT_MS = 10_000;
 
@@ -27,7 +28,7 @@ function buildUrl(path: string, query: QueryParams = {}): string {
 }
 
 async function send(path: string, options: ApiRequestOptions): Promise<Response> {
-  const headers = new Headers({ Accept: "application/json" });
+  const headers = new Headers({ Accept: "application/json", ...visitorHeaders() });
   if (options.token) headers.set("Authorization", `Bearer ${options.token}`);
   if (options.body !== undefined) headers.set("Content-Type", "application/json");
 
