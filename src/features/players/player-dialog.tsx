@@ -8,14 +8,6 @@ import type { Player } from "@/types/api";
 import { savePlayer } from "./actions";
 import { playerSchema } from "./schema";
 
-const ratingField: FormField = {
-  name: "rating",
-  label: "Valoración (0-100)",
-  type: "number",
-  min: 0,
-  max: 100,
-};
-
 const fields: FormField[] = [
   { name: "nick_name", label: "Apodo", type: "text" },
   { name: "squad_number", label: "Dorsal", type: "number", min: 1, max: 99 },
@@ -25,6 +17,8 @@ const fields: FormField[] = [
   { name: "height", label: "Altura (cm)", type: "number", min: 100, max: 220 },
   { name: "country_iso2", label: "País (código ISO)", type: "text" },
   { name: "secondary_country_iso2", label: "Segundo país (opcional)", type: "text" },
+  { name: "rating", label: "Valoración (0-100)", type: "number", min: 0, max: 100 },
+  { name: "injured", label: "Lesionado", type: "switch" },
   { name: "career_summary", label: "Resumen de carrera", type: "textarea", wide: true },
 ];
 
@@ -33,8 +27,7 @@ export function PlayerDialog({ player }: { player?: Player }) {
     <EntityDialog
       entityName="jugador"
       entity={player && { id: player.id, label: player.nick_name }}
-      // The API does not accept a rating for new players
-      fields={player ? [...fields, ratingField] : fields}
+      fields={fields}
       schema={playerSchema}
       defaultValues={{
         nick_name: player?.nick_name ?? "",
@@ -46,6 +39,7 @@ export function PlayerDialog({ player }: { player?: Player }) {
         country_iso2: player?.country_iso2 ?? "",
         secondary_country_iso2: player?.secondary_country_iso2 ?? "",
         rating: String(player?.rating ?? 0),
+        injured: player?.injured ?? false,
         career_summary: player?.career_summary ?? "",
       }}
       save={savePlayer}

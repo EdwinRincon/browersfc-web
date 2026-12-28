@@ -13,5 +13,6 @@ export const playerSchema = z.object({
   country_iso2: countryCode,
   secondary_country_iso2: optionalCountryCode,
   rating: integer({ max: 100 }),
+  injured: z.boolean(),
   career_summary: z.string().trim().max(1000),
 });

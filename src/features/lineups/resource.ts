@@ -2,6 +2,7 @@ import "server-only";
 
 import type { Sorting } from "@/features/admin/list-params";
 import { createAdminResource } from "@/features/admin/resource";
+import { authenticatedRequest } from "@/lib/auth/session";
 import type { Lineup } from "@/types/api";
 
 import type { LineupEntry } from "./board";
@@ -16,11 +17,6 @@ export const lineupsSorting: Sorting = {
   order: "desc",
 };
 
-/**
- * Lineup of one match. It filters the full list because `GET /matches/:id/lineups` answers 400
- * to every request: its handler reads a path parameter with a different name.
- */
 export async function getMatchLineup(matchId: number): Promise<Lineup[]> {
-  const lineups = await lineupsResource.listAll({ sort: "match_date", order: "desc" });
-  return lineups.filter((lineup) => lineup.match_id === matchId);
+  return (await authenticatedRequest<Lineup[] | null>(`/matches/${matchId}/lineups`)) ?? [];
 }

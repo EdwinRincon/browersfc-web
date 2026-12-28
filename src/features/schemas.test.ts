@@ -31,6 +31,7 @@ describe("form schemas", () => {
       away_team_id: 3,
       home_goals: 0,
       away_goals: 0,
+      mvp_player_id: null,
     });
   });
 
@@ -81,6 +82,7 @@ describe("form schemas", () => {
       country_iso2: "es",
       secondary_country_iso2: "",
       rating: "0",
+      injured: false,
       career_summary: "",
     };
     expect(playerSchema.parse(player).country_iso2).toBe("ES");
@@ -98,5 +100,22 @@ describe("form schemas", () => {
       img_banner: "",
     };
     expect(userSchema.safeParse(user).success).toBe(true);
+  });
+
+  it("sends the cleared optional fields, so that the API removes their value", () => {
+    const user = userSchema.parse({
+      username: "fan@example.com",
+      name: "Ana",
+      last_name: "Pérez",
+      role_id: "2",
+      birthdate: "",
+      img_profile: "",
+      img_banner: "https://example.com/banner.png",
+    });
+    expect(user).toMatchObject({
+      birthdate: null,
+      img_profile: "",
+      img_banner: "https://example.com/banner.png",
+    });
   });
 });

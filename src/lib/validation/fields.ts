@@ -14,8 +14,11 @@ const REQUIRED = "Campo obligatorio";
 
 const requiredString = z.string().trim().min(1, REQUIRED);
 
-const optional = <T>(schema: z.ZodType<T, string>) =>
-  z.union([z.literal("").transform(() => undefined), schema]);
+/** An empty control removes the value: the API expects `null`, or an empty string for texts. */
+const nullable = <T>(schema: z.ZodType<T, string>) =>
+  z.union([z.literal("").transform(() => null), schema]);
+
+const emptyOr = (schema: z.ZodType<string, string>) => z.union([z.literal(""), schema]);
 
 export const text = (options: { min?: number; max: number }) =>
   requiredString.min(options.min ?? 1).max(options.max);
@@ -30,7 +33,7 @@ export const reference = z
   .transform(Number)
   .pipe(z.int().positive());
 
-export const optionalReference = optional(reference);
+export const optionalReference = nullable(reference);
 
 /** The API accepts only http(s) URLs. */
 export const url = z.url({
@@ -38,11 +41,11 @@ export const url = z.url({
   error: "Introduce una URL que empiece por http:// o https://",
 });
 
-export const optionalUrl = optional(url);
+export const optionalUrl = emptyOr(url);
 
 export const date = z.iso.date(REQUIRED).transform(fromDateInput);
 
-export const optionalDate = optional(date);
+export const optionalDate = nullable(date);
 
 export const dateTime = z.iso
   .datetime({ local: true, offset: false, error: REQUIRED })
@@ -58,7 +61,7 @@ export const countryCode = z
   .toUpperCase()
   .regex(/^[A-Z]{2}$/, "Usa el código ISO de dos letras, por ejemplo ES");
 
-export const optionalCountryCode = optional(countryCode);
+export const optionalCountryCode = emptyOr(countryCode);
 
 /** One of a fixed list of values, chosen in a select. */
 export const choice = <const T extends readonly string[]>(values: T) =>
