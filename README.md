@@ -8,13 +8,24 @@ Web pública y panel de administración de Browers FC. Consume la API
 
 ## Puesta en marcha
 
-Requisitos: Node.js 22 o superior, pnpm y la API en marcha en `http://localhost:5050`.
+Requisitos: Node.js 22 o superior, pnpm, Go, Docker abierto y la
+[API](https://github.com/EdwinRincon/browers-rest-api) configurada en la carpeta de al lado,
+`../browersfc-rest-api` (si está en otra, indícala en la variable `API_DIR`).
 
 ```bash
-pnpm install
-cp .env.example .env.local
-pnpm dev
+pnpm install   # solo la primera vez
+pnpm local
 ```
+
+`pnpm local` arranca la base de datos, la API y la web, y carga datos de prueba si la base de datos
+está vacía. Ctrl+C para la API y la web.
+
+| Situación                             | Comando                     |
+| ------------------------------------- | --------------------------- |
+| Trabajar en el proyecto               | `pnpm local`                |
+| Entrar al panel por primera vez       | `pnpm local admin <correo>` |
+| Apagar la base de datos, sin borrarla | `pnpm local stop`           |
+| Borrar los datos locales y empezar    | `pnpm local reset`          |
 
 La web queda en <http://localhost:4200>. Usa esa dirección exacta: las passkeys solo funcionan en el
 origen que la API tiene en `WEB_ORIGIN`.
@@ -32,7 +43,8 @@ Las dos se leen solo en el servidor.
 
 | Comando       | Descripción                                    |
 | ------------- | ---------------------------------------------- |
-| `pnpm dev`    | Servidor de desarrollo                         |
+| `pnpm local`  | Base de datos, API y web en local              |
+| `pnpm dev`    | Solo la web, con la API ya en marcha           |
 | `pnpm build`  | Compilación de producción (no necesita la API) |
 | `pnpm start`  | Servidor de producción                         |
 | `pnpm check`  | Lint, formato, tipos y tests                   |
