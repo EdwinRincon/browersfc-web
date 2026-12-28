@@ -32,12 +32,11 @@ origen que la API tiene en `WEB_ORIGIN`.
 
 ## Variables de entorno
 
-| Variable       | Descripción                                                       |
-| -------------- | ----------------------------------------------------------------- |
-| `API_URL`      | URL base de la API. Por defecto, `http://localhost:5050/api`.     |
-| `CLUB_TEAM_ID` | Opcional. ID del equipo del club, para mostrar solo sus partidos. |
+| Variable  | Descripción                                                   |
+| --------- | ------------------------------------------------------------- |
+| `API_URL` | URL base de la API. Por defecto, `http://localhost:5050/api`. |
 
-Las dos se leen solo en el servidor.
+Se lee solo en el servidor.
 
 ## Comandos
 
@@ -73,11 +72,21 @@ src/
 Para añadir una entidad al panel, crea en `features/<entidad>` su `schema.ts`, `resource.ts`,
 `actions.ts` y el diálogo, y una página en `app/admin/<entidad>` con las columnas de la tabla.
 
+## Datos de la liga
+
+1. En **Equipos** se marca cuál es nuestro club: su plantilla y sus partidos son los de la web.
+2. En **Plantillas** se decide qué jugadores tiene cada equipo en cada temporada, y su dorsal.
+3. En **Partidos**, cada partido tiene su página con la alineación de los dos equipos (siete
+   titulares), los datos de cada jugador y el MVP.
+
+La clasificación y las estadísticas se calculan con esos datos, así que nunca se editan a mano. Para
+que la clasificación sea la real, hay que registrar todos los partidos de la liga.
+
 ## Despliegue
 
 La web se despliega en Netlify con cada cambio en `main`; `netlify.toml` define la compilación. En el
 panel de Netlify hay que definir `API_URL` con la dirección pública de la API (por ejemplo,
-`https://api.example.com/api`) y, si se quiere, `CLUB_TEAM_ID`.
+`https://api.example.com/api`).
 
 El equipo usa el plan **Free (Legacy)** de Netlify, sin tarjeta: al llegar a un límite el servicio se
 detiene, pero no se cobra nada. Para que siga así, no añadas un método de pago ni cambies al plan por
