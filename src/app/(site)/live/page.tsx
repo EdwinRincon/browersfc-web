@@ -6,6 +6,8 @@ import { PageTitle } from "@/components/layout/section";
 import { Notice } from "@/components/shared/notice";
 import { LiveScore } from "@/features/live/live-score";
 import { getMatchToFollow } from "@/features/live/queries";
+import { AlertsButton } from "@/features/notifications/alerts-button";
+import { getNotificationKey } from "@/features/notifications/queries";
 import { tryLoad } from "@/lib/api/try-load";
 import { formatDateTime } from "@/lib/dates";
 
@@ -17,8 +19,13 @@ export const metadata: Metadata = {
 export const ensureStatic = "navigation";
 
 export default async function LivePage() {
-  const result = await tryLoad(getMatchToFollow);
-  const follow = result.ok ? result.data : null;
+  const result = await tryLoad(async () => ({
+    follow: await getMatchToFollow(),
+    notificationKey: await getNotificationKey(),
+  }));
+  const { follow, notificationKey } = result.ok
+    ? result.data
+    : { follow: null, notificationKey: null };
 
   return (
     <div className="space-y-8 py-12 sm:py-20">
@@ -43,6 +50,11 @@ export default async function LivePage() {
             title="No hay partidos"
             description="Aquí podrás seguir el marcador del próximo partido."
           />
+        </Container>
+      )}
+      {notificationKey && (
+        <Container>
+          <AlertsButton publicKey={notificationKey} />
         </Container>
       )}
     </div>

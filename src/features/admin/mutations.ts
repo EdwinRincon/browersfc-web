@@ -33,6 +33,7 @@ const REASON_MESSAGES: Record<string, string> = {
   match_not_pending: "El partido ya ha empezado, ha terminado o está cancelado.",
   match_not_in_play: "El partido no está en juego.",
   player_not_in_match: "Ese jugador no está en la alineación.",
+  too_many_subscriptions: "No caben más avisos por ahora.",
   mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
 };
 

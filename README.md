@@ -60,6 +60,7 @@ src/
 ├── features/     Un directorio por entidad: esquema, acceso a la API, acciones y componentes
 │   ├── access/   Passkeys e invitaciones
 │   ├── live/     Marcador en directo y panel del partido
+│   ├── notifications/  Avisos en el navegador
 │   └── admin/    Piezas comunes del panel: tablas, formularios y operaciones CRUD
 ├── lib/          Cliente de la API, sesión, fechas y validación
 └── types/        Tipos de las respuestas de la API
@@ -93,7 +94,9 @@ liga, no solo los nuestros.
 
 Con la alineación guardada, abre el partido desde el móvil en **Partidos → Directo**. Ahí se empieza,
 se anotan los goles, se corrige el último y se termina. Cada cambio aparece al momento en la portada y
-en **Directo**.
+en **Directo**, y se avisa a quien haya activado los avisos en esa página. No hace falta registrarse.
+
+En el iPhone y el iPad los avisos solo funcionan si la web está añadida a la pantalla de inicio.
 
 ## Despliegue
 

@@ -19,7 +19,7 @@ export default function LiveMatchPage({ params }: Props) {
   return (
     <AdminPage
       title="Partido en directo"
-      description="Lo que anotes aquí aparece al momento en la web."
+      description="Lo que anotes aquí aparece al momento en la web y en los avisos."
       actions={<LineupLink params={params} />}
     >
       <Panel params={params} />

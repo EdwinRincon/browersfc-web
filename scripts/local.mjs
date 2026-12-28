@@ -3,7 +3,8 @@
  * `pnpm local help` lists the commands.
  */
 import { spawn, spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { randomBytes } from "node:crypto";
+import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -20,8 +21,14 @@ const WEB_PORT = 4200;
 const API_PORT = 5050;
 const API_START_TIMEOUT_MS = 30_000;
 
-// Without it, debug mode logs every query
-const API_ENV = { LOG_LEVEL: "WARN", ...process.env, PORT: String(API_PORT) };
+const NOTIFICATIONS_KEY = "secrets/dev/vapid_private_key.txt";
+const API_ENV = {
+  // Without it, debug mode logs every query
+  LOG_LEVEL: "WARN",
+  VAPID_PRIVATE_KEY_FILE: NOTIFICATIONS_KEY,
+  ...process.env,
+  PORT: String(API_PORT),
+};
 
 const HELP = `
   pnpm local                  Arranca todo. Ctrl+C lo para.
@@ -57,6 +64,14 @@ function requireApiSetup() {
   for (const [file, message] of Object.entries(required)) {
     if (!existsSync(path.join(API_DIR, file))) throw new LocalError(`${message}.\n  ${API_DIR}`);
   }
+}
+
+/** Creates the key that signs the notifications, only the first time. */
+function createNotificationsKey() {
+  const file = path.join(API_DIR, NOTIFICATIONS_KEY);
+  if (existsSync(file)) return;
+  mkdirSync(path.dirname(file), { recursive: true });
+  writeFileSync(file, randomBytes(32).toString("base64"), { mode: 0o600 });
 }
 
 function startDatabase() {
@@ -192,6 +207,7 @@ const commands = {
 try {
   if (Object.hasOwn(commands, command)) {
     requireApiSetup();
+    createNotificationsKey();
     await commands[command]();
   } else {
     console.log(HELP);
