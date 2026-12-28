@@ -56,7 +56,9 @@ async function MatchEditor({ params }: Pick<Props, "params">) {
         </strong>
         <MatchStatusBadge status={match.status} />
         <span className="text-sm text-muted-foreground">
-          {formatDateTime(match.kickoff)} · {match.location} · {seasonLabel(match.season.year)}
+          {[formatDateTime(match.kickoff), match.location, seasonLabel(match.season.year)]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       </p>
       <MatchPlayersEditor

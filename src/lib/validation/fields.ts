@@ -23,6 +23,12 @@ const emptyOr = (schema: z.ZodType<string, string>) => z.union([z.literal(""), s
 export const text = (options: { min?: number; max: number }) =>
   requiredString.min(options.min ?? 1).max(options.max);
 
+export const optionalText = (options: { min?: number; max: number }) =>
+  z
+    .string()
+    .trim()
+    .pipe(emptyOr(text(options)));
+
 export const integer = ({ min = 0, max }: { min?: number; max: number }) =>
   requiredString.transform(Number).pipe(z.int("Debe ser un número entero").min(min).max(max));
 
@@ -50,10 +56,6 @@ export const optionalDate = nullable(date);
 export const dateTime = z.iso
   .datetime({ local: true, offset: false, error: REQUIRED })
   .transform(fromDateTimeInput);
-
-export const hexColor = z
-  .string()
-  .regex(/^#[0-9a-f]{6}$/i, "Introduce un color hexadecimal, por ejemplo #3A0E5F");
 
 export const countryCode = z
   .string()

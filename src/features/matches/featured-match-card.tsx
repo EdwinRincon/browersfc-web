@@ -46,10 +46,12 @@ export async function FeaturedMatchCard() {
           <TeamName team={match.away_team} />
         </div>
         <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <p className="flex items-center gap-2">
-            <MapPinIcon className="size-4" />
-            {match.location}
-          </p>
+          {match.location && (
+            <p className="flex items-center gap-2">
+              <MapPinIcon className="size-4" />
+              {match.location}
+            </p>
+          )}
           <time dateTime={match.kickoff} className="flex items-center gap-2">
             <CalendarIcon className="size-4" />
             {formatDateTime(match.kickoff)}
@@ -62,11 +64,8 @@ export async function FeaturedMatchCard() {
 
 function TeamName({ team }: { team: TeamShort }) {
   return (
-    <div>
-      <p className="text-2xl font-extrabold tracking-tight text-primary uppercase sm:text-4xl">
-        {team.short_name}
-      </p>
-      <p className="mt-1 text-sm text-muted-foreground sm:text-base">{team.full_name}</p>
-    </div>
+    <p className="text-lg font-extrabold tracking-tight text-balance break-words text-primary sm:text-3xl">
+      {team.full_name}
+    </p>
   );
 }

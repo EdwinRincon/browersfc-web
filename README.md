@@ -75,6 +75,7 @@ Para añadir una entidad al panel, crea en `features/<entidad>` su `schema.ts`, 
 ## Datos de la liga
 
 1. En **Equipos** se marca cuál es nuestro club: su plantilla y sus partidos son los de la web.
+   De un rival basta con el nombre.
 2. En **Plantillas** se decide qué jugadores tiene cada equipo en cada temporada, y su dorsal.
 3. En **Partidos**, cada partido tiene su página con la alineación de los dos equipos (siete
    titulares), los datos de cada jugador y el MVP.

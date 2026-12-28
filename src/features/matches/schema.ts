@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { choice, dateTime, integer, reference, text } from "@/lib/validation/fields";
+import { choice, dateTime, integer, optionalText, reference } from "@/lib/validation/fields";
 import { MATCH_STATUSES } from "@/types/api";
 
 const goals = integer({ max: 99 });
@@ -9,7 +9,7 @@ export const matchSchema = z
   .object({
     status: choice(MATCH_STATUSES),
     kickoff: dateTime,
-    location: text({ max: 35 }),
+    location: optionalText({ max: 35 }),
     season_id: reference,
     home_team_id: reference,
     away_team_id: reference,

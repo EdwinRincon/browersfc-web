@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 
 import { Badge } from "@/components/ui/badge";
 import { AdminPage } from "@/features/admin/components/admin-page";
-import { ColorSwatch } from "@/features/admin/components/cells";
 import { DataTable, type Column } from "@/features/admin/components/data-table";
 import { DeleteDialog } from "@/features/admin/components/delete-dialog";
 import { parseListParams } from "@/features/admin/list-params";
@@ -26,16 +25,14 @@ const columns: Column<Team>[] = [
       </span>
     ),
   },
-  { header: "Abreviatura", sortKey: "short_name", cell: (team) => team.short_name },
-  { header: "Color principal", cell: (team) => <ColorSwatch color={team.primary_color} /> },
-  { header: "Color secundario", cell: (team) => <ColorSwatch color={team.secondary_color} /> },
+  { header: "Abreviatura", sortKey: "short_name", cell: (team) => team.short_name || "—" },
 ];
 
 export default function TeamsPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Equipos"
-      description="Gestiona los equipos de la liga."
+      description="Nuestro equipo y sus rivales. De un rival basta con el nombre."
       actions={<TeamDialog />}
     >
       <TeamsTable searchParams={searchParams} />

@@ -40,7 +40,7 @@ const columns: Column<Match>[] = [
     sortKey: "status",
     cell: (match) => <MatchStatusBadge status={match.status} />,
   },
-  { header: "Lugar", sortKey: "location", cell: (match) => match.location },
+  { header: "Lugar", sortKey: "location", cell: (match) => match.location || "—" },
 ];
 
 export default function MatchesPage({ searchParams }: Props) {

@@ -9,10 +9,8 @@ import { teamSchema } from "./schema";
 
 const fields: FormField[] = [
   { name: "full_name", label: "Nombre", type: "text" },
-  { name: "short_name", label: "Abreviatura", type: "text" },
-  { name: "primary_color", label: "Color principal", type: "color" },
-  { name: "secondary_color", label: "Color secundario", type: "color" },
-  { name: "shield", label: "URL del escudo", type: "url", wide: true },
+  { name: "short_name", label: "Abreviatura (opcional)", type: "text" },
+  { name: "shield", label: "URL del escudo (opcional)", type: "url", wide: true },
   {
     name: "is_club",
     label: "Es nuestro club",
@@ -32,8 +30,6 @@ export function TeamDialog({ team }: { team?: Team }) {
       defaultValues={{
         full_name: team?.full_name ?? "",
         short_name: team?.short_name ?? "",
-        primary_color: team?.primary_color ?? "#3a0e5f",
-        secondary_color: team?.secondary_color ?? "#ffffff",
         shield: team?.shield ?? "",
         is_club: team?.is_club ?? false,
       }}

@@ -51,10 +51,12 @@ function MatchCard({ match }: { match: Match }) {
           <p>{match.away_team.full_name}</p>
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-          <p className="flex items-center gap-1">
-            <MapPinIcon className="size-3" />
-            {match.location}
-          </p>
+          {match.location && (
+            <p className="flex items-center gap-1">
+              <MapPinIcon className="size-3" />
+              {match.location}
+            </p>
+          )}
           {match.mvp_player && (
             <p className="flex items-center gap-1">
               <TrophyIcon className="size-3" />

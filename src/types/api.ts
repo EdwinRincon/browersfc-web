@@ -50,15 +50,14 @@ export interface Season extends SeasonShort, Timestamps {
 export interface TeamShort {
   id: number;
   full_name: string;
+  /** Empty when the team has none. */
   short_name: string;
+  /** Whether it is the team of the club that owns the website. */
+  is_club: boolean;
 }
 
 export interface Team extends TeamShort, Timestamps {
-  primary_color: string;
-  secondary_color: string;
   shield: string;
-  /** Whether it is the team of the club that owns the website. */
-  is_club: boolean;
 }
 
 export interface PlayerShort {
@@ -112,6 +111,7 @@ export interface MatchShort {
   id: number;
   status: MatchStatus;
   kickoff: string;
+  /** Empty when it is not known. */
   location: string;
   home_goals: number;
   away_goals: number;

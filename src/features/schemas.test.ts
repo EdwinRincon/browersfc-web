@@ -55,21 +55,16 @@ describe("form schemas", () => {
     expect(seasonSchema.safeParse({ ...season, end_date: "2027-05-31" }).success).toBe(true);
   });
 
-  it("requires two different team colors", () => {
-    const team = {
-      full_name: "Browers FC",
-      short_name: "BRW",
-      primary_color: "#3a0e5f",
-      secondary_color: "#3A0E5F",
-      shield: "https://example.com/shield.png",
-      is_club: false,
-    };
-    expect(teamSchema.safeParse(team).success).toBe(false);
-    expect(teamSchema.safeParse({ ...team, secondary_color: "#ffffff" }).success).toBe(true);
-    expect(
-      teamSchema.safeParse({ ...team, secondary_color: "#ffffff", shield: "javascript:alert(1)" })
-        .success,
-    ).toBe(false);
+  it("only needs the name of a rival", () => {
+    const rival = { full_name: "Real Montaña", short_name: "", shield: "", is_club: false };
+    expect(teamSchema.parse(rival)).toEqual(rival);
+    expect(teamSchema.safeParse({ ...rival, full_name: " " }).success).toBe(false);
+    expect(teamSchema.safeParse({ ...rival, short_name: "MONTAN" }).success).toBe(false);
+    expect(teamSchema.safeParse({ ...rival, shield: "javascript:alert(1)" }).success).toBe(false);
+  });
+
+  it("accepts a match without a location", () => {
+    expect(matchSchema.parse({ ...match, location: " " }).location).toBe("");
   });
 
   it("validates the country codes of a player", () => {

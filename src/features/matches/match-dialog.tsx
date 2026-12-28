@@ -30,7 +30,7 @@ export function MatchDialog({ match, teams, seasons, defaultSeason }: MatchDialo
       type: "datetime-local",
       description: "Hora peninsular española.",
     },
-    { name: "location", label: "Lugar", type: "text" },
+    { name: "location", label: "Lugar (opcional)", type: "text" },
     {
       name: "status",
       label: "Estado",

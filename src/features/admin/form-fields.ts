@@ -20,7 +20,7 @@ interface BaseField {
 
 export type FormField = BaseField &
   (
-    | { type: "text" | "email" | "url" | "date" | "datetime-local" | "color" | "textarea" }
+    | { type: "text" | "email" | "url" | "date" | "datetime-local" | "textarea" }
     | { type: "number"; min?: number; max?: number }
     | { type: "select"; options: readonly SelectOption[]; placeholder?: string }
     | { type: "switch" }
