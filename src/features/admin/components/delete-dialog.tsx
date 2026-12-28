@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
+import { useRecentLogin } from "@/features/access/use-recent-login";
 
 import type { ActionResult, EntityId } from "../action-result";
 
@@ -31,10 +32,11 @@ interface DeleteDialogProps {
 export function DeleteDialog({ id, label, action }: DeleteDialogProps) {
   const [open, setOpen] = useState(false);
   const [isPending, startTransition] = useTransition();
+  const { run, confirmation } = useRecentLogin();
 
   const confirm = () =>
     startTransition(async () => {
-      const result = await action(id);
+      const result = await run(() => action(id));
       if (result.ok) {
         toast.success("Registro eliminado");
       } else {
@@ -69,6 +71,7 @@ export function DeleteDialog({ id, label, action }: DeleteDialogProps) {
             Eliminar
           </AlertDialogAction>
         </AlertDialogFooter>
+        {confirmation}
       </AlertDialogContent>
     </AlertDialog>
   );

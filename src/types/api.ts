@@ -67,12 +67,12 @@ export interface PlayerShort {
   position: PlayerPosition;
 }
 
-export interface Player extends PlayerShort, Timestamps {
+/** What visitors can see of a player. */
+export interface PublicPlayer extends PlayerShort {
   height: number;
   country_iso2: string;
   secondary_country_iso2?: string;
   foot: PlayerFoot;
-  age: number;
   squad_number: number;
   rating: number;
   matches: number;
@@ -81,9 +81,13 @@ export interface Player extends PlayerShort, Timestamps {
   goals: number;
   assists: number;
   saves: number;
-  injured: boolean;
   career_summary?: string;
   mvp_count: number;
+}
+
+export interface Player extends PublicPlayer, Timestamps {
+  age: number;
+  injured: boolean;
 }
 
 export interface MatchShort {
@@ -184,4 +188,18 @@ export interface User extends Timestamps {
   img_profile?: string;
   img_banner?: string;
   role: RoleShort;
+  /** Whether the user has used an invitation and can log in. */
+  has_passkey: boolean;
+}
+
+export interface Passkey {
+  id: string;
+  name: string;
+  created_at: string;
+  last_used_at?: string;
+}
+
+export interface Invitation {
+  url: string;
+  expires_at: string;
 }

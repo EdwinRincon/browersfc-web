@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Badge } from "@/components/ui/badge";
+import { InviteDialog } from "@/features/access/invite-dialog";
 import { AdminPage } from "@/features/admin/components/admin-page";
 import { DataTable, type Column } from "@/features/admin/components/data-table";
 import { DeleteDialog } from "@/features/admin/components/delete-dialog";
@@ -10,6 +11,7 @@ import { deleteUser } from "@/features/users/actions";
 import { usersResource, usersSorting } from "@/features/users/resource";
 import { UserDialog } from "@/features/users/user-dialog";
 import { formatDateTime } from "@/lib/dates";
+import { ROLE_LABELS } from "@/lib/labels";
 import type { User } from "@/types/api";
 
 export const metadata: Metadata = { title: "Usuarios" };
@@ -23,7 +25,17 @@ const columns: Column<User>[] = [
   {
     header: "Rol",
     sortKey: "role_name",
-    cell: (user) => <Badge variant="secondary">{user.role.name}</Badge>,
+    cell: (user) => (
+      <Badge variant="secondary">{ROLE_LABELS[user.role.name] ?? user.role.name}</Badge>
+    ),
+  },
+  {
+    header: "Acceso",
+    cell: (user) => (
+      <Badge variant={user.has_passkey ? "default" : "outline"}>
+        {user.has_passkey ? "Activo" : "Pendiente"}
+      </Badge>
+    ),
   },
   { header: "Alta", sortKey: "created_at", cell: (user) => formatDateTime(user.created_at) },
 ];
@@ -32,7 +44,7 @@ export default function UsersPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Usuarios"
-      description="Gestiona las cuentas y sus roles."
+      description="Crea las cuentas del equipo e invita a cada persona con un enlace."
       actions={<CreateUser />}
     >
       <UsersTable searchParams={searchParams} />
@@ -56,6 +68,7 @@ async function UsersTable({ searchParams }: Pick<Props, "searchParams">) {
       params={params}
       rowActions={(user) => (
         <>
+          <InviteDialog userId={user.id} name={user.name} hasAccess={user.has_passkey} />
           <UserDialog user={user} roles={roles} />
           <DeleteDialog id={user.id} label={`al usuario ${user.username}`} action={deleteUser} />
         </>

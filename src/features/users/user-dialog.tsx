@@ -26,7 +26,7 @@ export function UserDialog({ user, roles }: UserDialogProps) {
       name: "username",
       label: "Correo electrónico",
       type: "email",
-      description: "La cuenta de Google con la que inicia sesión.",
+      description: "Identifica la cuenta. No se le envía ningún mensaje.",
       wide: true,
     },
     { name: "name", label: "Nombre", type: "text" },

@@ -9,7 +9,7 @@ import { seasonsResource } from "@/features/seasons/resource";
 import { teamsResource } from "@/features/teams/resource";
 import { rolesResource } from "@/features/users/resource";
 import { formatDate } from "@/lib/dates";
-import { seasonLabel } from "@/lib/labels";
+import { ROLE_LABELS, seasonLabel } from "@/lib/labels";
 
 import type { SelectOption } from "./form-fields";
 
@@ -40,5 +40,8 @@ export const getMatchOptions = cache(async (): Promise<SelectOption[]> => {
 
 export const getRoleOptions = cache(async (): Promise<SelectOption[]> => {
   const roles = await rolesResource.listAll({ sort: "name", order: "asc" });
-  return roles.map((role) => ({ value: String(role.id), label: role.name }));
+  return roles.flatMap(({ id, name }) => {
+    const label = ROLE_LABELS[name];
+    return label ? [{ value: String(id), label }] : [];
+  });
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { LayoutDashboardIcon, LogOutIcon } from "lucide-react";
+import { KeyRoundIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
 import Link from "next/link";
 import { useTransition } from "react";
 
@@ -51,6 +51,10 @@ export function AccountDropdown({ name, email, image, canAdminister }: AccountDr
             Administración
           </DropdownMenuItem>
         )}
+        <DropdownMenuItem render={<Link href="/account" />}>
+          <KeyRoundIcon />
+          Mi acceso
+        </DropdownMenuItem>
         <DropdownMenuItem disabled={isPending} onClick={() => startTransition(() => logout())}>
           <LogOutIcon />
           Cerrar sesión

@@ -1,6 +1,3 @@
-import Link from "next/link";
-
-import { buttonVariants } from "@/components/ui/button";
 import { isApiError } from "@/lib/api/error";
 import { getCurrentUser, isAdmin } from "@/lib/auth/session";
 import type { User } from "@/types/api";
@@ -20,13 +17,9 @@ async function getUserIfAvailable(): Promise<User | null> {
 export async function UserMenu() {
   const user = await getUserIfAvailable();
 
-  if (!user) {
-    return (
-      <Link href="/login" className={buttonVariants({ variant: "secondary" })}>
-        Iniciar sesión
-      </Link>
-    );
-  }
+  // Visitors never need an account: the footer links to the login of the team
+  if (!user) return null;
+
   return (
     <AccountDropdown
       name={`${user.name} ${user.last_name}`}

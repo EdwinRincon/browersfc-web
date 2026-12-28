@@ -29,7 +29,7 @@ export function SiteFooter() {
               <Link href="/#noticias">Noticias</Link>
             </li>
             <li>
-              <Link href="/login">Iniciar sesión</Link>
+              <Link href="/login">Acceso del equipo</Link>
             </li>
           </ul>
         </nav>

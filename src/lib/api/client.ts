@@ -46,18 +46,36 @@ async function send(path: string, options: ApiRequestOptions): Promise<Response>
   }
 }
 
+async function sendOrThrow(path: string, options: ApiRequestOptions): Promise<Response> {
+  const response = await send(path, options);
+  if (response.ok) return response;
+
+  const body = (await response.json().catch(() => ({}))) as ApiErrorBody;
+  throw new ApiError(response.status, body);
+}
+
 /** Calls the API and returns the `data` property of its response envelope. */
 export async function apiRequest<T>(path: string, options: ApiRequestOptions = {}): Promise<T> {
-  const response = await send(path, options);
-
-  if (!response.ok) {
-    const body = (await response.json().catch(() => ({}))) as ApiErrorBody;
-    throw new ApiError(response.status, body);
-  }
+  const response = await sendOrThrow(path, options);
   if (response.status === 204) return undefined as T;
 
   const envelope = (await response.json()) as { data: T };
   return envelope.data;
+}
+
+/** Completes a login in the API, which answers with the token of the session in a cookie. */
+export async function requestSession(
+  path: string,
+  body: unknown,
+): Promise<{ token: string; maxAge: number }> {
+  const response = await sendOrThrow(path, { method: "POST", body });
+
+  for (const cookie of response.headers.getSetCookie()) {
+    const token = /^token=([^;]+)/.exec(cookie)?.[1];
+    const maxAge = /;\s*max-age=(\d+)/i.exec(cookie)?.[1];
+    if (token && maxAge) return { token, maxAge: Number(maxAge) };
+  }
+  throw new Error("The API completed the login without a session cookie");
 }
 
 /** The API serializes empty lists as `null`. */

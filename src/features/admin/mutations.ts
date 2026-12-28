@@ -19,11 +19,19 @@ const ERROR_MESSAGES: Record<number, string> = {
   503: "No se puede conectar con el servidor. Inténtalo más tarde.",
 };
 
+const REASON_MESSAGES: Record<string, string> = {
+  last_admin: "Tiene que quedar al menos un administrador con acceso.",
+  last_passkey: "No puedes quitar tu único dispositivo.",
+};
+
 function toFailure(error: ApiError, fallback: string): ActionResult {
+  const { reason, validation } = error.body;
   return {
     ok: false,
-    message: ERROR_MESSAGES[error.status] ?? fallback,
-    fieldErrors: error.body.validation,
+    message: REASON_MESSAGES[reason ?? ""] ?? ERROR_MESSAGES[error.status] ?? fallback,
+    status: error.status,
+    fieldErrors: validation,
+    needsRecentLogin: reason === "recent_login_required",
   };
 }
 

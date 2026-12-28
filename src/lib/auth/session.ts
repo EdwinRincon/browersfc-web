@@ -49,6 +49,11 @@ export function isAdmin(user: User): boolean {
   return user.role.name === ADMIN_ROLE;
 }
 
+/** Page where users start after logging in. */
+export function homePath(user: User) {
+  return isAdmin(user) ? "/admin/users" : "/";
+}
+
 /** Guards the admin pages. The API enforces the role again on every admin request. */
 export async function requireAdmin(): Promise<User> {
   const user = await getCurrentUser();

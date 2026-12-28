@@ -14,7 +14,7 @@ export async function logout(): Promise<void> {
 
   if (token) {
     try {
-      await apiRequest("/users/auth/logout", { method: "POST", token });
+      await apiRequest("/auth/logout", { method: "POST", token });
     } catch (error) {
       // The local session must end even if the API could not revoke the token
       if (!isApiError(error)) throw error;

@@ -91,7 +91,7 @@ describe("form schemas", () => {
 
   it("accepts a new user without the optional fields", () => {
     const user = {
-      username: "fan@example.com",
+      username: "ana@example.com",
       name: "Ana",
       last_name: "Pérez",
       role_id: "2",
@@ -104,7 +104,7 @@ describe("form schemas", () => {
 
   it("sends the cleared optional fields, so that the API removes their value", () => {
     const user = userSchema.parse({
-      username: "fan@example.com",
+      username: "ana@example.com",
       name: "Ana",
       last_name: "Pérez",
       role_id: "2",

@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { isApiError } from "@/lib/api/error";
-import { authenticatedRequest } from "@/lib/auth/session";
+import { getPlayer } from "@/features/squad/queries";
 import { countryName, FOOT_LABELS, POSITION_LABELS } from "@/lib/labels";
 import { parseRouteId } from "@/lib/route-id";
-import type { Player } from "@/types/api";
-
-export const metadata: Metadata = { title: "Jugador" };
+import type { PublicPlayer } from "@/types/api";
 
 type Props = PageProps<"/player/[id]">;
+
+async function loadPlayer(params: Props["params"]): Promise<PublicPlayer | null> {
+  const id = parseRouteId((await params).id);
+  await connection();
+  return id === null ? null : getPlayer(id);
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const player = await loadPlayer(params);
+  return { title: player?.nick_name ?? "Jugador no encontrado" };
+}
 
 export default function PlayerPage({ params }: Props) {
   return (
@@ -22,18 +31,8 @@ export default function PlayerPage({ params }: Props) {
   );
 }
 
-async function getPlayer(id: number): Promise<Player | null> {
-  try {
-    return await authenticatedRequest<Player>(`/players/${id}`);
-  } catch (error) {
-    if (isApiError(error, 404)) return null;
-    throw error;
-  }
-}
-
 async function PlayerProfile({ params }: Pick<Props, "params">) {
-  const id = parseRouteId((await params).id);
-  const player = id === null ? null : await getPlayer(id);
+  const player = await loadPlayer(params);
   if (!player) notFound();
 
   const countries = [player.country_iso2, player.secondary_country_iso2]
@@ -69,9 +68,7 @@ async function PlayerProfile({ params }: Pick<Props, "params">) {
         facts={{
           Nacionalidad: countries.join(" / "),
           Altura: `${player.height} cm`,
-          Edad: player.age,
           "Pie hábil": FOOT_LABELS[player.foot],
-          Estado: player.injured ? "Lesionado" : "Disponible",
         }}
       />
       <FactGrid

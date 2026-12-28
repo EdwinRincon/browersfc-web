@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { CLUB } from "@/config/club";
 
 import { MainNav } from "./main-nav";
@@ -22,7 +21,7 @@ export function SiteHeader() {
           <MainNav />
         </Suspense>
         <div className="ml-auto">
-          <Suspense fallback={<Skeleton className="size-8 rounded-full bg-white/20" />}>
+          <Suspense>
             <UserMenu />
           </Suspense>
         </div>

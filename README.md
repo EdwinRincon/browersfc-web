@@ -16,8 +16,8 @@ cp .env.example .env.local
 pnpm dev
 ```
 
-La web queda en <http://localhost:4200>. Usa ese puerto y `localhost`: la API redirige ahí después
-del inicio de sesión.
+La web queda en <http://localhost:4200>. Usa esa dirección exacta: las passkeys solo funcionan en el
+origen que la API tiene en `WEB_ORIGIN`.
 
 ## Variables de entorno
 
@@ -42,10 +42,11 @@ Las dos se leen solo en el servidor.
 
 ```text
 src/
-├── app/          Rutas: (site) pública, admin y api (inicio de sesión)
+├── app/          Rutas: (site) pública y admin
 ├── components/   ui (shadcn/ui), layout y shared
 ├── config/       Configuración de la API y del club
 ├── features/     Un directorio por entidad: esquema, acceso a la API, acciones y componentes
+│   ├── access/   Passkeys e invitaciones
 │   └── admin/    Piezas comunes del panel: tablas, formularios y operaciones CRUD
 ├── lib/          Cliente de la API, sesión, fechas y validación
 └── types/        Tipos de las respuestas de la API
@@ -76,12 +77,20 @@ créditos, que incluye menos tráfico.
 | 100 GB de tráfico      | La web se pausa                                |
 | 125 000 funciones      | La web se pausa                                |
 
-## Inicio de sesión en producción
+## Acceso
 
-La API guarda la sesión en una cookie del dominio que recibe la respuesta de Google. Para que la web
-pueda leerla, `OAUTH_REDIRECT_URL` (en la API) y la URI autorizada en Google Cloud deben apuntar al
-dominio de la web:
+Solo el equipo tiene cuenta, y se entra con passkeys: la huella, la cara o el PIN del dispositivo, sin
+contraseñas. Los visitantes ven toda la web pública sin registrarse.
 
-```text
-https://browersfc.netlify.app/api/users/auth/google/callback
-```
+1. El primer administrador se crea desde la API con `-invite-admin` (lo explica su README), que
+   muestra un enlace de invitación.
+2. Los demás se crean en **Administración → Usuarios**. El botón de invitar da un enlace que funciona
+   una vez, durante 24 horas.
+3. Quien pierde su dispositivo entra con una invitación nueva, que anula sus passkeys anteriores. En
+   **Mi acceso** cada persona puede añadir un segundo dispositivo para evitarlo.
+
+Los cambios en cuentas y dispositivos piden usar la passkey si han pasado más de 5 minutos.
+
+En producción, `WEB_ORIGIN` (en la API) debe ser la dirección de la web, por ejemplo
+`https://browersfc.netlify.app`. **Las passkeys pertenecen a ese dominio:** si cambia, todo el equipo
+necesita invitaciones nuevas, así que conviene elegir el dominio definitivo antes de invitar a nadie.

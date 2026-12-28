@@ -2,6 +2,8 @@ export interface ApiErrorBody {
   message?: string;
   detail?: string;
   field?: string;
+  /** Stable identifier of the errors that need a specific treatment. */
+  reason?: string;
   validation?: Record<string, string>;
 }
 

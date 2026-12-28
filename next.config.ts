@@ -1,6 +1,28 @@
 import type { NextConfig } from "next";
 
+const isDevelopment = process.env.NODE_ENV === "development";
+
+/**
+ * Scripts and requests can only use this site, so injected code could not load others nor send
+ * data to another server. Inline scripts stay allowed because the prerendered pages contain
+ * them and cannot carry a nonce.
+ */
+const contentSecurityPolicy = [
+  "default-src 'self'",
+  // React uses eval in development to show better errors
+  `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  // Administrators can use images from any host
+  "img-src 'self' https: data: blob:",
+  "connect-src 'self'",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const securityHeaders = [
+  { key: "Content-Security-Policy", value: contentSecurityPolicy },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -29,7 +51,6 @@ const nextConfig: NextConfig = {
   redirects: async () => [
     // Path of the home page in the previous Angular application
     { source: "/home", destination: "/", permanent: true },
-    // The API sends users here after the login
     { source: "/admin", destination: "/admin/users", permanent: false },
   ],
 };

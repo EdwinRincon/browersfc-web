@@ -10,6 +10,8 @@ import type { playerSchema } from "./schema";
 
 export const playersResource = createAdminResource<Player, z.output<typeof playerSchema>>(
   "players",
+  // The public list leaves out the personal data
+  { listPath: "/admin/players" },
 );
 
 export const playersSorting: Sorting = {

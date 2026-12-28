@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { DialogClose, DialogFooter } from "@/components/ui/dialog";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
 import { Spinner } from "@/components/ui/spinner";
+import { useRecentLogin } from "@/features/access/use-recent-login";
 import { cn } from "@/lib/utils";
 
 import type { ActionResult } from "../action-result";
@@ -32,6 +33,7 @@ export function EntityForm({
 }: EntityFormProps) {
   const formId = useId();
   const [isPending, startTransition] = useTransition();
+  const { run, confirmation } = useRecentLogin();
   const {
     control,
     register,
@@ -46,7 +48,7 @@ export function EntityForm({
 
   const submit = handleSubmit((values) =>
     startTransition(async () => {
-      const result = await onSubmit(values);
+      const result = await run(() => onSubmit(values));
       if (result.ok) {
         toast.success("Cambios guardados");
         onSuccess();
@@ -100,6 +102,7 @@ export function EntityForm({
           Guardar
         </Button>
       </DialogFooter>
+      {confirmation}
     </form>
   );
 }

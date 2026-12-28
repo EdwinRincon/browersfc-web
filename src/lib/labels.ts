@@ -21,6 +21,9 @@ export const MATCH_STATUS_LABELS: Record<MatchStatus, string> = {
   cancelled: "Cancelado",
 };
 
+/** Roles that give access. */
+export const ROLE_LABELS: Record<string, string> = { admin: "Administrador", team: "Equipo" };
+
 export const FOOT_LABELS: Record<PlayerFoot, string> = { L: "Izquierdo", R: "Derecho" };
 
 const regionNames = new Intl.DisplayNames("es", { type: "region", fallback: "code" });
