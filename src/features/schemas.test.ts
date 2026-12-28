@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { matchSchema } from "./matches/schema";
 import { playerSchema } from "./players/schema";
 import { seasonSchema } from "./seasons/schema";
+import { squadPlaceSchema } from "./squads/schema";
 import { teamSchema } from "./teams/schema";
 import { userSchema } from "./users/schema";
 
@@ -17,7 +18,6 @@ describe("form schemas", () => {
     away_team_id: "3",
     home_goals: "0",
     away_goals: "0",
-    mvp_player_id: "",
   };
 
   it("converts a match into the API payload", () => {
@@ -31,7 +31,6 @@ describe("form schemas", () => {
       away_team_id: 3,
       home_goals: 0,
       away_goals: 0,
-      mvp_player_id: null,
     });
   });
 
@@ -61,7 +60,7 @@ describe("form schemas", () => {
       primary_color: "#3a0e5f",
       secondary_color: "#3A0E5F",
       shield: "https://example.com/shield.png",
-      next_match_id: "",
+      is_club: false,
     };
     expect(teamSchema.safeParse(team).success).toBe(false);
     expect(teamSchema.safeParse({ ...team, secondary_color: "#ffffff" }).success).toBe(true);
@@ -74,19 +73,28 @@ describe("form schemas", () => {
   it("validates the country codes of a player", () => {
     const player = {
       nick_name: "Edu",
-      squad_number: "10",
       position: "del",
       foot: "R",
-      age: "25",
+      birth_date: "",
       height: "180",
       country_iso2: "es",
       secondary_country_iso2: "",
-      rating: "0",
       injured: false,
       career_summary: "",
     };
     expect(playerSchema.parse(player).country_iso2).toBe("ES");
     expect(playerSchema.safeParse({ ...player, country_iso2: "zz1" }).success).toBe(false);
+    expect(playerSchema.parse(player).birth_date).toBeNull();
+    expect(playerSchema.parse({ ...player, birth_date: "2000-02-29" }).birth_date).toBe(
+      "2000-02-29T00:00:00Z",
+    );
+    expect(playerSchema.safeParse({ ...player, birth_date: "2200-01-01" }).success).toBe(false);
+  });
+
+  it("accepts a squad place without a number", () => {
+    const place = { player_id: "1", team_id: "2", season_id: "3", squad_number: "" };
+    expect(squadPlaceSchema.parse(place).squad_number).toBeNull();
+    expect(squadPlaceSchema.safeParse({ ...place, squad_number: "100" }).success).toBe(false);
   });
 
   it("accepts a new user without the optional fields", () => {

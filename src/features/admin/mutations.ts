@@ -22,6 +22,12 @@ const ERROR_MESSAGES: Record<number, string> = {
 const REASON_MESSAGES: Record<string, string> = {
   last_admin: "Tiene que quedar al menos un administrador con acceso.",
   last_passkey: "No puedes quitar tu único dispositivo.",
+  record_in_use: "No se puede eliminar porque otros registros lo usan.",
+  current_season: "La temporada actual no se puede eliminar. Elige otra como actual antes.",
+  match_has_players: "Quita la alineación antes de cambiar los equipos o la temporada.",
+  too_many_starters: "Un equipo tiene demasiados titulares.",
+  player_not_in_squad: "Hay un jugador que ya no está en la plantilla. Recarga la página.",
+  mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
 };
 
 function toFailure(error: ApiError, fallback: string): ActionResult {

@@ -8,6 +8,7 @@ import { parseListParams } from "@/features/admin/list-params";
 import { deletePlayer } from "@/features/players/actions";
 import { PlayerDialog } from "@/features/players/player-dialog";
 import { playersResource, playersSorting } from "@/features/players/resource";
+import { formatDate } from "@/lib/dates";
 import { countryName, FOOT_LABELS, POSITION_LABELS } from "@/lib/labels";
 import type { Player } from "@/types/api";
 
@@ -16,17 +17,16 @@ export const metadata: Metadata = { title: "Jugadores" };
 type Props = PageProps<"/admin/players">;
 
 const columns: Column<Player>[] = [
-  { header: "Dorsal", sortKey: "squad_number", cell: (player) => player.squad_number },
   { header: "Apodo", sortKey: "nick_name", cell: (player) => player.nick_name },
   { header: "Posición", sortKey: "position", cell: (player) => POSITION_LABELS[player.position] },
-  { header: "Edad", sortKey: "age", cell: (player) => player.age },
+  {
+    header: "Nacimiento",
+    sortKey: "birth_date",
+    cell: (player) => formatDate(player.birth_date ?? undefined),
+  },
   { header: "País", cell: (player) => countryName(player.country_iso2) },
   { header: "Altura", sortKey: "height", cell: (player) => `${player.height} cm` },
   { header: "Pie", sortKey: "foot", cell: (player) => FOOT_LABELS[player.foot] },
-  { header: "Valoración", sortKey: "rating", cell: (player) => player.rating },
-  { header: "Partidos", sortKey: "matches", cell: (player) => player.matches },
-  { header: "Goles", sortKey: "goals", cell: (player) => player.goals },
-  { header: "Asistencias", sortKey: "assists", cell: (player) => player.assists },
   {
     header: "Estado",
     cell: (player) => (
@@ -41,7 +41,7 @@ export default function PlayersPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Jugadores"
-      description="Gestiona los jugadores y sus datos."
+      description="Datos personales de cada jugador. El dorsal y el equipo están en Plantillas."
       actions={<PlayerDialog />}
     >
       <PlayersTable searchParams={searchParams} />

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { hexColor, optionalReference, text, url } from "@/lib/validation/fields";
+import { hexColor, text, url } from "@/lib/validation/fields";
 
 export const teamSchema = z
   .object({
@@ -9,7 +9,7 @@ export const teamSchema = z
     primary_color: hexColor,
     secondary_color: hexColor,
     shield: url,
-    next_match_id: optionalReference,
+    is_club: z.boolean(),
   })
   .refine((team) => team.primary_color.toLowerCase() !== team.secondary_color.toLowerCase(), {
     path: ["secondary_color"],

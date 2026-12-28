@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  ageAt,
   formatDate,
   fromDateInput,
   fromDateTimeInput,
@@ -31,5 +32,15 @@ describe("instants in the club's time zone", () => {
   ])("converts %s in both directions", (_, input, instant) => {
     expect(fromDateTimeInput(input)).toBe(instant);
     expect(toDateTimeInput(instant)).toBe(input);
+  });
+});
+
+describe("ageAt", () => {
+  it.each([
+    ["2026-05-09", 25],
+    ["2026-05-10", 26],
+    ["2026-12-01", 26],
+  ])("counts the birthday on %s", (day, age) => {
+    expect(ageAt("2000-05-10T00:00:00Z", new Date(day))).toBe(age);
   });
 });

@@ -43,7 +43,7 @@ async function PlayerProfile({ params }: Pick<Props, "params">) {
     <div className="space-y-8">
       <header className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
         <div>
-          <p className="text-6xl font-extrabold text-brand-light">{player.squad_number}</p>
+          <p className="text-6xl font-extrabold text-brand-light">{player.squad_number ?? "–"}</p>
           <h1 className="text-4xl font-bold text-primary sm:text-5xl">{player.nick_name}</h1>
           <p className="mt-2 text-muted-foreground">{POSITION_LABELS[player.position]}</p>
         </div>
@@ -75,13 +75,13 @@ async function PlayerProfile({ params }: Pick<Props, "params">) {
         title="Estadísticas"
         facts={{
           Partidos: player.matches,
-          Valoración: `${player.rating}/100`,
+          Valoración: player.rating === null ? "–" : `${player.rating}/100`,
           Goles: player.goals,
           Asistencias: player.assists,
           Paradas: player.saves,
           MVP: player.mvp_count,
-          "Tarjetas amarillas": player.y_cards,
-          "Tarjetas rojas": player.r_cards,
+          "Tarjetas amarillas": player.yellow_cards,
+          "Tarjetas rojas": player.red_cards,
         }}
       />
     </div>

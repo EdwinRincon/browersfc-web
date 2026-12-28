@@ -1,17 +1,11 @@
 import "server-only";
 
-import { getPublic, getPublicList } from "@/lib/api/public";
-import type { PublicPlayer } from "@/types/api";
+import { getPublic } from "@/lib/api/public";
+import type { PlayerSeasonStats, PublicPlayer } from "@/types/api";
 
-const PLAYER_LIMIT = 100;
-
-export async function getSquad(): Promise<PublicPlayer[]> {
-  return getPublicList<PublicPlayer>("/players", {
-    page: 0,
-    pageSize: PLAYER_LIMIT,
-    sort: "squad_number",
-    order: "asc",
-  });
+/** Players of the club in the current season, by squad number. */
+export async function getSquad(): Promise<PlayerSeasonStats[]> {
+  return (await getPublic<PlayerSeasonStats[]>("/club/squad")) ?? [];
 }
 
 export async function getPlayer(id: number): Promise<PublicPlayer | null> {

@@ -57,8 +57,8 @@ export interface Team extends TeamShort, Timestamps {
   primary_color: string;
   secondary_color: string;
   shield: string;
-  next_match_id?: number;
-  next_match?: MatchShort;
+  /** Whether it is the team of the club that owns the website. */
+  is_club: boolean;
 }
 
 export interface PlayerShort {
@@ -67,27 +67,45 @@ export interface PlayerShort {
   position: PlayerPosition;
 }
 
-/** What visitors can see of a player. */
-export interface PublicPlayer extends PlayerShort {
+interface PlayerProfile extends PlayerShort {
   height: number;
   country_iso2: string;
   secondary_country_iso2?: string;
   foot: PlayerFoot;
-  squad_number: number;
-  rating: number;
+  career_summary?: string;
+}
+
+/** Sums of the matches of a player, calculated by the API. */
+export interface PlayerTotals {
   matches: number;
-  y_cards: number;
-  r_cards: number;
+  starts: number;
+  minutes_played: number;
   goals: number;
   assists: number;
   saves: number;
-  career_summary?: string;
+  yellow_cards: number;
+  red_cards: number;
   mvp_count: number;
+  /** Average, or `null` without rated matches. */
+  rating: number | null;
 }
 
-export interface Player extends PublicPlayer, Timestamps {
-  age: number;
+/** What visitors can see of a player. */
+export interface PublicPlayer extends PlayerProfile, PlayerTotals {
+  /** Number in the current season. */
+  squad_number: number | null;
+}
+
+export interface Player extends PlayerProfile, Timestamps {
+  birth_date: string | null;
   injured: boolean;
+}
+
+/** Totals of a player in one team and season. */
+export interface PlayerSeasonStats extends PlayerTotals {
+  player: PlayerShort;
+  team: TeamShort;
+  squad_number: number | null;
 }
 
 export interface MatchShort {
@@ -116,53 +134,41 @@ export interface Lineup extends Timestamps {
   starting: boolean;
 }
 
-export interface PlayerStat extends Timestamps {
-  id: number;
-  player_id: number;
-  match_id: number;
-  season_id: number;
-  team_id?: number;
+/** A player in the lineup of a match, with what the player did in it. */
+export interface MatchPlayer {
+  player: PlayerShort;
+  team_id: number;
+  position: PlayerPosition;
+  starting: boolean;
+  minutes_played: number;
   goals: number;
   assists: number;
   saves: number;
   yellow_cards: number;
   red_cards: number;
-  rating: number;
-  starting: boolean;
-  minutes_played: number;
-  is_mvp: boolean;
-  position?: PlayerPosition;
-  player: PlayerShort;
-  match: MatchShort;
-  season: SeasonShort;
-  team?: TeamShort;
+  rating: number | null;
 }
 
+/** A player in the squad of a team in a season. */
 export interface PlayerTeam extends Timestamps {
   id: number;
-  player_id: number;
-  team_id: number;
-  season_id: number;
-  start_date: string;
-  end_date?: string;
+  squad_number: number | null;
   player: PlayerShort;
   team: TeamShort;
   season: SeasonShort;
 }
 
-export interface TeamStats extends Timestamps {
-  id: number;
+export interface Standing {
+  rank: number;
+  team: TeamShort;
+  played: number;
   wins: number;
   draws: number;
   losses: number;
   goals_for: number;
   goals_against: number;
+  goal_difference: number;
   points: number;
-  rank: number;
-  season_id: number;
-  team_id: number;
-  team?: TeamShort;
-  season?: SeasonShort;
 }
 
 export interface Article extends Timestamps {

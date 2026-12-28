@@ -1,13 +1,6 @@
 import { z } from "zod";
 
-import {
-  choice,
-  dateTime,
-  integer,
-  optionalReference,
-  reference,
-  text,
-} from "@/lib/validation/fields";
+import { choice, dateTime, integer, reference, text } from "@/lib/validation/fields";
 import { MATCH_STATUSES } from "@/types/api";
 
 const goals = integer({ max: 99 });
@@ -22,7 +15,6 @@ export const matchSchema = z
     away_team_id: reference,
     home_goals: goals,
     away_goals: goals,
-    mvp_player_id: optionalReference,
   })
   .refine((match) => match.home_team_id !== match.away_team_id, {
     path: ["away_team_id"],

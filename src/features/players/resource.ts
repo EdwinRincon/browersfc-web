@@ -10,23 +10,12 @@ import type { playerSchema } from "./schema";
 
 export const playersResource = createAdminResource<Player, z.output<typeof playerSchema>>(
   "players",
-  // The public list leaves out the personal data
+  // The list holds personal data, so only administrators can read it
   { listPath: "/admin/players" },
 );
 
 export const playersSorting: Sorting = {
-  keys: [
-    "squad_number",
-    "nick_name",
-    "position",
-    "age",
-    "height",
-    "foot",
-    "rating",
-    "matches",
-    "goals",
-    "assists",
-  ],
-  sort: "squad_number",
+  keys: ["nick_name", "position", "birth_date", "height", "foot"],
+  sort: "nick_name",
   order: "asc",
 };

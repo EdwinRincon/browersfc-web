@@ -64,3 +64,11 @@ export function fromDateTimeInput(value: string): string {
   const estimate = target - offsetAt(target);
   return new Date(target - offsetAt(estimate)).toISOString();
 }
+
+/** Age on the given day of someone born on an API date. */
+export function ageAt(birthDate: string, day: Date): number {
+  const [year = 0, month = 0, date = 0] = birthDate.slice(0, 10).split("-").map(Number);
+  const hadBirthday =
+    day.getUTCMonth() + 1 > month || (day.getUTCMonth() + 1 === month && day.getUTCDate() >= date);
+  return day.getUTCFullYear() - year - (hadBirthday ? 0 : 1);
+}

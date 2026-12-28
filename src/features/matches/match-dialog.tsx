@@ -14,10 +14,11 @@ interface MatchDialogProps {
   match?: Match;
   teams: SelectOption[];
   seasons: SelectOption[];
-  players: SelectOption[];
+  /** Season of the new matches. */
+  defaultSeason?: number;
 }
 
-export function MatchDialog({ match, teams, seasons, players }: MatchDialogProps) {
+export function MatchDialog({ match, teams, seasons, defaultSeason }: MatchDialogProps) {
   const fields: FormField[] = [
     { name: "home_team_id", label: "Equipo local", type: "select", options: teams },
     { name: "away_team_id", label: "Equipo visitante", type: "select", options: teams },
@@ -37,14 +38,6 @@ export function MatchDialog({ match, teams, seasons, players }: MatchDialogProps
       options: toOptions(MATCH_STATUS_LABELS),
     },
     { name: "season_id", label: "Temporada", type: "select", options: seasons },
-    {
-      name: "mvp_player_id",
-      label: "MVP",
-      type: "select",
-      options: players,
-      placeholder: "Sin asignar",
-      wide: true,
-    },
   ];
 
   return (
@@ -61,8 +54,7 @@ export function MatchDialog({ match, teams, seasons, players }: MatchDialogProps
         kickoff: toDateTimeInput(match?.kickoff),
         location: match?.location ?? "",
         status: match?.status ?? "scheduled",
-        season_id: String(match?.season.id ?? ""),
-        mvp_player_id: String(match?.mvp_player?.id ?? ""),
+        season_id: String(match?.season.id ?? defaultSeason ?? ""),
       }}
       save={saveMatch}
     />

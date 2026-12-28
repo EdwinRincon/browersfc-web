@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 
+import { Badge } from "@/components/ui/badge";
 import { AdminPage } from "@/features/admin/components/admin-page";
 import { ColorSwatch } from "@/features/admin/components/cells";
 import { DataTable, type Column } from "@/features/admin/components/data-table";
 import { DeleteDialog } from "@/features/admin/components/delete-dialog";
 import { parseListParams } from "@/features/admin/list-params";
-import { getMatchOptions } from "@/features/admin/options";
 import { deleteTeam } from "@/features/teams/actions";
 import { teamsResource, teamsSorting } from "@/features/teams/resource";
 import { TeamDialog } from "@/features/teams/team-dialog";
-import { formatDateTime } from "@/lib/dates";
 import type { Team } from "@/types/api";
 
 export const metadata: Metadata = { title: "Equipos" };
@@ -17,11 +16,19 @@ export const metadata: Metadata = { title: "Equipos" };
 type Props = PageProps<"/admin/teams">;
 
 const columns: Column<Team>[] = [
-  { header: "Nombre", sortKey: "full_name", cell: (team) => team.full_name },
+  {
+    header: "Nombre",
+    sortKey: "full_name",
+    cell: (team) => (
+      <span className="inline-flex items-center gap-2">
+        {team.full_name}
+        {team.is_club && <Badge>Nuestro club</Badge>}
+      </span>
+    ),
+  },
   { header: "Abreviatura", sortKey: "short_name", cell: (team) => team.short_name },
   { header: "Color principal", cell: (team) => <ColorSwatch color={team.primary_color} /> },
   { header: "Color secundario", cell: (team) => <ColorSwatch color={team.secondary_color} /> },
-  { header: "Próximo partido", cell: (team) => formatDateTime(team.next_match?.kickoff) },
 ];
 
 export default function TeamsPage({ searchParams }: Props) {
@@ -29,20 +36,16 @@ export default function TeamsPage({ searchParams }: Props) {
     <AdminPage
       title="Equipos"
       description="Gestiona los equipos de la liga."
-      actions={<CreateTeam />}
+      actions={<TeamDialog />}
     >
       <TeamsTable searchParams={searchParams} />
     </AdminPage>
   );
 }
 
-async function CreateTeam() {
-  return <TeamDialog matches={await getMatchOptions()} />;
-}
-
 async function TeamsTable({ searchParams }: Pick<Props, "searchParams">) {
   const params = parseListParams(await searchParams, teamsSorting);
-  const [data, matches] = await Promise.all([teamsResource.list(params), getMatchOptions()]);
+  const data = await teamsResource.list(params);
 
   return (
     <DataTable
@@ -52,7 +55,7 @@ async function TeamsTable({ searchParams }: Pick<Props, "searchParams">) {
       params={params}
       rowActions={(team) => (
         <>
-          <TeamDialog team={team} matches={matches} />
+          <TeamDialog team={team} />
           <DeleteDialog id={team.id} label={`el equipo ${team.full_name}`} action={deleteTeam} />
         </>
       )}

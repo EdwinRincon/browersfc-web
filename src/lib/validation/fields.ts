@@ -26,14 +26,14 @@ export const text = (options: { min?: number; max: number }) =>
 export const integer = ({ min = 0, max }: { min?: number; max: number }) =>
   requiredString.transform(Number).pipe(z.int("Debe ser un número entero").min(min).max(max));
 
+export const optionalInteger = (range: { min?: number; max: number }) => nullable(integer(range));
+
 /** ID of a related entity, chosen in a select. */
 export const reference = z
   .string()
   .min(1, "Selecciona una opción")
   .transform(Number)
   .pipe(z.int().positive());
-
-export const optionalReference = nullable(reference);
 
 /** The API accepts only http(s) URLs. */
 export const url = z.url({

@@ -11,7 +11,7 @@ import type { matchSchema } from "./schema";
 export const matchesResource = createAdminResource<Match, z.output<typeof matchSchema>>("matches");
 
 export const matchesSorting: Sorting = {
-  keys: ["kickoff", "home_team", "away_team", "status", "location", "season"],
+  keys: ["kickoff", "home_team", "away_team", "status", "location"],
   sort: "kickoff",
   order: "desc",
 };
