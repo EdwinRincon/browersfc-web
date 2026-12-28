@@ -41,7 +41,7 @@ export default function PlayersPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Jugadores"
-      description="Datos personales de cada jugador. El dorsal y el equipo están en Plantillas."
+      description="Datos personales de cada jugador. El dorsal está en Plantilla."
       actions={<PlayerDialog />}
     >
       <PlayersTable searchParams={searchParams} />

@@ -3,14 +3,13 @@ import type { MatchPlayer } from "@/types/api";
 /** What a player did in a match. */
 export type PlayerLine = Pick<
   MatchPlayer,
-  "minutes_played" | "goals" | "assists" | "saves" | "yellow_cards" | "red_cards" | "rating"
+  "goals" | "assists" | "saves" | "yellow_cards" | "red_cards" | "rating"
 >;
 
 export type StatName = keyof PlayerLine;
 
 /** Highest value that the API accepts for each statistic. */
 export const STAT_LIMITS: Record<StatName, number> = {
-  minutes_played: 120,
   goals: 99,
   assists: 99,
   saves: 99,
@@ -20,7 +19,6 @@ export const STAT_LIMITS: Record<StatName, number> = {
 };
 
 export const EMPTY_LINE: PlayerLine = {
-  minutes_played: 0,
   goals: 0,
   assists: 0,
   saves: 0,

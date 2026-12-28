@@ -5,7 +5,7 @@ import { matchPlayersSchema } from "./lineups/schema";
 import { matchSchema } from "./matches/schema";
 import { playerSchema } from "./players/schema";
 import { seasonSchema } from "./seasons/schema";
-import { squadPlaceSchema } from "./squads/schema";
+import { squadMemberSchema } from "./squads/schema";
 import { teamSchema } from "./teams/schema";
 import { userSchema } from "./users/schema";
 
@@ -88,17 +88,16 @@ describe("form schemas", () => {
     expect(playerSchema.safeParse({ ...player, birth_date: "2200-01-01" }).success).toBe(false);
   });
 
-  it("accepts a squad place without a number", () => {
-    const place = { player_id: "1", team_id: "2", season_id: "3", squad_number: "" };
-    expect(squadPlaceSchema.parse(place).squad_number).toBeNull();
-    expect(squadPlaceSchema.safeParse({ ...place, squad_number: "100" }).success).toBe(false);
+  it("accepts a squad member without a number", () => {
+    const member = { player_id: "1", season_id: "3", squad_number: "" };
+    expect(squadMemberSchema.parse(member).squad_number).toBeNull();
+    expect(squadMemberSchema.safeParse({ ...member, squad_number: "100" }).success).toBe(false);
   });
 
   it("checks the players of a match", () => {
     const player = (player_id: number, starting = true) => ({
       ...EMPTY_LINE,
       player_id,
-      team_id: 1,
       position: "del" as const,
       starting,
     });

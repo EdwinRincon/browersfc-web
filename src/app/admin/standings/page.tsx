@@ -16,7 +16,7 @@ export default function StandingsPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Clasificación"
-      description="Se calcula sola con los partidos finalizados: puntos, diferencia de goles y goles a favor."
+      description="Se calcula sola con los partidos finalizados: puntos, diferencia de goles y goles a favor. Para que sea la real, anota también los resultados de los demás equipos."
     >
       <Standings searchParams={searchParams} />
     </AdminPage>

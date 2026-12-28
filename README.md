@@ -76,12 +76,13 @@ Para añadir una entidad al panel, crea en `features/<entidad>` su `schema.ts`, 
 
 1. En **Equipos** se marca cuál es nuestro club: su plantilla y sus partidos son los de la web.
    De un rival basta con el nombre.
-2. En **Plantillas** se decide qué jugadores tiene cada equipo en cada temporada, y su dorsal.
-3. En **Partidos**, cada partido tiene su página con la alineación de los dos equipos (siete
-   titulares), los datos de cada jugador y el MVP.
+2. En **Plantilla** se decide qué jugadores tenemos en cada temporada, y su dorsal.
+3. En **Partidos** se anotan los resultados. Cada partido nuestro tiene además su página, con la
+   alineación (siete titulares y los suplentes que juegan), los datos de cada jugador y el MVP.
 
 La clasificación y las estadísticas se calculan con esos datos, así que nunca se editan a mano. Para
-que la clasificación sea la real, hay que registrar todos los partidos de la liga.
+que la clasificación sea la real, hay que registrar los resultados de todos los partidos de la
+liga, no solo los nuestros.
 
 ## Despliegue
 

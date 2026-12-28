@@ -7,9 +7,7 @@ import type { Paginated, PlayerSeasonStats } from "@/types/api";
 export const playerStatsSorting: Sorting = {
   keys: [
     "player",
-    "team",
     "matches",
-    "minutes_played",
     "goals",
     "assists",
     "saves",
@@ -22,14 +20,14 @@ export const playerStatsSorting: Sorting = {
   order: "desc",
 };
 
-/** Reads the totals of the players in a season. A player can appear once per team. */
+/** Reads the totals of the squad in a season. */
 export async function getPlayerStats(
   season: number,
   params: ListParams,
-): Promise<Paginated<PlayerSeasonStats & { id: string }>> {
+): Promise<Paginated<PlayerSeasonStats & { id: number }>> {
   const page = await fetchPage<PlayerSeasonStats>(`/seasons/${season}/player-stats`, params);
   return {
     ...page,
-    items: page.items.map((stats) => ({ ...stats, id: `${stats.team.id}-${stats.player.id}` })),
+    items: page.items.map((stats) => ({ ...stats, id: stats.player.id })),
   };
 }

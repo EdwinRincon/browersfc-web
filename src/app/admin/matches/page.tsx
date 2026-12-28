@@ -16,7 +16,7 @@ import {
 import { parseListParams } from "@/features/admin/list-params";
 import { deleteMatch } from "@/features/matches/actions";
 import { hasScore } from "@/features/matches/featured-match";
-import { matchLabel } from "@/features/matches/label";
+import { isClubMatch, matchLabel } from "@/features/matches/label";
 import { MatchDialog } from "@/features/matches/match-dialog";
 import { MatchStatusBadge } from "@/features/matches/match-status-badge";
 import { matchesResource, matchesSorting } from "@/features/matches/resource";
@@ -47,7 +47,7 @@ export default function MatchesPage({ searchParams }: Props) {
   return (
     <AdminPage
       title="Partidos"
-      description="Programa partidos, actualiza sus resultados y abre cada uno para poner su alineación."
+      description="Programa partidos y anota sus resultados. En los nuestros puedes poner además la alineación."
       actions={<CreateMatch searchParams={searchParams} />}
     >
       <MatchesTable searchParams={searchParams} />
@@ -81,13 +81,15 @@ async function MatchesTable({ searchParams }: Pick<Props, "searchParams">) {
         params={params}
         rowActions={(match) => (
           <>
-            <Link
-              href={`/admin/matches/${match.id}`}
-              aria-label={`Alineación y datos de ${matchLabel(match)}`}
-              className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
-            >
-              <ClipboardListIcon />
-            </Link>
+            {isClubMatch(match) && (
+              <Link
+                href={`/admin/matches/${match.id}`}
+                aria-label={`Alineación y datos de ${matchLabel(match)}`}
+                className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+              >
+                <ClipboardListIcon />
+              </Link>
+            )}
             <MatchDialog match={match} {...options} />
             <DeleteDialog
               id={match.id}

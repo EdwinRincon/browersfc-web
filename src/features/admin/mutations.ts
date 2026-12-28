@@ -24,9 +24,11 @@ const REASON_MESSAGES: Record<string, string> = {
   last_passkey: "No puedes quitar tu único dispositivo.",
   record_in_use: "No se puede eliminar porque otros registros lo usan.",
   current_season: "La temporada actual no se puede eliminar. Elige otra como actual antes.",
-  match_has_players: "Quita la alineación antes de cambiar los equipos o la temporada.",
-  too_many_starters: "Un equipo tiene demasiados titulares.",
+  match_has_players:
+    "Quita la alineación antes de cambiar la temporada o de poner un partido sin nuestro equipo.",
+  too_many_starters: "Hay demasiados titulares.",
   player_not_in_squad: "Hay un jugador que ya no está en la plantilla. Recarga la página.",
+  not_club_match: "Solo los partidos de nuestro equipo tienen alineación.",
   mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
 };
 

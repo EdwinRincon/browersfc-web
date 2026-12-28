@@ -7,48 +7,36 @@ import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Spinner } from "@/components/ui/spinner";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useRecentLogin } from "@/features/access/use-recent-login";
-import type { MatchPlayer, PlayerShort, TeamShort } from "@/types/api";
+import type { MatchPlayer, PlayerShort } from "@/types/api";
 
 import { saveMatchPlayers } from "./actions";
-import { createBoard, toLineupEntries, type Board } from "./board";
+import { createBoard, toLineupEntries } from "./board";
 import { LineupBuilder } from "./lineup-builder";
 import { EMPTY_LINE, setStat, type PlayerLine, type StatName } from "./player-line";
 import { PlayerLinesTable } from "./player-lines-table";
 
-export interface MatchSide {
-  team: TeamShort;
-  squad: PlayerShort[];
-  /** Goals of the team in the result. */
-  goals: number;
-}
-
 interface MatchPlayersEditorProps {
   matchId: number;
-  sides: MatchSide[];
+  squad: PlayerShort[];
+  /** Goals of the club in the result. */
+  goals: number;
   savedPlayers: MatchPlayer[];
   savedMvp?: number;
   /** Whether the match has started, so that its players have something to note down. */
   hasStarted: boolean;
 }
 
-/** Edits the lineups of both teams, what each player did and the MVP, and saves all together. */
+/** Edits the lineup of the club, what each player did and the MVP, and saves all together. */
 export function MatchPlayersEditor({
   matchId,
-  sides,
+  squad,
+  goals,
   savedPlayers,
   savedMvp,
   hasStarted,
 }: MatchPlayersEditorProps) {
-  const [boards, setBoards] = useState<Record<number, Board>>(() =>
-    Object.fromEntries(
-      sides.map(({ team }) => [
-        team.id,
-        createBoard(savedPlayers.filter((player) => player.team_id === team.id)),
-      ]),
-    ),
-  );
+  const [board, setBoard] = useState(() => createBoard(savedPlayers));
   // It keeps the data of a player who leaves the lineup, in case it was a mistake
   const [lines, setLines] = useState<Record<number, PlayerLine>>(() =>
     Object.fromEntries(savedPlayers.map(({ player, ...line }) => [player.id, line])),
@@ -57,16 +45,11 @@ export function MatchPlayersEditor({
   const [isPending, startTransition] = useTransition();
   const { run, confirmation } = useRecentLogin();
 
-  const teams = sides.map((side) => {
-    const board = boards[side.team.id] ?? createBoard([]);
-    const names = new Map(side.squad.map((player) => [player.id, player]));
-    const lineup = toLineupEntries(board, side.squad).flatMap((entry) => {
-      const player = names.get(entry.player_id);
-      return player ? [{ entry, player, line: lines[player.id] ?? EMPTY_LINE }] : [];
-    });
-    return { ...side, board, lineup };
+  const squadById = new Map(squad.map((player) => [player.id, player]));
+  const lineup = toLineupEntries(board, squad).flatMap((entry) => {
+    const player = squadById.get(entry.player_id);
+    return player ? [{ entry, player, line: lines[player.id] ?? EMPTY_LINE }] : [];
   });
-  const lineup = teams.flatMap((team) => team.lineup);
   const currentMvp = lineup.some(({ player }) => player.id === mvp) ? mvp : null;
 
   const changeStat = (playerId: number, name: StatName, text: string) =>
@@ -74,9 +57,7 @@ export function MatchPlayersEditor({
 
   const save = () =>
     startTransition(async () => {
-      const players = teams.flatMap((team) =>
-        team.lineup.map(({ entry, line }) => ({ ...line, ...entry, team_id: team.team.id })),
-      );
+      const players = lineup.map(({ entry, line }) => ({ ...line, ...entry }));
       const result = await run(() =>
         saveMatchPlayers(matchId, { players, mvp_player_id: currentMvp }),
       );
@@ -111,41 +92,22 @@ export function MatchPlayersEditor({
         </Button>
       </div>
 
-      <Tabs defaultValue={sides[0]?.team.id} className="gap-6">
-        <TabsList>
-          {sides.map(({ team }) => (
-            <TabsTrigger key={team.id} value={team.id} className="px-4">
-              {team.full_name}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        {teams.map(({ team, squad, goals, board, lineup: players }) => (
-          <TabsContent
-            key={team.id}
-            value={team.id}
-            className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]"
-          >
-            <LineupBuilder
-              board={board}
-              players={squad}
-              onChange={(changed) => setBoards({ ...boards, [team.id]: changed })}
+      <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-6 xl:grid-cols-[minmax(0,28rem)_minmax(0,1fr)]">
+        <LineupBuilder board={board} players={squad} onChange={setBoard} />
+        {hasStarted && (
+          <div className="space-y-2">
+            <PlayerLinesTable
+              caption="Datos de los jugadores"
+              rows={lineup}
+              onChange={changeStat}
             />
-            {hasStarted && (
-              <div className="space-y-2">
-                <PlayerLinesTable
-                  caption={`Datos de los jugadores de ${team.full_name}`}
-                  rows={players}
-                  onChange={changeStat}
-                />
-                <p className="text-sm text-muted-foreground">
-                  Goles anotados: {players.reduce((sum, { line }) => sum + line.goals, 0)} de{" "}
-                  {goals}. Pueden faltar los goles en propia puerta.
-                </p>
-              </div>
-            )}
-          </TabsContent>
-        ))}
-      </Tabs>
+            <p className="text-sm text-muted-foreground">
+              Goles anotados: {lineup.reduce((sum, { line }) => sum + line.goals, 0)} de {goals}.
+              Pueden faltar los goles en propia puerta.
+            </p>
+          </div>
+        )}
+      </div>
       {confirmation}
     </div>
   );

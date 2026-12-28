@@ -5,15 +5,15 @@ import type { FormValues } from "@/features/admin/form-fields";
 import { deleteEntity, saveEntity } from "@/features/admin/mutations";
 
 import { squadsResource } from "./resource";
-import { squadPlaceSchema, squadPlaceUpdateSchema } from "./schema";
+import { squadMemberSchema, squadMemberUpdateSchema } from "./schema";
 
-export async function saveSquadPlace(
+export async function saveSquadMember(
   id: EntityId | null,
   values: FormValues,
 ): Promise<ActionResult> {
-  return saveEntity(squadsResource, squadPlaceSchema, id, values, squadPlaceUpdateSchema);
+  return saveEntity(squadsResource, squadMemberSchema, id, values, squadMemberUpdateSchema);
 }
 
-export async function deleteSquadPlace(id: EntityId): Promise<ActionResult> {
+export async function deleteSquadMember(id: EntityId): Promise<ActionResult> {
   return deleteEntity(squadsResource, id);
 }

@@ -4,8 +4,9 @@ import { AdminPage } from "@/features/admin/components/admin-page";
 import { DataTable, type Column } from "@/features/admin/components/data-table";
 import { ListFilters } from "@/features/admin/components/list-filters";
 import { NoSeasonNotice } from "@/features/admin/components/no-season-notice";
-import { getSeasonAndTeamFilter, getSeasonAndTeamOptions } from "@/features/admin/filters";
+import { getSeasonFilter } from "@/features/admin/filters";
 import { parseListParams } from "@/features/admin/list-params";
+import { getSeasonOptions } from "@/features/admin/options";
 import { getPlayerStats, playerStatsSorting } from "@/features/player-stats/resource";
 import type { PlayerSeasonStats } from "@/types/api";
 
@@ -15,9 +16,7 @@ type Props = PageProps<"/admin/player-stats">;
 
 const columns: Column<PlayerSeasonStats>[] = [
   { header: "Jugador", sortKey: "player", cell: (row) => row.player.nick_name },
-  { header: "Equipo", sortKey: "team", cell: (row) => row.team.full_name },
   { header: "Partidos", sortKey: "matches", cell: (row) => row.matches },
-  { header: "Minutos", sortKey: "minutes_played", cell: (row) => row.minutes_played },
   { header: "Goles", sortKey: "goals", cell: (row) => row.goals },
   { header: "Asistencias", sortKey: "assists", cell: (row) => row.assists },
   { header: "Paradas", sortKey: "saves", cell: (row) => row.saves },
@@ -39,10 +38,7 @@ export default function PlayerStatsPage({ searchParams }: Props) {
 }
 
 async function PlayerStatsTable({ searchParams }: Pick<Props, "searchParams">) {
-  const [filters, options] = await Promise.all([
-    getSeasonAndTeamFilter(searchParams),
-    getSeasonAndTeamOptions(),
-  ]);
+  const [filters, seasons] = await Promise.all([getSeasonFilter(searchParams), getSeasonOptions()]);
   if (!filters.season) return <NoSeasonNotice />;
 
   const params = { ...parseListParams(await searchParams, playerStatsSorting), filters };
@@ -50,7 +46,7 @@ async function PlayerStatsTable({ searchParams }: Pick<Props, "searchParams">) {
 
   return (
     <div className="space-y-4">
-      <ListFilters filters={filters} {...options} />
+      <ListFilters filters={filters} seasons={seasons} />
       <DataTable
         caption="Estadísticas de los jugadores"
         columns={columns}

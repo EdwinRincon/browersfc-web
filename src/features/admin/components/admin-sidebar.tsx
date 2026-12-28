@@ -43,7 +43,7 @@ const ADMIN_LINKS: readonly AdminLink[] = [
   { href: "/admin/seasons", label: "Temporadas", icon: CalendarDaysIcon },
   { href: "/admin/teams", label: "Equipos", icon: ShieldIcon },
   { href: "/admin/players", label: "Jugadores", icon: UsersIcon },
-  { href: "/admin/squads", label: "Plantillas", icon: ShirtIcon },
+  { href: "/admin/squads", label: "Plantilla", icon: ShirtIcon },
   { href: "/admin/matches", label: "Partidos", icon: SwordsIcon },
   { href: "/admin/standings", label: "Clasificación", icon: TrophyIcon },
   { href: "/admin/player-stats", label: "Estadísticas", icon: ChartColumnIcon },

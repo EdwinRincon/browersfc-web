@@ -10,10 +10,8 @@ const stat = (max: number) => z.int().min(0).max(max);
 
 const matchPlayerSchema = z.object({
   player_id: id,
-  team_id: id,
   position: z.enum(PLAYER_POSITIONS),
   starting: z.boolean(),
-  minutes_played: stat(STAT_LIMITS.minutes_played),
   goals: stat(STAT_LIMITS.goals),
   assists: stat(STAT_LIMITS.assists),
   saves: stat(STAT_LIMITS.saves),
@@ -21,14 +19,6 @@ const matchPlayerSchema = z.object({
   red_cards: stat(STAT_LIMITS.red_cards),
   rating: stat(STAT_LIMITS.rating).nullable(),
 });
-
-function hasTooManyStarters(players: { team_id: number; starting: boolean }[]): boolean {
-  const starters = Map.groupBy(
-    players.filter((player) => player.starting),
-    (player) => player.team_id,
-  );
-  return starters.values().some((team) => team.length > STARTER_COUNT);
-}
 
 /** Everything that the API stores about the players of a match, saved together. */
 export const matchPlayersSchema = z
@@ -39,8 +29,8 @@ export const matchPlayersSchema = z
       .refine((players) => new Set(players.map((p) => p.player_id)).size === players.length, {
         error: "Hay jugadores repetidos en la alineación",
       })
-      .refine((players) => !hasTooManyStarters(players), {
-        error: `Cada equipo puede tener ${STARTER_COUNT} titulares como máximo`,
+      .refine((players) => players.filter((p) => p.starting).length <= STARTER_COUNT, {
+        error: `Puede haber ${STARTER_COUNT} titulares como máximo`,
       }),
     mvp_player_id: id.nullable(),
   })

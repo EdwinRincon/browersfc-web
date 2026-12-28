@@ -18,12 +18,12 @@ export async function getMatchPlayers(matchId: number): Promise<MatchPlayer[]> {
   return authenticatedRequest<MatchPlayer[]>(`/matches/${matchId}/players`);
 }
 
-/** Players that a team can line up in a season, by squad number. */
-export async function getTeamSquad(season: number, team: number): Promise<PlayerShort[]> {
-  const places = await squadsResource.listAll({
+/** Players that can be in a lineup of the season, by squad number. */
+export async function getSeasonSquad(season: number): Promise<PlayerShort[]> {
+  const members = await squadsResource.listAll({
     sort: "squad_number",
     order: "asc",
-    filters: { season, team },
+    filters: { season },
   });
-  return places.map((place) => place.player);
+  return members.map((member) => member.player);
 }

@@ -15,7 +15,6 @@ import type { PlayerShort } from "@/types/api";
 import { STAT_LIMITS, type PlayerLine, type StatName } from "./player-line";
 
 const STATS: readonly { name: StatName; short: string; label: string }[] = [
-  { name: "minutes_played", short: "Min", label: "Minutos" },
   { name: "goals", short: "Goles", label: "Goles" },
   { name: "assists", short: "Asist.", label: "Asistencias" },
   { name: "saves", short: "Paradas", label: "Paradas" },

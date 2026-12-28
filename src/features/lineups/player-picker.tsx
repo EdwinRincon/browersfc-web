@@ -47,7 +47,7 @@ export function PlayerPicker({ open, players, unavailable, onPick, onClose }: Pl
         </ul>
         {players.length === 0 && (
           <p className="text-sm text-muted-foreground">
-            El equipo no tiene jugadores esta temporada. Añádelos en Plantillas.
+            No hay jugadores esta temporada. Añádelos en Plantilla.
           </p>
         )}
       </DialogContent>

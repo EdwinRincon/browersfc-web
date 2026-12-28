@@ -78,7 +78,6 @@ interface PlayerProfile extends PlayerShort {
 export interface PlayerTotals {
   matches: number;
   starts: number;
-  minutes_played: number;
   goals: number;
   assists: number;
   saves: number;
@@ -100,10 +99,9 @@ export interface Player extends PlayerProfile, Timestamps {
   injured: boolean;
 }
 
-/** Totals of a player in one team and season. */
+/** Totals of a player in one season. */
 export interface PlayerSeasonStats extends PlayerTotals {
   player: PlayerShort;
-  team: TeamShort;
   squad_number: number | null;
 }
 
@@ -124,13 +122,11 @@ export interface Match extends MatchShort, Timestamps {
   mvp_player?: PlayerShort;
 }
 
-/** A player in the lineup of a match, with what the player did in it. */
+/** A player of the club in the lineup of a match, with what the player did in it. */
 export interface MatchPlayer {
   player: PlayerShort;
-  team_id: number;
   position: PlayerPosition;
   starting: boolean;
-  minutes_played: number;
   goals: number;
   assists: number;
   saves: number;
@@ -139,12 +135,11 @@ export interface MatchPlayer {
   rating: number | null;
 }
 
-/** A player in the squad of a team in a season. */
-export interface PlayerTeam extends Timestamps {
+/** A player in the squad of the club in a season. */
+export interface SquadMember extends Timestamps {
   id: number;
   squad_number: number | null;
   player: PlayerShort;
-  team: TeamShort;
   season: SeasonShort;
 }
 

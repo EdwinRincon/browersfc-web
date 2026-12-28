@@ -4,16 +4,16 @@ import type { z } from "zod";
 
 import type { Sorting } from "@/features/admin/list-params";
 import { createAdminResource } from "@/features/admin/resource";
-import type { PlayerTeam } from "@/types/api";
+import type { SquadMember } from "@/types/api";
 
-import type { squadPlaceSchema } from "./schema";
+import type { squadMemberSchema } from "./schema";
 
-export const squadsResource = createAdminResource<PlayerTeam, z.output<typeof squadPlaceSchema>>(
-  "player-teams",
+export const squadsResource = createAdminResource<SquadMember, z.output<typeof squadMemberSchema>>(
+  "squad-members",
 );
 
 export const squadsSorting: Sorting = {
-  keys: ["squad_number", "player_name", "team_name"],
-  sort: "team_name",
+  keys: ["squad_number", "player_name"],
+  sort: "squad_number",
   order: "asc",
 };
