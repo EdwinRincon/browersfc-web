@@ -194,3 +194,21 @@ export interface Invitation {
   url: string;
   expires_at: string;
 }
+
+/** Goal noted while the match was in play. */
+export interface Goal {
+  id: number;
+  /** The team that gets the goal. */
+  team_id: number;
+  /** Only for the players of the club. */
+  player?: PlayerShort;
+  scored_at: string;
+}
+
+/** State of a match, which the API sends whenever it changes. */
+export interface LiveMatch {
+  status: MatchStatus;
+  home_goals: number;
+  away_goals: number;
+  goals: Goal[];
+}

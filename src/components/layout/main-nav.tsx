@@ -14,7 +14,7 @@ export function MainNav() {
 /** Without a path, it is the version shown until the current page is known. */
 export function NavList({ pathname }: { pathname?: string }) {
   return (
-    <nav aria-label="Principal" className="flex gap-6">
+    <nav aria-label="Principal" className="flex gap-4 sm:gap-6">
       {NAV_LINKS.map(({ href, label }) => {
         const isActive = pathname === href;
         return (

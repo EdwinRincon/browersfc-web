@@ -2,13 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { CLUB } from "@/config/club";
+import { LiveScore } from "@/features/live/live-score";
 import { tryLoad } from "@/lib/api/try-load";
 import { formatDateTime } from "@/lib/dates";
 import type { Match } from "@/types/api";
 
 import { matchLabel } from "./label";
 import { getSchedule } from "./queries";
-import { ScoreStripe } from "./score-stripe";
 
 /** First screen of the website: the team, and its next match or its last result. */
 export async function HomeHero() {
@@ -49,7 +49,7 @@ export async function HomeHero() {
           className="h-[clamp(18rem,44vw,37.5rem)] w-full object-cover lg:w-[57%]"
         />
       </div>
-      {match && <ScoreStripe match={match} />}
+      {match && <LiveScore key={match.id} match={match} />}
     </section>
   );
 }

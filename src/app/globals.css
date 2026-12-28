@@ -27,6 +27,7 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
+  --color-live: var(--live);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
@@ -53,6 +54,7 @@
   --brand: #4a2590;
   --brand-light: #6d3fc0;
   --brand-lavender: #c9b8f0;
+  --live: #d01728;
 
   --background: #ffffff;
   --foreground: #121016;

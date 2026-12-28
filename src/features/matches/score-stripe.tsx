@@ -7,13 +7,23 @@ import { hasScore } from "./schedule";
 
 /** A match as the white and black stripe on the chest of the shirt. */
 export function ScoreStripe({ match }: { match: Match }) {
+  const { status, home_team, away_team, home_goals, away_goals } = match;
   const withScore = hasScore(match);
+  const isLive = status === "in_progress";
 
   return (
-    <section aria-label={`${MATCH_STATUS_LABELS[match.status]}, ${formatDateTime(match.kickoff)}`}>
+    <section aria-label={`${MATCH_STATUS_LABELS[status]}, ${formatDateTime(match.kickoff)}`}>
+      {isLive && (
+        <>
+          <p className="bg-live px-4 py-2 text-center font-bold text-white">En directo</p>
+          <p role="status" className="sr-only">
+            {`${home_team.full_name} ${home_goals}, ${away_team.full_name} ${away_goals}`}
+          </p>
+        </>
+      )}
       <div className="grid grid-cols-2 display">
-        <Side team={match.home_team} goals={withScore ? match.home_goals : null} />
-        <Side team={match.away_team} goals={withScore ? match.away_goals : null} isAway />
+        <Side team={home_team} goals={withScore ? home_goals : null} />
+        <Side team={away_team} goals={withScore ? away_goals : null} isAway />
       </div>
     </section>
   );

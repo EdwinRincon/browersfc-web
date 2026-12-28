@@ -19,6 +19,10 @@ const calendarFormat = new Intl.DateTimeFormat(LOCALE, {
   hour: "2-digit",
   minute: "2-digit",
 });
+const timeFormat = new Intl.DateTimeFormat(LOCALE, {
+  timeStyle: "short",
+  timeZone: CLUB_TIME_ZONE,
+});
 const weekdayFormat = new Intl.DateTimeFormat(LOCALE, {
   timeZone: CLUB_TIME_ZONE,
   weekday: "long",
@@ -50,6 +54,11 @@ export function formatDate(value: string | undefined): string {
 /** Formats an instant, such as a kickoff, in the club's time zone. */
 export function formatDateTime(value: string | undefined): string {
   return isEmptyDate(value) ? "—" : dateTimeFormat.format(new Date(value));
+}
+
+/** For example, "19:42". */
+export function formatTime(value: string): string {
+  return timeFormat.format(new Date(value));
 }
 
 /** Parts of an instant, in the club's time zone, for the calendar of matches. */

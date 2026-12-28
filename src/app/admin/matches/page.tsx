@@ -1,4 +1,4 @@
-import { ClipboardListIcon } from "lucide-react";
+import { ClipboardListIcon, RadioIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -82,13 +82,22 @@ async function MatchesTable({ searchParams }: Pick<Props, "searchParams">) {
         rowActions={(match) => (
           <>
             {isClubMatch(match) && (
-              <Link
-                href={`/admin/matches/${match.id}`}
-                aria-label={`Alineación y datos de ${matchLabel(match)}`}
-                className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
-              >
-                <ClipboardListIcon />
-              </Link>
+              <>
+                <Link
+                  href={`/admin/matches/${match.id}/live`}
+                  aria-label={`Directo de ${matchLabel(match)}`}
+                  className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+                >
+                  <RadioIcon />
+                </Link>
+                <Link
+                  href={`/admin/matches/${match.id}`}
+                  aria-label={`Alineación y datos de ${matchLabel(match)}`}
+                  className={cn(buttonVariants({ variant: "ghost", size: "icon" }))}
+                >
+                  <ClipboardListIcon />
+                </Link>
+              </>
             )}
             <MatchDialog match={match} {...options} />
             <DeleteDialog

@@ -59,6 +59,14 @@ describe("buildSchedule", () => {
     expect(buildSchedule(matches, now).featured?.id).toBe(2);
   });
 
+  it("features a match that has not started on time", () => {
+    const matches = [
+      match(1, "scheduled", "2026-05-10T11:00:00Z"),
+      match(2, "scheduled", "2026-05-17T10:00:00Z"),
+    ];
+    expect(buildSchedule(matches, now).featured?.id).toBe(1);
+  });
+
   it("features nothing when no match has a date", () => {
     expect(buildSchedule([match(1, "completed", "2026-05-01T10:00:00Z")], now).featured).toBeNull();
   });

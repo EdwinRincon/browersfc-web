@@ -32,12 +32,12 @@ origen que la API tiene en `WEB_ORIGIN`.
 
 ## Variables de entorno
 
-| Variable         | Descripción                                                                                                              |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| `API_URL`        | URL base de la API. Por defecto, `http://localhost:5050/api`.                                                            |
-| `WEBSITE_SECRET` | Solo en producción: el mismo secreto que `WEBSITE_SECRET_FILE` en la API, para que limite a cada visitante por separado. |
+| Variable         | Descripción                                                                                                                |
+| ---------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| `API_URL`        | URL base de la API. Por defecto, `http://localhost:5050/api`. Es pública: el navegador la usa para el marcador en directo. |
+| `WEBSITE_SECRET` | Solo en producción: el mismo secreto que `WEBSITE_SECRET_FILE` en la API, para que limite a cada visitante por separado.   |
 
-Se leen solo en el servidor.
+`WEBSITE_SECRET` se lee solo en el servidor. `API_URL` se fija al compilar.
 
 ## Comandos
 
@@ -59,6 +59,7 @@ src/
 ├── config/       Configuración de la API y del club
 ├── features/     Un directorio por entidad: esquema, acceso a la API, acciones y componentes
 │   ├── access/   Passkeys e invitaciones
+│   ├── live/     Marcador en directo y panel del partido
 │   └── admin/    Piezas comunes del panel: tablas, formularios y operaciones CRUD
 ├── lib/          Cliente de la API, sesión, fechas y validación
 └── types/        Tipos de las respuestas de la API
@@ -68,6 +69,8 @@ src/
 - Las páginas públicas son iguales para todos y se sirven de caché: visitarlas no llama a la API. Se
   renuevan con cada cambio hecho desde el panel y, como mucho, cada hora. Si la API no responde, se
   sigue sirviendo la última versión.
+- El marcador en directo es la excepción: mientras se juega, el navegador se conecta a la API y recibe
+  cada cambio.
 - Lo que depende de quien visita la página, como el menú de su cuenta, lo pide el navegador.
 - Las fechas se muestran y se introducen en la hora de Madrid.
 
@@ -85,6 +88,12 @@ Para añadir una entidad al panel, crea en `features/<entidad>` su `schema.ts`, 
 La clasificación y las estadísticas se calculan con esos datos, así que nunca se editan a mano. Para
 que la clasificación sea la real, hay que registrar los resultados de todos los partidos de la
 liga, no solo los nuestros.
+
+## Partido en directo
+
+Con la alineación guardada, abre el partido desde el móvil en **Partidos → Directo**. Ahí se empieza,
+se anotan los goles, se corrige el último y se termina. Cada cambio aparece al momento en la portada y
+en **Directo**.
 
 ## Despliegue
 

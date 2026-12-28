@@ -1,4 +1,4 @@
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, RadioIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -60,6 +60,13 @@ async function MatchEditor({ params }: Pick<Props, "params">) {
             .filter(Boolean)
             .join(" · ")}
         </span>
+        <Link
+          href={`/admin/matches/${match.id}/live`}
+          className={cn(buttonVariants({ variant: "outline" }))}
+        >
+          <RadioIcon data-icon="inline-start" />
+          Directo
+        </Link>
       </p>
       <MatchPlayersEditor
         key={match.id}

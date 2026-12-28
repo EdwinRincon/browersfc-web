@@ -6,6 +6,7 @@ interface NavLink {
 }
 
 export const NAV_LINKS: readonly NavLink[] = [
+  { href: "/live", label: "Directo" },
   { href: "/matches", label: "Partidos" },
   { href: "/team", label: "Plantilla" },
   { href: "/articles", label: "Noticias" },

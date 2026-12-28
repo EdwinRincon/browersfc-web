@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
+import { API_BASE_URL } from "./src/config/api";
+
 const isDevelopment = process.env.NODE_ENV === "development";
 
 /**
- * Scripts and requests can only use this site, so injected code could not load others nor send
+ * Scripts and requests can only use this site and its API, so injected code could not load others nor send
  * data to another server. Inline scripts stay allowed because the prerendered pages contain
  * them and cannot carry a nonce.
  */
@@ -14,7 +16,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   // Administrators can use images from any host
   "img-src 'self' https: data: blob:",
-  "connect-src 'self'",
+  `connect-src 'self' ${new URL(API_BASE_URL).origin}`,
   "object-src 'none'",
   "base-uri 'none'",
   "form-action 'self'",
@@ -35,6 +37,8 @@ const nextConfig: NextConfig = {
   // Keeps `next dev` from writing an AGENTS.md file
   agentRules: false,
   experimental: { agentUpgrade: false },
+  // The browser follows the matches in the API
+  env: { API_URL: API_BASE_URL },
   cacheComponents: true,
   cacheLife: {
     // Changes made in the admin panel renew the pages too. The hourly renewal is for what

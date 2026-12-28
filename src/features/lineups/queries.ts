@@ -3,7 +3,7 @@ import "server-only";
 import { squadsResource } from "@/features/squads/resource";
 import { authenticatedRequest } from "@/lib/auth/session";
 import { isApiError } from "@/lib/api/error";
-import type { Match, MatchPlayer, PlayerShort } from "@/types/api";
+import type { Goal, Match, MatchPlayer, PlayerShort } from "@/types/api";
 
 export async function getMatch(id: number): Promise<Match | null> {
   try {
@@ -16,6 +16,10 @@ export async function getMatch(id: number): Promise<Match | null> {
 
 export async function getMatchPlayers(matchId: number): Promise<MatchPlayer[]> {
   return authenticatedRequest<MatchPlayer[]>(`/matches/${matchId}/players`);
+}
+
+export async function getMatchGoals(matchId: number): Promise<Goal[]> {
+  return authenticatedRequest<Goal[]>(`/matches/${matchId}/goals`);
 }
 
 /** Players that can be in a lineup of the season, by squad number. */

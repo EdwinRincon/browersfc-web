@@ -29,7 +29,10 @@ const REASON_MESSAGES: Record<string, string> = {
     "Quita la alineación antes de cambiar la temporada o de poner un partido sin nuestro equipo.",
   too_many_starters: "Hay demasiados titulares.",
   player_not_in_squad: "Hay un jugador que ya no está en la plantilla. Recarga la página.",
-  not_club_match: "Solo los partidos de nuestro equipo tienen alineación.",
+  not_club_match: "Solo los partidos de nuestro equipo tienen alineación y directo.",
+  match_not_pending: "El partido ya ha empezado, ha terminado o está cancelado.",
+  match_not_in_play: "El partido no está en juego.",
+  player_not_in_match: "Ese jugador no está en la alineación.",
   mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
 };
 

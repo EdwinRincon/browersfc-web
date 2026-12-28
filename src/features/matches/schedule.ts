@@ -1,3 +1,4 @@
+import { LATE_MS } from "@/features/live/follow";
 import { dayAndMonth, daysUntil, weekday } from "@/lib/dates";
 import type { Match, MatchShort } from "@/types/api";
 
@@ -14,9 +15,11 @@ export interface Schedule<T extends MatchShort> {
 
 export function buildSchedule<T extends MatchShort>(matches: readonly T[], now: Date): Schedule<T> {
   const byKickoff = matches.toSorted((a, b) => Date.parse(a.kickoff) - Date.parse(b.kickoff));
+  // A match can start late, and until then it is still the next one
+  const earliest = now.getTime() - LATE_MS;
   const upcoming = byKickoff.filter(
     ({ status, kickoff }) =>
-      status === "in_progress" || (status !== "completed" && new Date(kickoff) >= now),
+      status === "in_progress" || (status !== "completed" && Date.parse(kickoff) >= earliest),
   );
   return {
     featured:
