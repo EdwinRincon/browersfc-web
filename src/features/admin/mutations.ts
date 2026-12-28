@@ -6,7 +6,7 @@ import { z } from "zod";
 import { isApiError, type ApiError } from "@/lib/api/error";
 import { PUBLIC_DATA_TAG } from "@/lib/api/public";
 
-import type { ActionResult, EntityId } from "./action-result";
+import type { ActionFailure, ActionResult, EntityId, Loaded } from "./action-result";
 import type { AdminResource } from "./resource";
 
 const entityIdSchema = z.union([z.int().positive(), z.uuid()]);
@@ -16,6 +16,7 @@ const ERROR_MESSAGES: Record<number, string> = {
   403: "No tienes permiso para realizar esta acción.",
   404: "El registro ya no existe.",
   409: "Ya existe un registro con esos datos.",
+  429: "Demasiados intentos. Espera un minuto y vuelve a probar.",
   503: "No se puede conectar con el servidor. Inténtalo más tarde.",
 };
 
@@ -32,7 +33,7 @@ const REASON_MESSAGES: Record<string, string> = {
   mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
 };
 
-function toFailure(error: ApiError, fallback: string): ActionResult {
+function toFailure(error: ApiError, fallback: string): ActionFailure {
   const { reason, validation } = error.body;
   return {
     ok: false,
@@ -43,17 +44,30 @@ function toFailure(error: ApiError, fallback: string): ActionResult {
   };
 }
 
-/** Runs a write and refreshes the page, turning API errors into a result the UI can show. */
-export async function runMutation(
-  mutate: () => Promise<void>,
-  fallbackMessage = "No se han podido guardar los cambios.",
-): Promise<ActionResult> {
+/** Runs a request, turning API errors into a result the UI can show. */
+export async function runRequest<T>(
+  request: () => Promise<T>,
+  fallbackMessage: string,
+): Promise<Loaded<T>> {
   try {
-    await mutate();
+    return { ok: true, data: await request() };
   } catch (error) {
     if (!isApiError(error)) throw error;
     return toFailure(error, fallbackMessage);
   }
+}
+
+/**
+ * Runs a write of league data and renews the public pages. Never use it in an action that
+ * visitors can call: they could keep the shared cache empty.
+ */
+export async function runMutation(
+  mutate: () => Promise<void>,
+  fallbackMessage = "No se han podido guardar los cambios.",
+): Promise<ActionResult> {
+  const result = await runRequest(mutate, fallbackMessage);
+  if (!result.ok) return result;
+
   updateTag(PUBLIC_DATA_TAG);
   return { ok: true };
 }

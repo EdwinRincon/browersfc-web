@@ -6,12 +6,13 @@ import type {
   PublicKeyCredentialRequestOptionsJSON,
   RegistrationResponseJSON,
 } from "@simplewebauthn/browser";
+import { refresh } from "next/cache";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
-import type { ActionResult, EntityId } from "@/features/admin/action-result";
-import { runMutation } from "@/features/admin/mutations";
+import type { ActionResult, EntityId, Loaded } from "@/features/admin/action-result";
+import { runRequest } from "@/features/admin/mutations";
 import { apiRequest, requestSession } from "@/lib/api/client";
 import { SESSION_COOKIE } from "@/lib/auth/constants";
 import { authenticatedRequest, homePath } from "@/lib/auth/session";
@@ -30,24 +31,30 @@ interface Ceremony<TOptions> {
 export type LoginCeremony = Ceremony<PublicKeyCredentialRequestOptionsJSON>;
 export type RegistrationCeremony = Ceremony<PublicKeyCredentialCreationOptionsJSON>;
 
-export type Loaded<T> = { ok: true; data: T } | Extract<ActionResult, { ok: false }>;
-
 const UNAVAILABLE = "El servidor no responde. Inténtalo de nuevo en unos minutos.";
 const REJECTED = "No se ha podido comprobar la passkey. Inténtalo de nuevo.";
 const INVALID_INVITATION =
   "Este enlace ha caducado o ya se ha usado. Pide otro a un administrador del equipo.";
 
-/** Runs a request and turns the API errors into a result the UI can show. */
 async function load<T>(
   request: () => Promise<T>,
   messages: Record<number, string> = {},
 ): Promise<Loaded<T>> {
-  let data: T | undefined;
-  const result = await runMutation(async () => {
-    data = await request();
-  }, UNAVAILABLE);
-  if (result.ok) return { ok: true, data: data as T };
+  const result = await runRequest(request, UNAVAILABLE);
+  if (result.ok) return result;
   return { ...result, message: messages[result.status ?? 0] ?? result.message };
+}
+
+/** Runs a change in the devices of the user and shows it in the page. */
+async function changePasskeys(
+  request: () => Promise<void>,
+  messages?: Record<number, string>,
+): Promise<ActionResult> {
+  const result = await load(request, messages);
+  if (!result.ok) return result;
+
+  refresh();
+  return { ok: true };
 }
 
 async function startSession(path: string, body: unknown): Promise<string> {
@@ -133,9 +140,9 @@ export async function finishAddPasskey(
   credential: RegistrationResponseJSON,
   name: string,
 ): Promise<ActionResult> {
-  return load(
+  return changePasskeys(
     () =>
-      authenticatedRequest<void>("/users/me/passkeys/finish", {
+      authenticatedRequest("/users/me/passkeys/finish", {
         method: "POST",
         body: { challenge_id: challengeId, credential, name },
       }),
@@ -145,7 +152,7 @@ export async function finishAddPasskey(
 
 export async function deletePasskey(id: EntityId): Promise<ActionResult> {
   const passkeyId = z.uuid().parse(id);
-  return runMutation(() =>
+  return changePasskeys(() =>
     authenticatedRequest(`/users/me/passkeys/${passkeyId}`, { method: "DELETE" }),
   );
 }

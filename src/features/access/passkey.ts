@@ -7,9 +7,9 @@ import {
   type RegistrationResponseJSON,
 } from "@simplewebauthn/browser";
 
-import type { ActionResult } from "@/features/admin/action-result";
+import type { ActionResult, Loaded } from "@/features/admin/action-result";
 
-import type { Loaded, LoginCeremony, RegistrationCeremony } from "./actions";
+import type { LoginCeremony, RegistrationCeremony } from "./actions";
 
 const UNSUPPORTED =
   "Este navegador no admite passkeys. Abre la página en Chrome, Safari, Edge o Firefox.";
