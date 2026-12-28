@@ -1,5 +1,5 @@
 /** Every date and time in the application is shown and entered in the club's time zone. */
-export const CLUB_TIME_ZONE = "Europe/Madrid";
+const CLUB_TIME_ZONE = "Europe/Madrid";
 
 const LOCALE = "es-ES";
 /** Go serializes an empty `time.Time` as year 1. */

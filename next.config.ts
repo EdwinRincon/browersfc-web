@@ -48,11 +48,7 @@ const nextConfig: NextConfig = {
     },
   },
   headers: async () => [{ source: "/:path*", headers: securityHeaders }],
-  redirects: async () => [
-    // Path of the home page in the previous Angular application
-    { source: "/home", destination: "/", permanent: true },
-    { source: "/admin", destination: "/admin/users", permanent: false },
-  ],
+  redirects: async () => [{ source: "/admin", destination: "/admin/users", permanent: false }],
 };
 
 export default nextConfig;

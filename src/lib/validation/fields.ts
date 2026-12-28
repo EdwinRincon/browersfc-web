@@ -42,7 +42,7 @@ export const reference = z
   .pipe(z.int().positive());
 
 /** The API accepts only http(s) URLs. */
-export const url = z.url({
+const url = z.url({
   protocol: /^https?$/,
   error: "Introduce una URL que empiece por http:// o https://",
 });
