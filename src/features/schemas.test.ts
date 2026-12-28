@@ -1,0 +1,102 @@
+import { describe, expect, it } from "vitest";
+
+import { matchSchema } from "./matches/schema";
+import { playerSchema } from "./players/schema";
+import { seasonSchema } from "./seasons/schema";
+import { teamSchema } from "./teams/schema";
+import { userSchema } from "./users/schema";
+
+/** The schemas receive the text of the form controls and produce the payload of the API. */
+describe("form schemas", () => {
+  const match = {
+    status: "scheduled",
+    kickoff: "2026-07-15T18:30",
+    location: " Aluche ",
+    season_id: "1",
+    home_team_id: "2",
+    away_team_id: "3",
+    home_goals: "0",
+    away_goals: "0",
+    mvp_player_id: "",
+  };
+
+  it("converts a match into the API payload", () => {
+    const payload = JSON.parse(JSON.stringify(matchSchema.parse(match)));
+    expect(payload).toEqual({
+      status: "scheduled",
+      kickoff: "2026-07-15T16:30:00.000Z",
+      location: "Aluche",
+      season_id: 1,
+      home_team_id: 2,
+      away_team_id: 3,
+      home_goals: 0,
+      away_goals: 0,
+    });
+  });
+
+  it("rejects a team playing against itself", () => {
+    const result = matchSchema.safeParse({ ...match, away_team_id: "2" });
+    expect(result.error?.issues[0]?.path).toEqual(["away_team_id"]);
+  });
+
+  it("rejects missing references and numbers", () => {
+    const result = matchSchema.safeParse({ ...match, season_id: "", home_goals: "" });
+    expect(result.error?.issues.map((issue) => issue.path[0]).sort()).toEqual([
+      "home_goals",
+      "season_id",
+    ]);
+  });
+
+  it("requires a season to end after it starts", () => {
+    const season = { year: "2026", start_date: "2026-08-01", end_date: "2026-08-01" };
+    expect(seasonSchema.safeParse(season).success).toBe(false);
+    expect(seasonSchema.safeParse({ ...season, end_date: "2027-05-31" }).success).toBe(true);
+  });
+
+  it("requires two different team colors", () => {
+    const team = {
+      full_name: "Browers FC",
+      short_name: "BRW",
+      primary_color: "#3a0e5f",
+      secondary_color: "#3A0E5F",
+      shield: "https://example.com/shield.png",
+      next_match_id: "",
+    };
+    expect(teamSchema.safeParse(team).success).toBe(false);
+    expect(teamSchema.safeParse({ ...team, secondary_color: "#ffffff" }).success).toBe(true);
+    expect(
+      teamSchema.safeParse({ ...team, secondary_color: "#ffffff", shield: "javascript:alert(1)" })
+        .success,
+    ).toBe(false);
+  });
+
+  it("validates the country codes of a player", () => {
+    const player = {
+      nick_name: "Edu",
+      squad_number: "10",
+      position: "del",
+      foot: "R",
+      age: "25",
+      height: "180",
+      country_iso2: "es",
+      secondary_country_iso2: "",
+      rating: "0",
+      career_summary: "",
+    };
+    expect(playerSchema.parse(player).country_iso2).toBe("ES");
+    expect(playerSchema.safeParse({ ...player, country_iso2: "zz1" }).success).toBe(false);
+  });
+
+  it("accepts a new user without the optional fields", () => {
+    const user = {
+      username: "fan@example.com",
+      name: "Ana",
+      last_name: "Pérez",
+      role_id: "2",
+      birthdate: "",
+      img_profile: "",
+      img_banner: "",
+    };
+    expect(userSchema.safeParse(user).success).toBe(true);
+  });
+});
