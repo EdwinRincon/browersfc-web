@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 import { CLUB } from "@/config/club";
 
-const ICON_SIZES = [72, 96, 128, 144, 152, 192, 384, 512];
+const ICON_SIZES = [192, 512];
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
