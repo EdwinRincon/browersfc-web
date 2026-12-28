@@ -62,9 +62,10 @@ function deviceErrorMessage(error: unknown): string {
     if (error.code === "ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED") {
       return "Este dispositivo ya está añadido.";
     }
-    // Browsers do not tell a cancellation from a device without passkeys, on purpose
+    // Browsers do not tell a cancellation from other failures, on purpose. One of them: Chromium
+    // rejects the passkeys that some iPhones create after scanning its QR code
     if (error.cause instanceof Error && error.cause.name === "NotAllowedError") {
-      return "No se ha usado ninguna passkey. Inténtalo de nuevo.";
+      return "El navegador no ha completado la operación. Inténtalo de nuevo. Si ya la habías confirmado en el móvil, prueba con otro navegador o abre esta página en el propio móvil.";
     }
   }
   console.error("The passkey operation failed", error);
