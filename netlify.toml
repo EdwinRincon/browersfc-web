@@ -1,0 +1,11 @@
+# Takes precedence over the build settings of the Netlify dashboard.
+# Netlify detects Next.js and adds its adapter: do not pin the plugin here.
+[build]
+  command = "pnpm build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "24"
+  # The Next.js adapter needs a flat node_modules directory
+  PNPM_FLAGS = "--shamefully-hoist"
+  NEXT_TELEMETRY_DISABLED = "1"
