@@ -9,6 +9,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import type { Standing } from "@/types/api";
 
 const columns: { header: string; title?: string; cell: (row: Standing) => ReactNode }[] = [
@@ -54,7 +55,10 @@ export function StandingsTable({ standings }: { standings: Standing[] }) {
         </TableHeader>
         <TableBody>
           {standings.map((row) => (
-            <TableRow key={row.team.id}>
+            <TableRow
+              key={row.team.id}
+              className={cn(row.team.is_club && "bg-secondary font-semibold")}
+            >
               {columns.map(({ header, cell }) => (
                 <TableCell key={header}>{cell(row)}</TableCell>
               ))}

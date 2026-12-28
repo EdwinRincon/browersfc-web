@@ -15,7 +15,7 @@ import {
 } from "@/features/admin/filters";
 import { parseListParams } from "@/features/admin/list-params";
 import { deleteMatch } from "@/features/matches/actions";
-import { hasScore } from "@/features/matches/featured-match";
+import { hasScore } from "@/features/matches/schedule";
 import { isClubMatch, matchLabel } from "@/features/matches/label";
 import { MatchDialog } from "@/features/matches/match-dialog";
 import { MatchStatusBadge } from "@/features/matches/match-status-badge";

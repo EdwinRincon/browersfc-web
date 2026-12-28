@@ -2,6 +2,8 @@ import { KeyRoundIcon } from "lucide-react";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 
+import { PageContainer } from "@/components/layout/container";
+import { PageTitle } from "@/components/layout/section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { deletePasskey } from "@/features/access/actions";
 import { AddPasskeyButton } from "@/features/access/add-passkey-button";
@@ -14,9 +16,9 @@ export const metadata: Metadata = { title: "Mi acceso", robots: { index: false }
 
 export default function AccountPage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <PageContainer className="max-w-3xl space-y-6">
       <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight text-primary">Mi acceso</h1>
+        <PageTitle>Mi acceso</PageTitle>
         <p className="text-muted-foreground">
           Estos son los dispositivos con los que entras. Añade un segundo para no quedarte sin
           acceso si pierdes el primero.
@@ -25,7 +27,7 @@ export default function AccountPage() {
       <Suspense fallback={<Skeleton className="h-40 rounded-xl" />}>
         <Passkeys />
       </Suspense>
-    </div>
+    </PageContainer>
   );
 }
 

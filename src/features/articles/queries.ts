@@ -3,12 +3,13 @@ import "server-only";
 import { getPublic, getPublicList } from "@/lib/api/public";
 import type { Article } from "@/types/api";
 
-const LATEST_LIMIT = 6;
+const ARTICLE_LIMIT = 50;
 
-export async function getLatestArticles(): Promise<Article[]> {
+/** The newest first. */
+export async function getArticles(): Promise<Article[]> {
   return getPublicList<Article>("/articles", {
     page: 0,
-    pageSize: LATEST_LIMIT,
+    pageSize: ARTICLE_LIMIT,
     sort: "date",
     order: "desc",
   });

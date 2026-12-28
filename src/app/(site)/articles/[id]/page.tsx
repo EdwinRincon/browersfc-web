@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { PageContainer } from "@/components/layout/container";
+import { PageTitle } from "@/components/layout/section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { ArticleImage } from "@/features/articles/article-image";
 import { getArticle } from "@/features/articles/queries";
@@ -14,7 +15,6 @@ type Props = PageProps<"/articles/[id]">;
 
 async function loadArticle(params: Props["params"]): Promise<Article | null> {
   const id = parseRouteId((await params).id);
-  await connection();
   return id === null ? null : getArticle(id);
 }
 
@@ -24,11 +24,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: article.title, description: article.content.slice(0, 160) };
 }
 
+/** The page is created with its first visit, and is then the same for everybody. */
+export const ensureStatic = "navigation";
+
+/** Next.js needs an ID in the build, which cannot depend on the API. No record has this one. */
+export function generateStaticParams() {
+  return [{ id: "0" }];
+}
+
 export default function ArticlePage({ params }: Props) {
   return (
-    <Suspense fallback={<Skeleton className="mx-auto h-96 max-w-3xl rounded-xl" />}>
-      <ArticleContent params={params} />
-    </Suspense>
+    <PageContainer className="max-w-4xl">
+      <Suspense fallback={<Skeleton className="h-96" />}>
+        <ArticleContent params={params} />
+      </Suspense>
+    </PageContainer>
   );
 }
 
@@ -37,21 +47,17 @@ async function ArticleContent({ params }: Pick<Props, "params">) {
   if (!article) notFound();
 
   return (
-    <article className="mx-auto max-w-3xl space-y-6">
-      <header className="space-y-2">
-        <time dateTime={article.date} className="text-sm text-muted-foreground">
+    <article className="space-y-7">
+      <header className="space-y-3">
+        <time dateTime={article.date} className="text-muted-foreground">
           {formatDate(article.date)}
         </time>
-        <h1 className="text-3xl font-bold tracking-tight text-balance text-primary sm:text-4xl">
-          {article.title}
-        </h1>
+        <PageTitle>{article.title}</PageTitle>
       </header>
-      <ArticleImage
-        article={article}
-        className="max-h-112 w-full rounded-xl object-cover"
-        preload
-      />
-      <div className="leading-relaxed whitespace-pre-line">{article.content}</div>
+      <ArticleImage article={article} className="max-h-120 w-full object-cover" preload />
+      <div className="max-w-[68ch] text-lg leading-relaxed whitespace-pre-line">
+        {article.content}
+      </div>
     </article>
   );
 }

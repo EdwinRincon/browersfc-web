@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 import { AdminPage } from "@/features/admin/components/admin-page";
 import { MatchPlayersEditor } from "@/features/lineups/match-players-editor";
 import { getMatch, getMatchPlayers, getSeasonSquad } from "@/features/lineups/queries";
-import { hasScore } from "@/features/matches/featured-match";
+import { hasScore } from "@/features/matches/schedule";
 import { isClubMatch, matchLabel } from "@/features/matches/label";
 import { MatchStatusBadge } from "@/features/matches/match-status-badge";
 import { formatDateTime } from "@/lib/dates";

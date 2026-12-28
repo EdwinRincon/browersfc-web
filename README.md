@@ -65,7 +65,10 @@ src/
 ```
 
 - Los Server Components leen los datos y las Server Actions los modifican.
-- Las lecturas públicas se guardan en caché y se renuevan con cada cambio hecho desde el panel.
+- Las páginas públicas son iguales para todos y se sirven de caché: visitarlas no llama a la API. Se
+  renuevan con cada cambio hecho desde el panel y, como mucho, cada hora. Si la API no responde, se
+  sigue sirviendo la última versión.
+- Lo que depende de quien visita la página, como el menú de su cuenta, lo pide el navegador.
 - Las fechas se muestran y se introducen en la hora de Madrid.
 
 Para añadir una entidad al panel, crea en `features/<entidad>` su `schema.ts`, `resource.ts`,

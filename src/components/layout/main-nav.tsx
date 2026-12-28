@@ -8,10 +8,13 @@ import { cn } from "@/lib/utils";
 import { NAV_LINKS } from "./nav-links";
 
 export function MainNav() {
-  const pathname = usePathname();
+  return <NavList pathname={usePathname()} />;
+}
 
+/** Without a path, it is the version shown until the current page is known. */
+export function NavList({ pathname }: { pathname?: string }) {
   return (
-    <nav aria-label="Principal" className="hidden gap-1 sm:flex">
+    <nav aria-label="Principal" className="flex gap-6">
       {NAV_LINKS.map(({ href, label }) => {
         const isActive = pathname === href;
         return (
@@ -20,8 +23,8 @@ export function MainNav() {
             href={href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "rounded-md px-3 py-2 text-sm font-medium transition-colors hover:bg-white/10",
-              isActive && "bg-white/15",
+              "border-b-3 border-transparent py-2.5 font-semibold transition-colors hover:border-white/50",
+              isActive && "border-white",
             )}
           >
             {label}

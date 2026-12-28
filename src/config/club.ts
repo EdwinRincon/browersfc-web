@@ -1,6 +1,7 @@
 export const CLUB = {
   name: "Browers FC",
+  description: "Fútbol 7, Madrid",
   email: "info@browersfc.com",
-  twitter: { handle: "@BrowersFC", url: "https://twitter.com/BrowersFC" },
-  instagram: { handle: "@browers_fc", url: "https://instagram.com/browers_fc" },
+  twitter: "https://twitter.com/BrowersFC",
+  instagram: "https://instagram.com/browers_fc",
 } as const;

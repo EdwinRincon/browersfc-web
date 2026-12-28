@@ -11,6 +11,23 @@ const dateTimeFormat = new Intl.DateTimeFormat(LOCALE, {
   timeStyle: "short",
   timeZone: CLUB_TIME_ZONE,
 });
+const calendarFormat = new Intl.DateTimeFormat(LOCALE, {
+  timeZone: CLUB_TIME_ZONE,
+  hourCycle: "h23",
+  day: "2-digit",
+  month: "short",
+  hour: "2-digit",
+  minute: "2-digit",
+});
+const weekdayFormat = new Intl.DateTimeFormat(LOCALE, {
+  timeZone: CLUB_TIME_ZONE,
+  weekday: "long",
+});
+const dayAndMonthFormat = new Intl.DateTimeFormat(LOCALE, {
+  timeZone: CLUB_TIME_ZONE,
+  day: "numeric",
+  month: "long",
+});
 const clubPartsFormat = new Intl.DateTimeFormat("en-CA", {
   timeZone: CLUB_TIME_ZONE,
   hourCycle: "h23",
@@ -33,6 +50,34 @@ export function formatDate(value: string | undefined): string {
 /** Formats an instant, such as a kickoff, in the club's time zone. */
 export function formatDateTime(value: string | undefined): string {
   return isEmptyDate(value) ? "—" : dateTimeFormat.format(new Date(value));
+}
+
+/** Parts of an instant, in the club's time zone, for the calendar of matches. */
+export function calendarParts(value: string) {
+  const parts = Object.fromEntries(
+    calendarFormat.formatToParts(new Date(value)).map((part) => [part.type, part.value]),
+  );
+  return {
+    day: parts.day,
+    month: parts.month?.replace(".", "").toUpperCase(),
+    time: `${parts.hour}:${parts.minute}`,
+  };
+}
+
+/** Days from `now` to an instant, counted in the club's calendar. */
+export function daysUntil(value: string, now: Date): number {
+  const day = (instant: string) => Date.parse(toDateInput(toDateTimeInput(instant)));
+  return Math.round((day(value) - day(now.toISOString())) / 86_400_000);
+}
+
+/** For example, "sábado". */
+export function weekday(value: string): string {
+  return weekdayFormat.format(new Date(value));
+}
+
+/** For example, "10 de enero". */
+export function dayAndMonth(value: string): string {
+  return dayAndMonthFormat.format(new Date(value));
 }
 
 /** API date → value of an `<input type="date">`. */

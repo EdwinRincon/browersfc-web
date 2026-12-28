@@ -13,6 +13,29 @@ export const POSITION_LABELS: Record<PlayerPosition, string> = {
   deld: "Delantero derecho",
 };
 
+export type PositionLine = "goalkeepers" | "defenders" | "midfielders" | "forwards";
+
+export const POSITION_LINES: Record<PlayerPosition, PositionLine> = {
+  por: "goalkeepers",
+  ceni: "defenders",
+  cenm: "defenders",
+  cend: "defenders",
+  lati: "defenders",
+  latd: "defenders",
+  med: "midfielders",
+  del: "forwards",
+  deli: "forwards",
+  deld: "forwards",
+};
+
+/** In the order of the pitch. */
+export const POSITION_LINE_LABELS: Record<PositionLine, string> = {
+  goalkeepers: "Porteros",
+  defenders: "Defensas",
+  midfielders: "Centrocampistas",
+  forwards: "Delanteros",
+};
+
 export const MATCH_STATUS_LABELS: Record<MatchStatus, string> = {
   scheduled: "Programado",
   in_progress: "En vivo",

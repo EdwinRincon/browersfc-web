@@ -1,4 +1,5 @@
 import { RemoteImage } from "@/components/shared/remote-image";
+import { cn } from "@/lib/utils";
 import type { Article } from "@/types/api";
 
 interface ArticleImageProps {
@@ -16,7 +17,7 @@ export function ArticleImage({ article, className, preload }: ArticleImageProps)
       alt=""
       width={640}
       height={427}
-      className={className}
+      className={cn("bg-secondary", className)}
       preload={preload}
     />
   );

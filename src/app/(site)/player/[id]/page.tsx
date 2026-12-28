@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
-import { connection } from "next/server";
 import { Suspense } from "react";
 
+import { Container, PageContainer } from "@/components/layout/container";
+import { SectionTitle } from "@/components/layout/section";
 import { Skeleton } from "@/components/ui/skeleton";
 import { getPlayer } from "@/features/squad/queries";
 import { countryName, FOOT_LABELS, POSITION_LABELS } from "@/lib/labels";
@@ -14,7 +14,6 @@ type Props = PageProps<"/player/[id]">;
 
 async function loadPlayer(params: Props["params"]): Promise<PublicPlayer | null> {
   const id = parseRouteId((await params).id);
-  await connection();
   return id === null ? null : getPlayer(id);
 }
 
@@ -23,9 +22,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: player?.nick_name ?? "Jugador no encontrado" };
 }
 
+/** The page is created with its first visit, and is then the same for everybody. */
+export const ensureStatic = "navigation";
+
+/** Next.js needs an ID in the build, which cannot depend on the API. No record has this one. */
+export function generateStaticParams() {
+  return [{ id: "0" }];
+}
+
 export default function PlayerPage({ params }: Props) {
   return (
-    <Suspense fallback={<Skeleton className="h-96 rounded-xl" />}>
+    <Suspense fallback={<Skeleton className="h-96 rounded-none" />}>
       <PlayerProfile params={params} />
     </Suspense>
   );
@@ -40,51 +47,54 @@ async function PlayerProfile({ params }: Pick<Props, "params">) {
     .map((code) => countryName(code as string));
 
   return (
-    <div className="space-y-8">
-      <header className="flex flex-col items-center justify-between gap-6 text-center sm:flex-row sm:text-left">
-        <div>
-          <p className="text-6xl font-extrabold text-brand-light">{player.squad_number ?? "–"}</p>
-          <h1 className="text-4xl font-bold text-primary sm:text-5xl">{player.nick_name}</h1>
-          <p className="mt-2 text-muted-foreground">{POSITION_LABELS[player.position]}</p>
-        </div>
-        <Image
-          src="/images/club-shirt.jpg"
-          alt="Camiseta de Browers FC"
-          width={224}
-          height={224}
-          className="w-40 rounded-2xl border object-cover shadow-lg sm:w-56"
-        />
+    <>
+      <header className="relative overflow-hidden bg-brand text-white">
+        <Container className="flex min-h-72 flex-col justify-end py-10 sm:min-h-96">
+          <p
+            aria-hidden
+            className="absolute top-0 right-4 display text-[clamp(16rem,40vw,30rem)] leading-[0.85] opacity-20 sm:right-8"
+          >
+            {player.squad_number}
+          </p>
+          <h1 className="relative display text-6xl break-words sm:text-8xl">{player.nick_name}</h1>
+          <p className="relative text-lg">
+            {POSITION_LABELS[player.position]}
+            {player.squad_number !== null && ` · ${player.squad_number}`}
+          </p>
+        </Container>
       </header>
-
-      {player.career_summary && (
-        <section className="rounded-xl bg-muted p-6">
-          <h2 className="mb-2 font-semibold text-primary">Resumen de carrera</h2>
-          <p className="whitespace-pre-line">{player.career_summary}</p>
-        </section>
-      )}
-
-      <FactGrid
-        title="Ficha"
-        facts={{
-          Nacionalidad: countries.join(" / "),
-          Altura: `${player.height} cm`,
-          "Pie hábil": FOOT_LABELS[player.foot],
-        }}
-      />
-      <FactGrid
-        title="Estadísticas"
-        facts={{
-          Partidos: player.matches,
-          Valoración: player.rating === null ? "–" : `${player.rating}/100`,
-          Goles: player.goals,
-          Asistencias: player.assists,
-          Paradas: player.saves,
-          MVP: player.mvp_count,
-          "Tarjetas amarillas": player.yellow_cards,
-          "Tarjetas rojas": player.red_cards,
-        }}
-      />
-    </div>
+      <PageContainer className="space-y-12">
+        {player.career_summary && (
+          <section className="space-y-4">
+            <SectionTitle>Trayectoria</SectionTitle>
+            <p className="max-w-[68ch] text-lg leading-relaxed whitespace-pre-line">
+              {player.career_summary}
+            </p>
+          </section>
+        )}
+        <FactGrid
+          title="Ficha"
+          facts={{
+            Nacionalidad: countries.join(" / "),
+            Altura: `${player.height} cm`,
+            "Pie hábil": FOOT_LABELS[player.foot],
+          }}
+        />
+        <FactGrid
+          title="Estadísticas"
+          facts={{
+            Partidos: player.matches,
+            Valoración: player.rating === null ? "–" : `${player.rating}/100`,
+            Goles: player.goals,
+            Asistencias: player.assists,
+            Paradas: player.saves,
+            MVP: player.mvp_count,
+            "Tarjetas amarillas": player.yellow_cards,
+            "Tarjetas rojas": player.red_cards,
+          }}
+        />
+      </PageContainer>
+    </>
   );
 }
 
@@ -95,13 +105,13 @@ interface FactGridProps {
 
 function FactGrid({ title, facts }: FactGridProps) {
   return (
-    <section>
-      <h2 className="mb-3 text-xl font-semibold text-primary">{title}</h2>
-      <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+    <section className="space-y-5">
+      <SectionTitle>{title}</SectionTitle>
+      <dl className="grid grid-cols-2 gap-x-6 sm:grid-cols-4">
         {Object.entries(facts).map(([label, value]) => (
-          <div key={label} className="rounded-xl border p-4">
-            <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="text-lg font-medium">{value}</dd>
+          <div key={label} className="flex flex-col-reverse justify-end border-t py-4">
+            <dt className="text-[15px] text-muted-foreground">{label}</dt>
+            <dd className="display text-3xl break-words text-primary">{value}</dd>
           </div>
         ))}
       </dl>
