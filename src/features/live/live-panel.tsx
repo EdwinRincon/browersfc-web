@@ -4,6 +4,8 @@ import { useTransition } from "react";
 import { toast } from "sonner";
 
 import type { ActionResult } from "@/features/admin/action-result";
+import { closeCamera } from "@/features/cameras/actions";
+import { CameraList } from "@/features/cameras/camera-list";
 import type { Goal, Match, PlayerShort, TeamShort } from "@/types/api";
 
 import { addGoal, finishMatch, startMatch, undoGoal } from "./actions";
@@ -144,6 +146,17 @@ export function LivePanel({ match, goals, players }: LivePanelProps) {
       )}
       {live.status === "cancelled" && (
         <p className="text-center">El partido está cancelado. Cambia su estado para empezarlo.</p>
+      )}
+
+      {live.status !== "completed" && live.status !== "cancelled" && (
+        <section className="space-y-3">
+          <h2 className="font-semibold">Cámaras</h2>
+          <CameraList
+            cameras={live.cameras}
+            disabled={isPending}
+            onClose={(camera) => run(() => closeCamera(camera.id), "Cámara cortada")}
+          />
+        </section>
       )}
 
       <GoalList goals={live.goals} match={match} />

@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Container } from "@/components/layout/container";
 import { PageTitle } from "@/components/layout/section";
 import { Notice } from "@/components/shared/notice";
-import { LiveScore } from "@/features/live/live-score";
+import { LiveMatchView } from "@/features/live/live-match";
 import { getMatchToFollow } from "@/features/live/queries";
 import { AlertsButton } from "@/features/notifications/alerts-button";
 import { getNotificationKey } from "@/features/notifications/queries";
@@ -13,7 +13,7 @@ import { formatDateTime } from "@/lib/dates";
 
 export const metadata: Metadata = {
   title: "Directo",
-  description: "Marcador en directo de los partidos del Browers FC.",
+  description: "Marcador y cámaras en directo de los partidos del Browers FC.",
 };
 
 export const ensureStatic = "navigation";
@@ -40,9 +40,7 @@ export default async function LivePage() {
         )}
       </Container>
       {follow ? (
-        <div className="border-y">
-          <LiveScore key={follow.match.id} match={follow.match} goals={follow.goals} />
-        </div>
+        <LiveMatchView key={follow.match.id} match={follow.match} goals={follow.goals} />
       ) : (
         <Container>
           <Notice

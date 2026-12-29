@@ -77,13 +77,17 @@ export async function getAccount(): Promise<Account | null> {
 
 /** Page where users start after logging in. */
 export function homePath(user: User) {
-  return isAdmin(user) ? "/admin/users" : "/";
+  return isAdmin(user) ? "/admin/users" : "/broadcast";
+}
+
+/** Guards the pages of the team. */
+export async function requireUser(): Promise<User> {
+  return (await getCurrentUser()) ?? redirect("/login");
 }
 
 /** Guards the admin pages. The API enforces the role again on every admin request. */
 export async function requireAdmin(): Promise<User> {
-  const user = await getCurrentUser();
-  if (!user) redirect("/login");
+  const user = await requireUser();
   if (!isAdmin(user)) redirect("/");
   return user;
 }

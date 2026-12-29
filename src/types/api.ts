@@ -205,10 +205,17 @@ export interface Goal {
   scored_at: string;
 }
 
+/** Open camera of a match. */
+export interface Camera {
+  id: number;
+  name: string;
+}
+
 /** State of a match, which the API sends whenever it changes. */
 export interface LiveMatch {
   status: MatchStatus;
   home_goals: number;
   away_goals: number;
   goals: Goal[];
+  cameras: Camera[];
 }

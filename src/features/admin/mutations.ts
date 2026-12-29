@@ -38,6 +38,11 @@ const REASON_MESSAGES: Record<string, string> = {
     "Alguien ha cambiado el partido mientras tanto. Vuelve a abrirlo y repite el cambio.",
   score_changed: "El marcador ya ha cambiado. Compruébalo antes de volver a anotar.",
   player_not_in_match: "Ese jugador no está en la alineación.",
+  match_not_on_air:
+    "Las cámaras y el chat se abren 30 minutos antes del partido y se cierran al terminar.",
+  cameras_disabled: "Las cámaras todavía no están configuradas en el servidor.",
+  video_unavailable: "El servicio de vídeo no responde. Prueba otra vez en un minuto.",
+  too_many_cameras: "Ya hay 3 cámaras emitiendo. Espera a que se cierre una.",
   too_many_subscriptions: "No caben más avisos por ahora.",
   mvp_not_in_match: "El MVP tiene que haber estado en el partido.",
 };

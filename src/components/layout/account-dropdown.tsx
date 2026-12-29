@@ -1,6 +1,6 @@
 "use client";
 
-import { KeyRoundIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
+import { KeyRoundIcon, LayoutDashboardIcon, LogOutIcon, VideoIcon } from "lucide-react";
 import Link from "next/link";
 import { useTransition } from "react";
 
@@ -45,6 +45,10 @@ export function AccountDropdown({ name, email, image, canAdminister }: Account) 
             Administración
           </DropdownMenuItem>
         )}
+        <DropdownMenuItem render={<Link href="/broadcast" />}>
+          <VideoIcon />
+          Emitir
+        </DropdownMenuItem>
         <DropdownMenuItem render={<Link href="/account" />}>
           <KeyRoundIcon />
           Mi acceso
