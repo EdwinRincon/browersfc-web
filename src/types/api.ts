@@ -219,3 +219,22 @@ export interface LiveMatch {
   goals: Goal[];
   cameras: Camera[];
 }
+
+/** How much the visitors can write in the chat. */
+export type ChatMode = "open" | "slow" | "closed";
+
+export interface ChatMessage {
+  id: number;
+  nickname: string;
+  text: string;
+  sent_at: string;
+}
+
+export interface ChatChange {
+  /** The messages replace the ones on the screen. */
+  reset: boolean;
+  messages: ChatMessage[];
+  /** IDs of the messages to remove. */
+  deleted: number[];
+  mode: ChatMode;
+}

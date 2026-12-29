@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 
 interface ConfirmButtonProps extends Pick<
   ComponentProps<typeof Button>,
-  "variant" | "className" | "disabled"
+  "variant" | "className" | "disabled" | "aria-label"
 > {
   title: string;
   description: string;

@@ -13,7 +13,7 @@ import { formatDateTime } from "@/lib/dates";
 
 export const metadata: Metadata = {
   title: "Directo",
-  description: "Marcador y cámaras en directo de los partidos del Browers FC.",
+  description: "Marcador, cámaras y chat en directo de los partidos del Browers FC.",
 };
 
 export const ensureStatic = "navigation";

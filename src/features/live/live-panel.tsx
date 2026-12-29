@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import type { ActionResult } from "@/features/admin/action-result";
 import { closeCamera } from "@/features/cameras/actions";
 import { CameraList } from "@/features/cameras/camera-list";
+import { ChatModeration } from "@/features/chat/chat-moderation";
 import type { Goal, Match, PlayerShort, TeamShort } from "@/types/api";
 
 import { addGoal, finishMatch, startMatch, undoGoal } from "./actions";
@@ -149,14 +150,20 @@ export function LivePanel({ match, goals, players }: LivePanelProps) {
       )}
 
       {live.status !== "completed" && live.status !== "cancelled" && (
-        <section className="space-y-3">
-          <h2 className="font-semibold">Cámaras</h2>
-          <CameraList
-            cameras={live.cameras}
-            disabled={isPending}
-            onClose={(camera) => run(() => closeCamera(camera.id), "Cámara cortada")}
-          />
-        </section>
+        <>
+          <section className="space-y-3">
+            <h2 className="font-semibold">Cámaras</h2>
+            <CameraList
+              cameras={live.cameras}
+              disabled={isPending}
+              onClose={(camera) => run(() => closeCamera(camera.id), "Cámara cortada")}
+            />
+          </section>
+          <section className="space-y-3">
+            <h2 className="font-semibold">Chat</h2>
+            <ChatModeration match={match} status={live.status} disabled={isPending} run={run} />
+          </section>
+        </>
       )}
 
       <GoalList goals={live.goals} match={match} />
